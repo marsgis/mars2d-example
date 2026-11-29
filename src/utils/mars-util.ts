@@ -4,8 +4,6 @@
  * @copyright mars2d.cn
  * @author 木遥 2022-01-01
  */
-import request from "./request"
-
 /**
  * 判断是否 "经度,纬度" 字符串值
  *
@@ -103,31 +101,18 @@ export function renderExampleEmptyState(exampleId: string | null): void {
 }
 
 /**
- * 请求服务返回JSON结果
+ * 请求服务返回 JSON 结果（原生 fetch，统一 15s 超时；HTTP 非 2xx 直接抛错）
  *
- * @param {object} options 请求参数
- * @param {string} options.url 服务URL地址
+ * @param {object} options 请求参数，需包含 url；其余字段透传给 fetch
+ * @param {string} options.url 服务 URL 地址
  * @param {string} [options.method="get"] 请求方法，需要 POST 等场景时传入
- * @return {Promise<object>} 返回Promise异步处理结果，对象为JSON数据
+ * @return {Promise<object>} 返回 Promise 异步处理结果，对象为 JSON 数据
  */
-export async function fetchJson(options: { url: string; [key: string]: any }) {
-  const result = await request({ ...options, url: options.url })
-  return result.data
-}
-
-/**
- * 判断是否是 pc 端
- * @export
- * @return { boolean } 是否是pc端
- */
-export function isPc(): boolean {
-  const userAgentInfo = navigator.userAgent
-  const Agents = ["Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod"]
-  for (const agent of Agents) {
-    // 必须用 > -1：UA 以关键词开头时 indexOf 为 0，> 0 会漏判
-    if (userAgentInfo.indexOf(agent) > -1) {
-      return false
-    }
+export async function fetchJson(options: { url: string } & RequestInit) {
+  const { url, ...init } = options
+  const response = await fetch(url, { ...init, signal: init.signal ?? AbortSignal.timeout(15000) })
+  if (!response.ok) {
+    throw new Error(url + " 请求失败：" + response.status + " " + response.statusText)
   }
-  return true
+  return response.json()
 }

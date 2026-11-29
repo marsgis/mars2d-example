@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import type { Plugin, ResolvedConfig } from "vite"
-import { loadBuildRuntimeManifest } from "./example-manifest-core.mjs"
+import { collectLeaves, isSafeMain, loadBuildRuntimeManifest } from "./example-manifest-core.mjs"
 
 /**
  * 示例工程 Vite 插件统一入口。
@@ -18,16 +18,8 @@ export interface ExamplePluginsOptions {
   mode: string
 }
 
-export interface ExamplePlugins {
-  beforeVue: Plugin[]
-  afterVue: Plugin[]
-}
-
-export function createExamplePlugins({ command, mode }: ExamplePluginsOptions): ExamplePlugins {
-  return {
-    beforeVue: [],
-    afterVue: command === "build" ? [createTransformPlugin(mode), createBuildPlugin()] : [createTransformPlugin(mode)],
-  }
+export function createExamplePlugins({ command, mode }: ExamplePluginsOptions): Plugin[] {
+  return command === "build" ? [createTransformPlugin(mode), createBuildPlugin()] : [createTransformPlugin(mode)]
 }
 
 /** 示例源码转换（serve / build 共用） */
@@ -153,42 +145,6 @@ function stripSourceMappingUrl(file: string): void {
   if (stripped !== source) {
     fs.writeFileSync(file, stripped)
   }
-}
-
-interface ManifestLeaf {
-  main?: string
-}
-
-function collectLeaves(value: unknown): ManifestLeaf[] {
-  if (!Array.isArray(value)) {
-    return []
-  }
-  const leaves: ManifestLeaf[] = []
-  for (const category of value) {
-    const children = category && typeof category === "object" ? (category as { children?: unknown[] }).children : undefined
-    if (!Array.isArray(children)) {
-      continue
-    }
-    for (const group of children) {
-      const groupChildren = group && typeof group === "object" ? (group as { children?: unknown[] }).children : undefined
-      if (!Array.isArray(groupChildren)) {
-        continue
-      }
-      for (const leaf of groupChildren) {
-        if (leaf && typeof leaf === "object") {
-          leaves.push(leaf as ManifestLeaf)
-        }
-      }
-    }
-  }
-  return leaves
-}
-
-function isSafeMain(main: string): boolean {
-  if (!main || main.startsWith("/") || main.includes("\\") || main.includes("..")) {
-    return false
-  }
-  return /^[A-Za-z0-9._/-]+$/.test(main)
 }
 
 function countFiles(dir: string): number {

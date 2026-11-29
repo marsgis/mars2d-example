@@ -15,23 +15,10 @@ import path from "node:path"
 export const MANUAL_MANIFEST_FILE = "public/config/example.json"
 export const CONFIG_MAP_FILE = "public/config/example-config.json"
 
-export const CONFIG_FIELD_ORDER = [
-  "name",
-  "thumbnail",
-  "hasPannel",
-  "api",
-  "tags",
-  "libs",
-  "resources",
-  "params",
-  "download",
-  "hidden",
-  "pannelFiles",
-  "devOnly",
-]
+export const CONFIG_FIELD_ORDER = ["name", "thumbnail", "hasPannel", "api", "tags", "libs", "resources", "params", "hidden", "pannelFiles", "devOnly"]
 
-const CATEGORY_FIELD_ORDER = ["name", "icon", "details", "download", "hiddenOnline"]
-const GROUP_FIELD_ORDER = ["name", "details", "download", "hiddenOnline"]
+const CATEGORY_FIELD_ORDER = ["name", "icon", "details"]
+const GROUP_FIELD_ORDER = ["name", "details"]
 const LEAF_FIELD_ORDER = ["main", "key", "label"]
 
 /** meta 顶层不进入配置 map 的字段；退役字段保留兼容时直接丢弃 */
@@ -51,14 +38,14 @@ const RESERVED_META_FIELDS = new Set([
 ])
 
 /** meta.variants[key] 可覆盖的基础配置字段；label 属于分组树，不进入配置 */
-const VARIANT_CONFIG_FIELDS = new Set(["api", "libs", "resources", "params", "download", "hidden"])
+const VARIANT_CONFIG_FIELDS = new Set(["api", "libs", "resources", "params", "hidden"])
 
-const BOOLEAN_META_FIELDS = ["download", "hidden", "devOnly"]
+const BOOLEAN_META_FIELDS = ["hidden", "devOnly"]
 const STRING_META_FIELDS = ["name", "api", "params"]
 const ARRAY_META_FIELDS = ["libs", "resources"]
 
-const CATEGORY_FIELDS = new Set(["name", "icon", "details", "download", "hiddenOnline", "children"])
-const GROUP_FIELDS = new Set(["name", "details", "download", "hiddenOnline", "children"])
+const CATEGORY_FIELDS = new Set(["name", "icon", "details", "children"])
+const GROUP_FIELDS = new Set(["name", "details", "children"])
 const LEAF_FIELDS = new Set(["main", "key", "label"])
 
 const KEY_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]*$/
@@ -505,11 +492,6 @@ function validateManifestNode(node, level, label, errors, seenNames) {
   for (const field of ["icon", "details"]) {
     if (node[field] !== undefined && typeof node[field] !== "string") {
       errors.push(label + "." + field + " 必须是字符串")
-    }
-  }
-  for (const field of ["download", "hiddenOnline"]) {
-    if (node[field] !== undefined && typeof node[field] !== "boolean") {
-      errors.push(label + "." + field + " 必须是布尔值")
     }
   }
   if (!Array.isArray(node.children)) {

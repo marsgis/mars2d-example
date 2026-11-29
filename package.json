@@ -19,7 +19,6 @@
     "@icon-park/svg": "^1.4.2",
     "@marsgis/editor": "^1.6.3",
     "ant-design-vue": "^4.2.6",
-    "axios": "^1.21.1",
     "dayjs": "^1.11.23",
     "echarts": "^6.1.0",
     "localforage": "^1.10.0",

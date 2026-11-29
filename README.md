@@ -47,7 +47,6 @@
 | 地图       | mars2d                                     | ^3.5.2           |
 | 地图底层   | Leaflet（mars2d 传递依赖）                 | 1.9.4            |
 | 状态管理   | vuex                                       | ^4.1.0           |
-| 请求       | axios                                      | ^1.21.1          |
 | 代码编辑器 | monaco-editor / @marsgis/editor            | ^0.58.0 / ^1.6.3 |
 | 图表       | echarts                                    | ^6.1.0           |
 
@@ -232,12 +231,11 @@ npm run build
 
 环境变量定义在 .env / .env.development，经 vite 的 define 注入到 `process.env`：
 
-| 名称                       | 作用                                     | .env        | .env.development | 是否必填              |
-| -------------------------- | ---------------------------------------- | ----------- | ---------------- | --------------------- |
-| VITE_BASE_URL              | 部署 base 目录（同时作为构建输出子目录） | /           | /                | 必填                  |
-| VITE_EXAMPLE_SOURCE_PATH   | 示例源码目录位置（编辑器定位源码用）     | example     | src/example      | 必填                  |
-| VITE_MARS2D_HOST           | 官网文档域名前缀                         | //mars2d.cn | —                | 否（.env 已给默认值） |
-| VITE_THUMBNAIL_PUBLIC_PATH | 缩略图公共前缀；留空跟随示例目录         | 空          | 空               | 否                    |
+| 名称                     | 作用                                     | .env        | .env.development | 是否必填              |
+| ------------------------ | ---------------------------------------- | ----------- | ---------------- | --------------------- |
+| VITE_BASE_URL            | 部署 base 目录（同时作为构建输出子目录） | /           | /                | 必填                  |
+| VITE_EXAMPLE_SOURCE_PATH | 示例源码目录位置（编辑器定位源码用）     | example     | src/example      | 必填                  |
+| VITE_MARS2D_HOST         | 官网文档域名前缀                         | //mars2d.cn | —                | 否（.env 已给默认值） |
 
 代理配置：无（vite.config.mts 未配置 server.proxy）。
 
@@ -289,7 +287,7 @@ npm run build
 
 ### 工具函数
 
-- `src/utils/mars-util.ts`：getQueryString（URL 参数）、getExampleId（解析示例 id）、isLonLat、setAutoHeight（返回清理函数）、isPc
+- `src/utils/mars-util.ts`：getQueryString（URL 参数）、getExampleId / normalizeExampleId（解析示例 id）、isLonLat、setAutoHeight（返回清理函数）、renderExampleEmptyState（空态渲染）、fetchJson（fetch 封装）
 - `src/utils/map-work.ts`：面板与 map.js 业务的就绪桥接。getMapWork（取 window.mapWork）、isMapWorkReady、markMapWorkReady（框架侧标记就绪）、onMapWorkReady（面板侧等待就绪，支持探测兜底）
 
 ### 接口模块与状态模块
@@ -299,9 +297,9 @@ npm run build
 
 ## 数据流与接口约定
 
-- 请求实例位置：`src/utils/request.ts` 提供统一 axios 实例（15s 超时）；需要 JSON 时优先用 `mars-util.ts` 的 `fetchJson`，示例内也可按各自数据源直接请求
+- 请求封装：`src/utils/mars-util.ts` 的 `fetchJson`（原生 fetch，15s 超时）；需要 JSON 时优先使用，示例内也可按各自数据源直接请求
 - baseURL 来源：无统一配置；示例内按各自数据源使用完整 URL（如 `//data.mars2d.cn/file/...`）
-- 地图配置加载：不走 axios，使用 `mars2d.Util.fetchJson` 读取 `config/config.json`（public/temp/js/common.js）
+- 地图配置加载：不使用项目封装，使用 `mars2d.Util.fetchJson` 读取 `config/config.json`（public/temp/js/common.js）
 - 鉴权：无（纯示例项目，不涉及登录态）
 - 拦截器 / 错误处理：无统一拦截器；各示例自行处理请求异常；config.json 加载失败时通过 globalAlert 弹窗提示（common.js）
 - 超时与取消：无统一配置

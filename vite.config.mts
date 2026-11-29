@@ -8,14 +8,10 @@ export default ({ mode, command }: ConfigEnv) => {
   const root = process.cwd()
   // 获取 .env 文件里定义的环境变量
   const ENV = loadEnv(mode, root)
-  // 缩略图默认随示例目录（default 构建），部署到 CDN 时用 VITE_THUMBNAIL_PUBLIC_PATH 显式指定前缀。
-  const thumbnailPublicPath = ENV.VITE_THUMBNAIL_PUBLIC_PATH || ""
-  // 插件加载哪些、顺序如何由 build/vite-plugins.mts 统一维护
+  // 插件顺序由 build/vite-plugins.mts 统一维护
   const examplePlugins = createExamplePlugins({ command, mode })
 
   console.log(`当前环境信息：`, mode)
-  console.log(`ENV：`, ENV)
-  console.log(`缩略图前缀：`, thumbnailPublicPath || "跟随示例目录")
 
   return defineConfig({
     base: ENV.VITE_BASE_URL,
@@ -34,7 +30,6 @@ export default ({ mode, command }: ConfigEnv) => {
         BASE_URL: ENV.VITE_BASE_URL,
         EXAMPLE_SOURCE_PATH: ENV.VITE_EXAMPLE_SOURCE_PATH,
         MARS2D_HOST: ENV.VITE_MARS2D_HOST,
-        THUMBNAIL_PUBLIC_PATH: thumbnailPublicPath,
       },
     },
     resolve: {
@@ -120,11 +115,6 @@ export default ({ mode, command }: ConfigEnv) => {
       // 默认情况下 若 outDir 在 root 目录下， 则 Vite 会在构建时清空该目录。
       emptyOutDir: true,
     },
-    plugins: [
-      // 面板 glob 收敛必须在 Vue 编译前；其余插件的顺序由 build/vite-plugins.mts 维护
-      ...examplePlugins.beforeVue,
-      vue(),
-      ...examplePlugins.afterVue,
-    ],
+    plugins: [vue(), ...examplePlugins],
   })
 }

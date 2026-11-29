@@ -28,9 +28,8 @@ export function createEditorConfig(overrides: Partial<Config> = {}): Config {
   const baseUrl = process.env.BASE_URL || "/"
   // dev 下示例源码在 src/example，生产构建在 example；缩略图必须跟示例源目录一致
   const exampleSourcePath = (process.env.EXAMPLE_SOURCE_PATH || "example").replace(/^\/+|\/+$/g, "")
-  // 缩略图随示例目录发布（dev 跟 EXAMPLE_SOURCE_PATH）；需要 CDN 时由 VITE_THUMBNAIL_PUBLIC_PATH 指定前缀。
-  // 编辑器直接拼接 `前缀 + thumbnail`，外部配置漏写结尾 / 时在此补齐，避免整站缩略图 404。
-  const thumbnailPublicPath = process.env.THUMBNAIL_PUBLIC_PATH || `${baseUrl}${exampleSourcePath}/`
+  // 缩略图随示例目录发布（dev 跟 EXAMPLE_SOURCE_PATH）
+  const thumbnailPublicPath = `${baseUrl}${exampleSourcePath}/`
   // @marsgis/editor 取 lib 地址时会先拼 libPublicPath，再给 “/” 开头的结果补一次 baseUrl：
   // 子路径部署下 libPublicPath=/developer/lib/ 会被拼成 /developer//developer/lib/… 而 404。
   // 这里改用带当前站点 origin 的绝对地址绕开二次拼接（内核只拼相对地址、原样放行 http(s) 地址）；
@@ -41,7 +40,7 @@ export function createEditorConfig(overrides: Partial<Config> = {}): Config {
     baseUrl,
     // public/lib 由 Vite 原样复制到 base 目录下
     libPublicPath,
-    thumbnailPublicPath: thumbnailPublicPath.endsWith("/") ? thumbnailPublicPath : `${thumbnailPublicPath}/`,
+    thumbnailPublicPath,
     // 列表页不加载 includeLibs.js，此时保持空对象，与编辑器默认值一致
     configLibs: window.configLibs ?? {},
     // 2D 站点固定 mars2d；不传时编辑器默认按 mars3d 组装 lib 路径
