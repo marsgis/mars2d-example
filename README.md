@@ -20,9 +20,9 @@
 
 这是一个基于 Vue 3 开发的 Mars2D 功能示例演示项目，面向 Mars2D 平台的使用者与学习者：以「示例列表 → 打开示例 → 阅读/编辑源码 → 实时运行」为核心闭环，用 185 个独立示例演示 Mars2D 二维地图平台的各功能点（地图创建、控件、瓦片图层、矢量图层、矢量数据、空间分析等）。
 
-> 本仓库是 Mars2D 功能示例的 Vue 3 版源码。Mars2D 目前开源维护的仓库共 3 个：[mars2d](https://github.com/marsgis/mars2d)（SDK 与仓库导航）、[mars2d-example](https://github.com/marsgis/mars2d-example)（本仓库）、[mars2d-templates](https://github.com/marsgis/mars2d-templates)（项目模板）。
+> 本仓库是 Mars2D 功能示例的源码。Mars2D 目前开源维护的仓库共 3 个：[mars2d](https://github.com/marsgis/mars2d)（SDK 与仓库导航）、[mars2d-example](https://github.com/marsgis/mars2d-example)（本仓库）、[mars2d-templates](https://github.com/marsgis/mars2d-templates)（项目模板）。
 
-> 如果您不熟悉 Vue，对原生 JS 比较熟悉，可以阅读[功能示例原生JS版教程](http://mars2d.cn/docs/guide/example-es5/)；原生 JS 版示例未单独开源。
+
 
 ## 项目特性
 
