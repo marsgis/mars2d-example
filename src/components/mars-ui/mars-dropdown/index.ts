@@ -1,0 +1,26 @@
+import { Dropdown } from "ant-design-vue"
+import { App, defineComponent, h } from "vue"
+import "./dropdown.less"
+
+/**
+ * 下拉菜单
+ *
+ * @copyright mars2d.cn
+ * @author 木遥 2022-01-01
+ */
+
+const MarsDropdown = defineComponent({
+  name: "mars-dropdown-menu",
+  inheritAttrs: false,
+  props: { overlayClassName: String },
+  setup(props, context) {
+    return () =>
+      h(Dropdown, { ...context.attrs, overlayClassName: ["mars-dropdown-menu", props.overlayClassName].filter(Boolean).join(" ") }, context.slots)
+  },
+})
+
+export function install(app: App): App {
+  app.component(MarsDropdown.name!, MarsDropdown)
+  return app
+}
+export default MarsDropdown

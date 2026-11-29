@@ -1,0 +1,8 @@
+{
+  "name": "动态水球点",
+  "api": "DivGraphic",
+  "libs": [
+    "mars2d",
+    "echarts-liquidfill"
+  ]
+}

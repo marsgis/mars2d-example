@@ -1,0 +1,4 @@
+{
+  "name": "GeoServer矢量服务查询(OGC WFS)",
+  "api": "QueryGeoServer"
+}

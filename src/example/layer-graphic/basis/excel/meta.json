@@ -1,0 +1,8 @@
+{
+  "name": "Excel、CSV格式加载",
+  "api": "GraphicLayer",
+  "libs": [
+    "mars2d",
+    "xlsx"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "TIF影像文件加载",
+  "api": "ImageLayer",
+  "libs": [
+    "mars2d",
+    "geotiff"
+  ]
+}

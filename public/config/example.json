@@ -1,0 +1,774 @@
+[
+  {
+    "name": "快速开始",
+    "icon": "fa-globe",
+    "children": [
+      {
+        "name": "创建地图",
+        "details": "演示 new mars2d.Map() 构造场景时支持的一些参数",
+        "children": [
+          {
+            "main": "map/create/options"
+          },
+          {
+            "main": "map/create/json"
+          }
+        ]
+      },
+      {
+        "name": "UI控件样板",
+        "details": "当前所有示例涉及的UI控件及交互演示",
+        "children": [
+          {
+            "main": "map/create/ui"
+          },
+          {
+            "main": "map/create/gui"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "二维场景",
+    "icon": "fa-cubes",
+    "children": [
+      {
+        "name": "场景参数化",
+        "details": "地图所有参数均可以存储在json或后端服务中",
+        "children": [
+          {
+            "main": "map/options/options"
+          },
+          {
+            "main": "map/options/center"
+          },
+          {
+            "main": "map/options/basemaps"
+          },
+          {
+            "main": "map/options/layers"
+          },
+          {
+            "main": "map/options/control"
+          }
+        ]
+      },
+      {
+        "name": "地图基础控制",
+        "children": [
+          {
+            "main": "map/control/event"
+          },
+          {
+            "main": "map/control/destroy"
+          },
+          {
+            "main": "map/control/offline"
+          }
+        ]
+      },
+      {
+        "name": "视图切换和对比",
+        "children": [
+          {
+            "main": "map/double/compare"
+          },
+          {
+            "main": "map/double/cesium"
+          }
+        ]
+      },
+      {
+        "name": "场景背景控制",
+        "children": [
+          {
+            "main": "thing/expImg"
+          },
+          {
+            "main": "thing/bookmark"
+          },
+          {
+            "main": "map/manager/backgroundImage"
+          },
+          {
+            "main": "map/control/mask-div"
+          }
+        ]
+      },
+      {
+        "name": "鼠标交互控制",
+        "children": [
+          {
+            "main": "map/manager/pointTrans"
+          },
+          {
+            "main": "map/manager/keyboardRoam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "控件",
+    "icon": "fa-briefcase",
+    "children": [
+      {
+        "name": "内置控件",
+        "details": "内置的控件，直接按需调用即可",
+        "children": [
+          {
+            "main": "control/inside/contextmenu"
+          },
+          {
+            "main": "control/inside/popup"
+          },
+          {
+            "main": "control/inside/tooltip"
+          },
+          {
+            "main": "control/inside/smallTooltip"
+          }
+        ]
+      },
+      {
+        "name": "按钮控件",
+        "children": [
+          {
+            "main": "control/leaflet/zoom"
+          },
+          {
+            "main": "control/basis/toolBar"
+          },
+          {
+            "main": "control/basis/toolButton"
+          },
+          {
+            "main": "control/basis/geolocation"
+          }
+        ]
+      },
+      {
+        "name": "面板控件",
+        "children": [
+          {
+            "main": "control/leaflet/layers"
+          },
+          {
+            "main": "control/leaflet/scale"
+          },
+          {
+            "main": "control/basis/locationBar"
+          },
+          {
+            "main": "control/basis/mapSwich"
+          },
+          {
+            "main": "control/basis/slider"
+          },
+          {
+            "main": "control/basis/overviewMap"
+          },
+          {
+            "main": "control/basis/mapSplit"
+          },
+          {
+            "main": "control/basis/poiQueryButton"
+          }
+        ]
+      },
+      {
+        "name": "控件的管理",
+        "children": [
+          {
+            "main": "control/basis/display"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "瓦片图层",
+    "icon": "fa-photo",
+    "children": [
+      {
+        "name": "在线地图服务",
+        "details": "支持直接加载常用的互联网在线地图服务",
+        "children": [
+          {
+            "main": "layer-tile/online/tdt"
+          },
+          {
+            "main": "layer-tile/online/gaode"
+          },
+          {
+            "main": "layer-tile/online/tentect"
+          },
+          {
+            "main": "layer-tile/online/baidu"
+          },
+          {
+            "main": "layer-tile/online/google"
+          },
+          {
+            "main": "layer-tile/online/mapbox"
+          },
+          {
+            "main": "layer-tile/online/arcgis-online"
+          },
+          {
+            "main": "layer-tile/online/osm"
+          },
+          {
+            "main": "layer-tile/online/geovisearth"
+          },
+          {
+            "main": "layer-tile/online/supermap"
+          },
+          {
+            "main": "layer-tile/online/traffic-time"
+          }
+        ]
+      },
+      {
+        "name": "不同坐标系(可离线)",
+        "details": "支持各种坐标系服务",
+        "children": [
+          {
+            "main": "layer-tile/crs/image"
+          },
+          {
+            "main": "layer-tile/crs/epsg3857"
+          },
+          {
+            "main": "layer-tile/crs/epsg4326"
+          },
+          {
+            "main": "layer-tile/crs/epsg4490"
+          },
+          {
+            "main": "layer-tile/crs/pgis"
+          },
+          {
+            "main": "layer-tile/crs/proj4"
+          }
+        ]
+      },
+      {
+        "name": "标准瓦片服务",
+        "details": "支持加载在离线或私有环境发布的各种标准服务",
+        "children": [
+          {
+            "main": "layer-tile/type/image"
+          },
+          {
+            "main": "layer-tile/type/image-kriging"
+          },
+          {
+            "main": "layer-tile/type/image-rectangle"
+          },
+          {
+            "main": "layer-tile/type/image-rotated"
+          },
+          {
+            "main": "layer-tile/type/xyz"
+          },
+          {
+            "main": "layer-tile/type/xyz-rectangle"
+          },
+          {
+            "main": "layer-tile/type/wms"
+          },
+          {
+            "main": "layer-tile/type/wmts"
+          },
+          {
+            "main": "layer-tile/type/arcgis-tile"
+          },
+          {
+            "main": "layer-tile/type/arcgis-image"
+          },
+          {
+            "main": "layer-tile/type/arcgis-cache"
+          },
+          {
+            "main": "layer-tile/type/arcgis-cache-proj4"
+          },
+          {
+            "main": "layer-tile/type/arcgis-compact"
+          },
+          {
+            "main": "layer-tile/type/sm-tile"
+          },
+          {
+            "main": "layer-tile/type/image-tif"
+          }
+        ]
+      },
+      {
+        "name": "图层参数及控制",
+        "children": [
+          {
+            "main": "layer-tile/manage/layers"
+          },
+          {
+            "main": "layer-tile/manage/chinaCRS"
+          },
+          {
+            "main": "layer-tile/manage/mask"
+          },
+          {
+            "main": "layer-tile/manage/customColor"
+          },
+          {
+            "main": "layer-tile/manage/customColor-gray"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "矢量图层",
+    "icon": "fa-server",
+    "children": [
+      {
+        "name": "矢量数据图层",
+        "children": [
+          {
+            "main": "layer-graphic/basis/graphicLayer"
+          },
+          {
+            "main": "layer-graphic/basis/busineData"
+          },
+          {
+            "main": "layer-graphic/basis/label-layer"
+          },
+          {
+            "main": "layer-graphic/basis/excel"
+          }
+        ]
+      },
+      {
+        "name": "GeoJson矢量图层",
+        "children": [
+          {
+            "main": "layer-graphic/file/geojson"
+          },
+          {
+            "main": "layer-graphic/file/shp2json"
+          },
+          {
+            "main": "layer-graphic/file/kml2json"
+          },
+          {
+            "main": "layer-graphic/file/geojson-polygon"
+          }
+        ]
+      },
+      {
+        "name": "WFS矢量服务",
+        "children": [
+          {
+            "main": "layer-graphic/wfs/pbf"
+          },
+          {
+            "main": "layer-graphic/wfs/ogc-wfs"
+          },
+          {
+            "main": "layer-graphic/wfs/arcgis-dynamic"
+          },
+          {
+            "main": "layer-graphic/wfs/arcgis-feature"
+          }
+        ]
+      },
+      {
+        "name": "其他矢量图层",
+        "children": [
+          {
+            "main": "layer-graphic/other/day-night"
+          },
+          {
+            "main": "layer-graphic/other/graticule"
+          }
+        ]
+      },
+      {
+        "name": "矢量服务查询",
+        "children": [
+          {
+            "main": "query/arcgis"
+          },
+          {
+            "main": "query/arcgisPolygon"
+          },
+          {
+            "main": "query/geoserver"
+          },
+          {
+            "main": "query/poi"
+          },
+          {
+            "main": "query/route"
+          },
+          {
+            "main": "query/routeList"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "矢量数据",
+    "icon": "fa-puzzle-piece",
+    "children": [
+      {
+        "name": "统一机制",
+        "details": "所有矢量对象的使用机制基本上是一致的，只是类型的差异",
+        "children": [
+          {
+            "main": "graphic/base/latlng"
+          },
+          {
+            "main": "graphic/base/style"
+          },
+          {
+            "main": "graphic/base/attr"
+          }
+        ]
+      },
+      {
+        "name": "点状数据",
+        "children": [
+          {
+            "main": "graphic/basis/marker"
+          },
+          {
+            "main": "graphic/basis/marker-magic"
+          },
+          {
+            "main": "graphic/basis/marker-pulse"
+          },
+          {
+            "main": "graphic/basis/bouncingMarker"
+          },
+          {
+            "main": "graphic/basis/marker-labe"
+          },
+          {
+            "main": "graphic/basis/movingMarker"
+          },
+          {
+            "main": "graphic/basis/point"
+          },
+          {
+            "main": "graphic/basis/label"
+          },
+          {
+            "main": "graphic/divGraphic/basis"
+          },
+          {
+            "main": "graphic/basis/marker-pulse-daxue"
+          },
+          {
+            "main": "graphic/divGraphic/ident"
+          },
+          {
+            "main": "graphic/divGraphic/camera"
+          },
+          {
+            "main": "graphic/divGraphic/echarts-liquidfill"
+          },
+          {
+            "main": "layer-graphic/basis/canvas-marker"
+          },
+          {
+            "main": "layer-graphic/basis/cluster"
+          }
+        ]
+      },
+      {
+        "name": "线状数据",
+        "children": [
+          {
+            "main": "graphic/basis/polyline"
+          },
+          {
+            "main": "graphic/basis/polyline-text"
+          },
+          {
+            "main": "graphic/basis/polyDecorator"
+          },
+          {
+            "main": "graphic/basis/polyline-offset"
+          },
+          {
+            "main": "graphic/basis/hotline"
+          },
+          {
+            "main": "graphic/basis/polyline-oneBeltOneRoad"
+          },
+          {
+            "main": "graphic/basis/antpath"
+          },
+          {
+            "main": "graphic/basis/arc-polyline"
+          },
+          {
+            "main": "graphic/basis/polyline-snakeIn"
+          },
+          {
+            "main": "layer-graphic/basis/snakeIn"
+          }
+        ]
+      },
+      {
+        "name": "面状数据",
+        "children": [
+          {
+            "main": "graphic/basis/polygon"
+          },
+          {
+            "main": "graphic/basis/rectangle"
+          },
+          {
+            "main": "graphic/basis/image"
+          },
+          {
+            "main": "graphic/basis/image-canvas"
+          },
+          {
+            "main": "graphic/basis/circle"
+          },
+          {
+            "main": "graphic/basis/circle-sector"
+          },
+          {
+            "main": "graphic/basis/ellipse"
+          },
+          {
+            "main": "graphic/basis/rain"
+          },
+          {
+            "main": "graphic/basis/snow"
+          }
+        ]
+      },
+      {
+        "name": "综合应用案例",
+        "children": [
+          {
+            "main": "graphic/apply/cylinder-gdp"
+          },
+          {
+            "main": "graphic/apply/quyu-num"
+          },
+          {
+            "main": "graphic/apply/district"
+          },
+          {
+            "main": "graphic/apply/typhoon"
+          }
+        ]
+      },
+      {
+        "name": "编辑及控制",
+        "children": [
+          {
+            "main": "layer-graphic/draw/draw"
+          },
+          {
+            "main": "layer-graphic/draw/military"
+          },
+          {
+            "main": "graphic/fun/isInPoly"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "空间分析",
+    "icon": "fa-futbol-o",
+    "children": [
+      {
+        "name": "测量分析",
+        "children": [
+          {
+            "main": "thing/measure"
+          }
+        ]
+      },
+      {
+        "name": "客户端分析",
+        "children": [
+          {
+            "main": "turf/random"
+          },
+          {
+            "main": "turf/grid"
+          },
+          {
+            "main": "turf/points"
+          },
+          {
+            "main": "turf/nearest-point"
+          },
+          {
+            "main": "turf/line"
+          },
+          {
+            "main": "turf/lineIntersect"
+          },
+          {
+            "main": "turf/nearest-point-onLine"
+          },
+          {
+            "main": "turf/shortest-path"
+          },
+          {
+            "main": "turf/polygon"
+          },
+          {
+            "main": "turf/intersect"
+          },
+          {
+            "main": "turf/polygon-clip"
+          },
+          {
+            "main": "turf/isobands"
+          },
+          {
+            "main": "turf/buffer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "其他图层",
+    "icon": "fa-street-view",
+    "children": [
+      {
+        "name": "热力图",
+        "children": [
+          {
+            "main": "layer-other/heatLayer"
+          }
+        ]
+      },
+      {
+        "name": "MapV支持",
+        "children": [
+          {
+            "main": "layer-other/mapv/grid-honeycomb"
+          },
+          {
+            "main": "layer-other/mapv/grid-point"
+          },
+          {
+            "main": "layer-other/mapv/point-weibo"
+          },
+          {
+            "main": "layer-other/mapv/dynamic-point"
+          },
+          {
+            "main": "layer-other/mapv/polyline"
+          },
+          {
+            "main": "layer-other/mapv/polyline-intensity"
+          },
+          {
+            "main": "layer-other/mapv/dynamic-line"
+          },
+          {
+            "main": "layer-other/mapv/line-forceEdgeBunding"
+          },
+          {
+            "main": "layer-other/mapv/qianxi"
+          },
+          {
+            "main": "layer-other/mapv/qianxi-time"
+          },
+          {
+            "main": "layer-other/mapv/polygon"
+          }
+        ]
+      },
+      {
+        "name": "ECharts支持",
+        "children": [
+          {
+            "main": "layer-other/echarts/marker-pie"
+          },
+          {
+            "main": "layer-other/echarts/marker-table"
+          },
+          {
+            "main": "layer-other/echarts/echarts-sandian1"
+          },
+          {
+            "main": "layer-other/echarts/echarts-sandian2"
+          },
+          {
+            "main": "layer-other/echarts/echarts-sandian3"
+          },
+          {
+            "main": "layer-other/echarts/sandian-weibo"
+          },
+          {
+            "main": "layer-other/echarts/outflow-line"
+          },
+          {
+            "main": "layer-other/echarts/inflow-line"
+          },
+          {
+            "main": "layer-other/echarts/line1"
+          },
+          {
+            "main": "layer-other/echarts/line2"
+          },
+          {
+            "main": "layer-other/echarts/line3"
+          },
+          {
+            "main": "layer-other/echarts/lineroad"
+          },
+          {
+            "main": "layer-other/echarts/lineroad2"
+          },
+          {
+            "main": "layer-other/echarts/lineroad3"
+          }
+        ]
+      },
+      {
+        "name": "第三方Leaflet插件",
+        "details": "基于Leaflet的第三方插件，与Mars2D库无关，但可以兼容使用，如有问题自行修改对应插件源码",
+        "children": [
+          {
+            "main": "thirdParty/rotate"
+          },
+          {
+            "main": "thirdParty/osmbuildings"
+          },
+          {
+            "main": "thirdParty/mapboxgl"
+          },
+          {
+            "main": "thirdParty/wind"
+          },
+          {
+            "main": "thirdParty/timeDimension"
+          },
+          {
+            "main": "thirdParty/trackplayback"
+          },
+          {
+            "main": "thirdParty/geojson-canvas"
+          }
+        ]
+      }
+    ]
+  }
+]

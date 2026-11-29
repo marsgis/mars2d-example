@@ -1,0 +1,8 @@
+{
+  "name": "道路拥堵图",
+  "api": "EchartsLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-echarts"
+  ]
+}

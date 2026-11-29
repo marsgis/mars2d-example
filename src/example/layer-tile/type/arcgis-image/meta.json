@@ -1,0 +1,8 @@
+{
+  "name": "ArcGIS ImageServer",
+  "api": "ArcGisImageLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-esri"
+  ]
+}

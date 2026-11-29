@@ -1,0 +1,7 @@
+{
+  "name": "GeoJson大数据面(Canvas合并渲染)",
+  "libs": [
+    "mars2d",
+    "CanvasGeojsonLayer"
+  ]
+}

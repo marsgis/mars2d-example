@@ -1,0 +1,8 @@
+{
+  "name": "动态轨迹",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ]
+}

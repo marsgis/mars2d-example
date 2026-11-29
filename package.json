@@ -1,0 +1,84 @@
+{
+  "name": "mars2d-example",
+  "version": "3.5.0",
+  "description": "在Vue3技术栈下的Mars2D平台 功能示例 演示项目",
+  "scripts": {
+    "serve": "node build/generate-example-manifest.mjs --mode dev && vite --host",
+    "dev": "node build/generate-example-manifest.mjs --mode dev && vite",
+    "preview": "vite preview",
+    "build": "npm run lint && npm run format:check && node build/generate-example-manifest.mjs --mode build && vite build",
+    "generate:examples": "node build/generate-example-manifest.mjs",
+    "check:examples": "node build/generate-example-manifest.mjs --mode build --check",
+    "lint": "vue-tsc --noEmit --skipLibCheck && npm run eslint",
+    "lint:fix": "vue-tsc --noEmit --skipLibCheck && npm run eslint -- --fix",
+    "eslint": "eslint ./src/**/*.{js,vue,ts}",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,vue}\" \"build/**/*.{mjs,mts}\" \"*.{js,mjs,ts,mts}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,vue}\" \"build/**/*.{mjs,mts}\" \"*.{js,mjs,ts,mts}\""
+  },
+  "dependencies": {
+    "@icon-park/svg": "^1.4.2",
+    "@marsgis/editor": "^1.6.3",
+    "ant-design-vue": "^4.2.6",
+    "axios": "^1.21.1",
+    "dayjs": "^1.11.23",
+    "echarts": "^6.1.0",
+    "localforage": "^1.10.0",
+    "lodash": "^4.18.1",
+    "lodash-es": "^4.18.1",
+    "mars2d": "^3.5.2",
+    "monaco-editor": "^0.58.0",
+    "nprogress": "^0.2.0",
+    "uuid": "^14.0.3",
+    "vue": "^3.5.46",
+    "vue-color-kit": "^1.0.6",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/leaflet": "^1.9.23",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-promise": "^7.3.0",
+    "eslint-plugin-vue": "^10.12.1",
+    "globals": "^17.13.0",
+    "less": "^4.9.1",
+    "neostandard": "^0.14.1",
+    "prettier": "3.10.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vue-tsc": "^3.3.13"
+  },
+  "overrides": {
+    "@typescript-eslint/eslint-plugin": "$@typescript-eslint/eslint-plugin",
+    "@typescript-eslint/parser": "$@typescript-eslint/parser"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marsgis/mars2d-example.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marsgis/mars2d-example/issues",
+    "email": "wh@marsgis.cn"
+  },
+  "keywords": [
+    "marsgis",
+    "mars2d",
+    "leaflet",
+    "vue",
+    "vue3",
+    "gis",
+    "webgis"
+  ],
+  "author": "mars2d",
+  "license": "Apache-2.0",
+  "homepage": "http://mars2d.cn"
+}

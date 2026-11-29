@@ -1,0 +1,8 @@
+{
+  "name": "ArcGIS MapServer",
+  "api": "ArcGisTileLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-esri"
+  ]
+}

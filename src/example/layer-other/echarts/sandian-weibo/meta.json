@@ -1,0 +1,8 @@
+{
+  "name": "散点图微博签到",
+  "api": "EchartsLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-echarts"
+  ]
+}

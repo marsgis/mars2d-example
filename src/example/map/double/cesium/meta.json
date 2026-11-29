@@ -1,0 +1,11 @@
+{
+  "name": "二三维联动(与cesium)",
+  "api": "Map",
+  "libs": [
+    "mars2d",
+    "mars3d"
+  ],
+  "resources": [
+    "map.css"
+  ]
+}

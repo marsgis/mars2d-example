@@ -1,0 +1,7 @@
+{
+  "name": "浮动监控点",
+  "api": "DivGraphic",
+  "resources": [
+    "divCamera.css"
+  ]
+}

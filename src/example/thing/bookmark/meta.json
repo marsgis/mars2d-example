@@ -1,0 +1,7 @@
+{
+  "name": "视角书签",
+  "api": "ExpImg",
+  "resources": [
+    "/lib/dom2img/modern-screenshot.js"
+  ]
+}

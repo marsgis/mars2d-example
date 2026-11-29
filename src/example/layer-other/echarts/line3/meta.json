@@ -1,0 +1,8 @@
+{
+  "name": "流向动态效果",
+  "api": "EchartsLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-echarts"
+  ]
+}

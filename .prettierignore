@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-thumbnails/
+coverage/
+
+# 第三方库与生成数据
+public/lib/
+public/temp/
+public/config/example-config.json
+
+# 本地调试目录（.gitignore 已排除）
+src/example/a-test/
+
+# 锁文件由 npm 生成
+package-lock.json

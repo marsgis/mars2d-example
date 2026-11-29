@@ -1,0 +1,7 @@
+{
+  "name": "油气站标注",
+  "api": "DivGraphic",
+  "resources": [
+    "/temp/css/divGraphic.css"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ArcGIS MapServer动态服务",
+  "api": "ArcGisDynamicLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-esri"
+  ]
+}

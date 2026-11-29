@@ -1,0 +1,7 @@
+{
+  "name": "聚合点 图层",
+  "api": "ClusterLayer",
+  "resources": [
+    "custom-photo.css"
+  ]
+}

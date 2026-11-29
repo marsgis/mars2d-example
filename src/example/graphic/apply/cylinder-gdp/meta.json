@@ -1,0 +1,11 @@
+{
+  "name": "统计柱状图",
+  "api": "GeoJsonLayer",
+  "libs": [
+    "mars2d",
+    "echarts-gl"
+  ],
+  "resources": [
+    "gdp.css"
+  ]
+}

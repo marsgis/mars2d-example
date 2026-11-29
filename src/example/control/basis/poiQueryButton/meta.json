@@ -1,0 +1,8 @@
+{
+  "name": "POI兴趣点搜索",
+  "api": "ToolButton",
+  "resources": [
+    "PoiQueryButton.css",
+    "PoiQueryButton.js"
+  ]
+}

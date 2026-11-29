@@ -1,0 +1,8 @@
+{
+  "name": "台风轨迹",
+  "api": "Polyline",
+  "resources": [
+    "typhoon.css",
+    "Typhoon.js"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "时序轨迹路线",
+  "libs": [
+    "mars2d",
+    "leaflet-trackplayback"
+  ]
+}

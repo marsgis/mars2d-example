@@ -1,0 +1,4 @@
+{
+  "name": "arcgis离线瓦片",
+  "api": "ArcGisCacheLayer"
+}

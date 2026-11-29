@@ -1,0 +1,1156 @@
+:root {
+  --mars-brand-primary-color: var(--mars-primary-color);
+  --mars-brand-hover-color: var(--mars-hover-color);
+}
+
+.mars-workbench-panel,
+.mars-workbench-popup,
+.mars-example-dropdown,
+.mars-example-modal,
+.mars-example-popover {
+  --mars-bg: #141e29;
+  --mars-workbench-card-bg: #1a2632;
+  --mars-bg-soft: #263646;
+  --mars-border: #40556a;
+  --mars-workbench-divider: #304252;
+  --mars-workbench-active-bg: #2b4460;
+  --mars-workbench-scroll-thumb: #526b83;
+  --mars-text: #edf4fc;
+  --mars-text-weak: #b6c9df;
+  --mars-accent: #80bcff;
+  --mars-primary-color: #2463be;
+  --mars-hover-color: #2a6ace;
+  --mars-disable-color: #344454;
+
+  --mars-text-color: var(--mars-text);
+  --mars-tree-text: var(--mars-text);
+  --mars-tree-hover-text: var(--mars-text);
+  --mars-text-tree: var(--mars-border);
+  --mars-table-odd-bg: var(--mars-bg);
+  --mars-control-text: var(--mars-text);
+  --mars-control-placeholder: var(--mars-text-weak);
+  --mars-control-bg: var(--mars-bg-soft);
+  --mars-control-border: var(--mars-border);
+  --mars-close-color: var(--mars-bg-soft);
+  --mars-base-bg: var(--mars-workbench-card-bg);
+  --mars-base-border: var(--mars-border);
+  --mars-dropdown-bg: var(--mars-workbench-card-bg);
+  --mars-list-select: var(--mars-bg-soft);
+  --mars-list-active: var(--mars-workbench-active-bg);
+  --mars-msg-title-bg: var(--mars-bg-soft);
+  --mars-collapse-title-bg: var(--mars-bg-soft);
+  --mars-collapse-icon: var(--mars-text-weak);
+
+  .mars-button {
+    --mars-primary-color: var(--mars-brand-primary-color);
+    --mars-hover-color: var(--mars-brand-hover-color);
+  }
+}
+
+.mars-workbench-panel.mars-theme-light {
+  --mars-bg: #edf2f8;
+  --mars-workbench-card-bg: #fff;
+  --mars-bg-soft: #f4f7fb;
+  --mars-border: #c4d1e1;
+  --mars-workbench-divider: #d0dbe8;
+  --mars-workbench-active-bg: #dbe9fa;
+  --mars-workbench-scroll-thumb: #a2b1c6;
+  --mars-text: #14253d;
+  --mars-text-weak: #51657e;
+  --mars-accent: #1e65c2;
+  --mars-primary-color: #2463be;
+  --mars-hover-color: #205ab0;
+  --mars-disable-color: #e4ebf3;
+}
+
+.mars-example-workbench {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.mars-example-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-block {
+  padding: 10px;
+  border: 1px solid var(--mars-workbench-divider);
+  border-radius: 6px;
+  background: var(--mars-workbench-card-bg);
+}
+
+.mars-example-block__title {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 8px;
+  color: var(--mars-text, #e6eefb);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* 区块标题前的短竖条：与面板标题的强调条呼应，形成“页标题 → 区块标题”的层级 */
+.mars-example-block__title::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--mars-accent, #2f7cff);
+}
+
+.mars-example-block__title small {
+  display: block;
+  margin-top: 2px;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* 区块标题 + 右侧文档链接：同一行展示，避免链接单独占一行显得像标题 */
+.mars-example-block__head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 8px;
+
+  .mars-example-block__title {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+}
+
+.mars-example-block__link {
+  flex: none;
+  color: var(--mars-accent, #2f7cff);
+  font-size: 13px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(47, 124, 255, 0.7);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+.mars-example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.mars-example-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mars-example-action {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.mars-example-action .mars-button {
+  width: 100%;
+}
+
+.mars-example-action__note {
+  overflow: hidden;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 13px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mars-example-code {
+  display: block;
+  overflow-x: auto;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 11px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.mars-example-json {
+  max-height: 260px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 11px;
+  line-height: 17px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.mars-example-log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--mars-text-weak, #9db0c8);
+    font-size: 12px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 事件绑定行：事件名 + 状态点 + 行内操作按钮。
+   紧凑的事件操作区使用 26px 高度和 6px 圆角。 */
+.mars-example-event {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.mars-example-event__name {
+  flex: none;
+  width: 40px;
+  color: var(--mars-text, #e6eefb);
+  font-size: 12px;
+}
+
+.mars-example-event__status {
+  display: inline-flex;
+  flex: 1;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 11px;
+
+  /* 状态点：监听中为绿点带光晕，已解绑为暗点 */
+  &::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #35d07f;
+    box-shadow: 0 0 0 3px rgba(53, 208, 127, 0.14);
+  }
+}
+
+.mars-example-event.is-off .mars-example-event__status::before {
+  background: #5b6b83;
+  box-shadow: none;
+}
+
+.mars-example-event__actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.mars-example-panel .mars-example-event__actions .mars-button {
+  height: 26px;
+  min-width: 0;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mars-text, #e6eefb);
+  font-size: 12px;
+  line-height: 24px;
+  box-shadow: none;
+}
+
+.mars-example-panel .mars-example-event__actions .mars-button:not([disabled]):hover {
+  border-color: rgba(47, 124, 255, 0.68);
+  background: rgba(47, 124, 255, 0.18);
+  color: #ffffff;
+}
+
+/* 只有“当前该点”的动作（可用的“绑定”）才用主色；已绑定时它是禁用态，不会出现一排蓝块 */
+.mars-example-panel .mars-example-event__actions .mars-button:first-child:not([disabled]) {
+  border-color: transparent;
+  background: var(--mars-accent, #2f7cff);
+  color: #ffffff;
+}
+
+.mars-example-panel .mars-example-event__actions .mars-button:first-child:not([disabled]):hover {
+  background: #4a8dff;
+}
+
+.mars-example-panel .mars-example-event__actions .mars-button[disabled] {
+  border-color: transparent;
+  background: transparent;
+  color: rgba(230, 238, 251, 0.3);
+  cursor: not-allowed;
+}
+
+.mars-example-event-list {
+  column-count: 1;
+  margin-top: 6px;
+}
+
+.mars-example-event-group {
+  margin-bottom: 14px;
+
+  h4 {
+    margin: 0 0 5px;
+    color: var(--mars-text-weak, #9db0c8);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+}
+
+.mars-example-event-item {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 12px;
+  line-height: 20px;
+
+  code {
+    color: var(--mars-accent, #2f7cff);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    min-width: 0;
+    color: var(--mars-text, #e6eefb);
+  }
+}
+
+.mars-example-lang-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--mars-text, #e6eefb);
+    font-size: 12px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.mars-example-icons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mars-example-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-icon em {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mars-example-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.mars-example-spin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 12px;
+}
+
+.mars-example-dialog-text {
+  margin: 0;
+  padding: 10px;
+  color: #14253d;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mars-example-grid-cell {
+  padding: 8px 0;
+  border-radius: 4px;
+  background: rgba(47, 124, 255, 0.14);
+  color: var(--mars-text, #e6eefb);
+  font-size: 12px;
+  text-align: center;
+}
+
+.mars-example-hint {
+  margin: 6px 0 0;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 13px;
+}
+
+/* 表单：label 左、控件右 */
+.mars-example-field {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  margin-bottom: 6px;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 14px;
+  line-height: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.mars-example-field > span:first-child {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+
+  &:has(+ .mars-slider.ant-slider-horizontal.ant-slider-with-marks) {
+    align-self: start;
+  }
+}
+
+.mars-example-field > .ant-select,
+.mars-example-field > .ant-picker,
+.mars-example-field > .ant-input-number,
+.mars-example-field > .ant-input-affix-wrapper,
+.mars-example-field > .mars-input,
+.mars-example-field > .mars-textarea,
+.mars-example-field > .mars-input-group,
+.mars-example-field > .mars-color-picker,
+.mars-example-field > .mars-color-ramp {
+  width: 100%;
+  min-width: 0;
+}
+
+.mars-example-field--top {
+  align-items: start;
+}
+
+.mars-example-field--top > span:first-child {
+  min-height: 0;
+  padding-top: 7px;
+}
+
+.mars-example-field > .mars-input-group > .ant-space-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.mars-example-panel .ant-input,
+.mars-example-panel .ant-input-affix-wrapper,
+.mars-example-panel .ant-select-selector,
+.mars-example-panel .ant-picker,
+.mars-example-panel .ant-input-number {
+  background: var(--mars-bg-soft, rgba(255, 255, 255, 0.06)) !important;
+  border-color: var(--mars-border, rgba(255, 255, 255, 0.14)) !important;
+  color: var(--mars-text, #e6eefb) !important;
+}
+
+.mars-workbench-panel__content {
+  .ant-input,
+  .ant-input-number-input,
+  .ant-picker-input > input,
+  .ant-select-selection-item,
+  .ant-select-selection-placeholder,
+  .ant-checkbox-wrapper,
+  .ant-radio-wrapper {
+    font-size: 14px;
+  }
+
+  .mars-input.ant-input {
+    font-size: 14px !important;
+  }
+
+  .ant-input:not(.ant-input-affix-wrapper .ant-input),
+  .ant-input-affix-wrapper,
+  .ant-input-number,
+  .ant-picker,
+  .ant-select .ant-select-selector {
+    border-radius: 4px;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--mars-accent) !important;
+    }
+  }
+
+  .ant-form-item-label > label {
+    color: var(--mars-text-weak);
+  }
+
+  .mars-switch {
+    width: 34px;
+    min-width: 34px;
+    height: 18px;
+    border-radius: 9px;
+
+    .ant-switch-handle {
+      width: 14px;
+      height: 14px;
+
+      &::before {
+        border-radius: 50%;
+      }
+    }
+
+    &.ant-switch-checked .ant-switch-handle {
+      inset-inline-start: calc(100% - 16px);
+    }
+  }
+
+  .mars-color-bg {
+    border-color: var(--mars-border);
+    border-radius: 4px;
+  }
+
+  .mars-slider .ant-slider-track {
+    background-color: var(--mars-accent) !important;
+  }
+}
+
+.mars-example-field > .ant-checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 68px), max-content));
+  gap: 4px 12px;
+
+  .ant-checkbox-wrapper {
+    margin-inline: 0;
+  }
+}
+
+.mars-example-panel .ant-input::placeholder,
+.mars-example-panel .ant-select-selection-placeholder,
+.mars-workbench-panel .mars-example-panel .ant-picker .ant-picker-input > input::placeholder {
+  color: var(--mars-text-weak, #9db0c8) !important;
+}
+
+.mars-example-panel .ant-input-number-input,
+.mars-example-panel .ant-picker-input > input,
+.mars-example-panel .ant-select-selection-item {
+  color: var(--mars-text, #e6eefb) !important;
+}
+
+.mars-example-panel .ant-select-arrow,
+.mars-example-panel .ant-picker-suffix {
+  color: var(--mars-text-weak, #9db0c8) !important;
+}
+
+/* 地图 */
+.mars-example-map {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mars-example-map__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mars-example-map__row--between {
+  justify-content: space-between;
+}
+
+.mars-example-map__field {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.mars-example-map__field > span {
+  color: var(--mars-text-weak, #64748b);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mars-example-text {
+  margin: 0;
+  color: var(--mars-text-weak, #9db0c8);
+  font-size: 13px;
+  line-height: 18px;
+
+  a {
+    color: var(--mars-accent, #2f7cff);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.mars-example-block > p.mars-example-text:has(+ :not(.mars-example-text)) {
+  margin-bottom: 8px;
+}
+
+@container (max-width: 245px) {
+  .mars-example-field,
+  .mars-example-map__field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .mars-example-field > span:first-child {
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .mars-workbench-panel__content .ant-form-item-label,
+  .mars-workbench-panel__content .ant-form-item-control {
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline-start: 0;
+  }
+}
+
+/* ===== 示例内容统一暗色：ant-design 原生组件 ===== */
+.mars-example-panel .ant-table,
+.mars-example-panel .ant-table-container,
+.mars-example-panel .ant-table-content {
+  background: transparent;
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-table-thead > tr > th {
+  background: var(--mars-bg-soft) !important;
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-table-bordered .ant-table-cell,
+.mars-example-panel .ant-table-bordered > .ant-table-container {
+  border-color: var(--mars-border) !important;
+}
+
+.mars-workbench-panel .mars-example-panel :where(.ant-table-wrapper:not(.mars-noHeader-table)) .ant-table-tbody {
+  > tr:hover > td {
+    background: var(--mars-bg-soft) !important;
+  }
+
+  > tr.ant-table-row-selected > td {
+    background: var(--mars-workbench-active-bg) !important;
+  }
+}
+
+.mars-example-panel .ant-table-cell a {
+  color: var(--mars-accent);
+}
+
+.mars-example-panel .ant-table-placeholder,
+.mars-example-panel .ant-table-placeholder:hover > td {
+  background: transparent;
+  color: var(--mars-text-weak, #9db0c8);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-pagination :is(.ant-pagination-item, .ant-pagination-prev, .ant-pagination-next) {
+  background: var(--mars-bg-soft);
+  border-color: var(--mars-border);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-pagination :is(.ant-pagination-item > a, .ant-pagination-item-link, .ant-pagination-options) {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-pagination .ant-pagination-item-active {
+  background: var(--mars-workbench-active-bg);
+  border-color: var(--mars-accent);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-pagination .ant-pagination-item-active > a {
+  color: var(--mars-accent);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-pagination .ant-pagination-disabled .ant-pagination-item-link {
+  color: var(--mars-text-weak);
+  opacity: 0.55;
+}
+
+.mars-workbench-panel .mars-example-panel .ant-pagination-simple {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &::after {
+    display: none;
+  }
+
+  > :is(.ant-pagination-prev, .ant-pagination-next) {
+    margin-inline-end: 0;
+
+    .ant-pagination-item-link {
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--mars-border);
+      border-radius: 4px;
+    }
+
+    &:not(.ant-pagination-disabled) .ant-pagination-item-link:is(:hover, :focus-visible) {
+      background: var(--mars-workbench-active-bg);
+      border-color: var(--mars-accent);
+    }
+  }
+
+  > .ant-pagination-simple-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-end: 0;
+    color: var(--mars-text-weak);
+    font-variant-numeric: tabular-nums;
+
+    > input {
+      width: 60px;
+      margin-inline-end: 0;
+      padding-inline: 4px;
+      border-radius: 4px;
+
+      &:is(:hover, :focus) {
+        border-color: var(--mars-accent);
+      }
+    }
+
+    > .ant-pagination-slash {
+      margin-inline: 0;
+    }
+  }
+}
+
+.mars-example-panel .ant-tree {
+  background: transparent;
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-tree .ant-tree-node-content-wrapper:hover {
+  background: var(--mars-bg-soft);
+}
+
+.mars-example-panel .ant-tree .ant-tree-node-selected {
+  background: var(--mars-workbench-active-bg);
+}
+
+.mars-example-panel .ant-tree-checkbox-inner,
+.mars-example-panel .ant-checkbox-inner,
+.mars-example-panel .ant-radio-inner {
+  background: var(--mars-bg-soft);
+  border-color: var(--mars-border);
+}
+
+.mars-example-panel .ant-tree-checkbox-checked .ant-tree-checkbox-inner,
+.mars-example-panel .ant-checkbox-checked .ant-checkbox-inner {
+  background: var(--mars-primary-color);
+  border-color: var(--mars-primary-color);
+}
+
+.mars-workbench-panel .mars-example-panel .ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+  border-color: var(--mars-accent);
+
+  &::after {
+    background: var(--mars-accent);
+  }
+}
+
+.mars-example-panel .ant-checkbox-wrapper,
+.mars-example-panel .ant-radio-wrapper {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-tabs {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-tabs-tab {
+  color: var(--mars-text-weak, #9db0c8);
+}
+
+.mars-example-panel .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--mars-accent, #2f7cff);
+}
+
+.mars-example-panel .ant-tabs-ink-bar {
+  background: var(--mars-accent, #2f7cff);
+}
+
+.mars-example-panel .ant-tabs-top > .ant-tabs-nav::before {
+  border-bottom-color: var(--mars-workbench-divider);
+}
+
+.mars-example-panel .ant-collapse {
+  background: transparent;
+  border-color: var(--mars-workbench-divider);
+}
+
+.mars-example-panel .ant-collapse > .ant-collapse-item {
+  border-bottom-color: var(--mars-workbench-divider);
+}
+
+.mars-example-panel .ant-collapse-header {
+  background: var(--mars-bg-soft);
+  color: var(--mars-text, #e6eefb) !important;
+}
+
+.mars-example-panel .ant-collapse-content {
+  background: transparent;
+  border-top-color: var(--mars-workbench-divider);
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-card {
+  background: var(--mars-bg-soft);
+  border-color: var(--mars-workbench-divider);
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-card-head {
+  background: transparent;
+  border-bottom-color: var(--mars-workbench-divider);
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-card-head-title,
+.mars-example-panel .ant-card-extra a {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-page-header {
+  background: transparent;
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-page-header-heading-title,
+.mars-example-panel .ant-page-header-heading-sub-title {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-menu {
+  background: transparent;
+  border-bottom-color: var(--mars-workbench-divider);
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-menu-horizontal > .ant-menu-item-selected {
+  color: var(--mars-accent);
+
+  &::after {
+    border-bottom-color: var(--mars-accent);
+  }
+}
+
+.mars-example-panel .ant-divider {
+  border-top-color: var(--mars-workbench-divider);
+  color: var(--mars-text-weak, #9db0c8);
+}
+
+.mars-example-panel .ant-list {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-list-item {
+  border-bottom-color: var(--mars-workbench-divider);
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-empty-description {
+  color: var(--mars-text-weak, #9db0c8);
+}
+
+.mars-example-panel .ant-empty-image {
+  opacity: 0.35;
+}
+
+.mars-example-panel .ant-typography,
+.mars-example-panel .ant-typography h1,
+.mars-example-panel .ant-typography h2,
+.mars-example-panel .ant-typography h3,
+.mars-example-panel .ant-typography h4,
+.mars-example-panel .ant-typography h5 {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-example-panel .ant-typography-secondary {
+  color: var(--mars-text-weak, #9db0c8) !important;
+}
+
+.mars-example-panel .ant-progress-text {
+  color: var(--mars-text, #e6eefb);
+}
+
+.mars-workbench-panel.mars-theme-dark .ant-progress-circle:not(.ant-progress-status-exception, .ant-progress-status-success) .ant-progress-text {
+  color: #fff;
+}
+
+.mars-example-panel .ant-progress-inner {
+  background: var(--mars-bg-soft);
+}
+
+.mars-example-panel .ant-progress-bg {
+  background: var(--mars-accent);
+}
+
+.mars-example-panel .ant-progress-circle-path {
+  stroke: var(--mars-accent);
+}
+
+.mars-example-panel .ant-progress-circle-trail {
+  stroke: var(--mars-bg-soft);
+}
+
+.mars-example-panel .ant-spin-dot-item {
+  background: var(--mars-accent, #2f7cff);
+}
+
+/* 弹层挂在 body 上，通过弹层类使用与工作台相同的配色。 */
+.mars-example-dropdown,
+.mars-workbench-popup.ant-select-dropdown,
+.mars-workbench-popup .ant-picker-panel-container,
+.mars-workbench-popup .ant-dropdown-menu,
+.mars-workbench-popup .ant-tooltip-inner,
+.mars-workbench-popup .ant-popover-inner,
+.mars-example-popover .ant-popover-inner,
+.mars-example-modal .ant-modal-content {
+  background: var(--mars-workbench-card-bg) !important;
+  color: var(--mars-text);
+  border: 1px solid var(--mars-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+.mars-example-dropdown,
+.mars-workbench-popup {
+  .ant-select-item,
+  .ant-cascader-menu-item,
+  .ant-dropdown-menu-item {
+    color: var(--mars-text);
+  }
+
+  .ant-select-item-option-active:not(.ant-select-item-option-disabled),
+  .ant-cascader-menu-item:not(.ant-cascader-menu-item-disabled):hover,
+  .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):hover {
+    background: var(--mars-bg-soft) !important;
+  }
+
+  .ant-select-item-option-selected:not(.ant-select-item-option-disabled),
+  .ant-cascader-menu-item-active:not(.ant-cascader-menu-item-disabled) {
+    background: var(--mars-workbench-active-bg) !important;
+    color: var(--mars-text);
+  }
+
+  .ant-cascader-menu {
+    border-color: var(--mars-workbench-divider);
+  }
+
+  .ant-cascader-menu-item-expand-icon,
+  .ant-select-item-option-disabled,
+  .ant-cascader-menu-item-disabled {
+    color: var(--mars-text-weak);
+  }
+}
+
+.mars-workbench-popup.ant-picker-dropdown {
+  .ant-picker-range-arrow::before {
+    background: var(--mars-workbench-card-bg);
+  }
+
+  .ant-picker-header,
+  .ant-picker-footer,
+  .ant-picker-panel + .ant-picker-panel {
+    border-color: var(--mars-workbench-divider);
+  }
+
+  .ant-picker-header button,
+  .ant-picker-content th,
+  .ant-picker-cell-in-view:not(.ant-picker-cell-disabled) {
+    color: var(--mars-text);
+  }
+
+  .ant-picker-cell {
+    color: var(--mars-text-weak);
+  }
+
+  .ant-picker-cell:hover:not(.ant-picker-cell-selected, .ant-picker-cell-range-start, .ant-picker-cell-range-end, .ant-picker-cell-disabled)
+    .ant-picker-cell-inner {
+    background: var(--mars-bg-soft);
+  }
+
+  .ant-picker-cell-in-view {
+    &.ant-picker-cell-selected,
+    &.ant-picker-cell-range-start,
+    &.ant-picker-cell-range-end {
+      .ant-picker-cell-inner {
+        background: var(--mars-primary-color);
+        color: #fff;
+      }
+    }
+
+    &.ant-picker-cell-in-range::before,
+    &.ant-picker-cell-range-start:not(.ant-picker-cell-range-start-single)::before,
+    &.ant-picker-cell-range-end:not(.ant-picker-cell-range-end-single)::before {
+      background: var(--mars-workbench-active-bg);
+    }
+
+    &.ant-picker-cell-today .ant-picker-cell-inner::before {
+      border-color: var(--mars-accent);
+    }
+  }
+
+  .ant-picker-today-btn,
+  .ant-picker-header button:hover {
+    color: var(--mars-accent);
+  }
+}
+
+.mars-workbench-popup.ant-tooltip,
+.mars-workbench-popup.ant-popover,
+.mars-example-popover {
+  --antd-arrow-background-color: var(--mars-workbench-card-bg);
+}
+
+.mars-workbench-popup.mars-color-picker-popover {
+  .color-type .value,
+  .color-type .name {
+    background: var(--mars-bg-soft);
+    color: var(--mars-text);
+  }
+}
+
+/* ant 原生按钮（a-button）跟随暗色；mars-button 保持 mars-ui 自己的主题 */
+.mars-example-panel .ant-btn:not(.mars-button, :disabled),
+.mars-example-button-demo .mars-button:is(.ant-btn-default, .ant-btn-dashed):not(:disabled, .ant-btn-dangerous),
+.mars-example-modal .ant-btn-default:not(:disabled) {
+  background: var(--mars-bg-soft);
+  border: 1px solid var(--mars-border);
+  color: var(--mars-text);
+
+  &:hover {
+    background: var(--mars-workbench-active-bg);
+    border-color: var(--mars-accent);
+    color: var(--mars-text);
+  }
+}
+
+.mars-example-button-demo .mars-button.ant-btn-dashed:not(:disabled) {
+  border-style: dashed;
+}
+
+.mars-example-button-demo .mars-button.ant-btn-text:not(:disabled, .ant-btn-dangerous) {
+  background: transparent;
+  color: var(--mars-accent);
+
+  &:hover {
+    background: var(--mars-bg-soft);
+  }
+}
+
+.mars-example-panel .ant-btn-primary:not(.mars-button, :disabled) {
+  background: #378bff;
+  border-color: #378bff;
+  color: #fff;
+
+  &:hover {
+    background: var(--mars-brand-hover-color);
+    border-color: var(--mars-brand-hover-color);
+  }
+}
+
+.mars-example-panel .ant-btn-dangerous:not(.mars-button, :disabled) {
+  background: rgba(255, 107, 111, 0.12);
+  border-color: rgba(255, 107, 111, 0.45);
+  color: #ff8a8d;
+
+  &:hover {
+    background: rgba(255, 107, 111, 0.2) !important;
+    border-color: #ff8a8d;
+    color: #ff8a8d;
+  }
+}
+
+.mars-example-panel .ant-btn-link:not(.mars-button) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--mars-accent);
+}
+
+.mars-example-popover .ant-popover-title,
+.mars-example-popover .ant-popover-inner-content,
+.mars-example-modal .ant-modal-title,
+.mars-example-modal .ant-modal-body,
+.mars-example-modal .ant-modal-close {
+  color: var(--mars-text);
+}
+
+.mars-example-modal .ant-modal-header {
+  background: var(--mars-workbench-card-bg);
+}
+
+/* 表格操作列：替代 a-space，避免表格行被默认间距撑高 */
+.mars-example-table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "行政区数据统计图",
+  "api": "GeoJsonLayer",
+  "resources": [
+    "/temp/css/divGraphic.css"
+  ]
+}

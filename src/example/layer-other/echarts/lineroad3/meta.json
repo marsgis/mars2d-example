@@ -1,0 +1,9 @@
+{
+  "name": "铁路热力图Arc",
+  "api": "EchartsLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-esri",
+    "mars2d-echarts"
+  ]
+}

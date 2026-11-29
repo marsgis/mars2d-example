@@ -1,0 +1,7 @@
+{
+  "name": "建筑物3D立体",
+  "libs": [
+    "mars2d",
+    "OSMBuildings"
+  ]
+}

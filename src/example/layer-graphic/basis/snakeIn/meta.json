@@ -1,0 +1,8 @@
+{
+  "name": "多个线的运动动画(图层级)",
+  "api": "GraphicLayer",
+  "libs": [
+    "mars2d",
+    "turf"
+  ]
+}

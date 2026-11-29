@@ -1,0 +1,11 @@
+{
+  "name": "方格图",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ],
+  "resources": [
+    "randomLatLng.js"
+  ]
+}

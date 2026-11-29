@@ -1,0 +1,7 @@
+{
+  "name": "Popup鼠标单击信息窗",
+  "api": "Map",
+  "resources": [
+    "newPopup.css"
+  ]
+}

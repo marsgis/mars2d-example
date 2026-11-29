@@ -1,0 +1,7 @@
+{
+  "name": "饼形图标记",
+  "libs": [
+    "mars2d",
+    "echarts"
+  ]
+}

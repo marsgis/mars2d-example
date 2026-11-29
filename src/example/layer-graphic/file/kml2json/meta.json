@@ -1,0 +1,11 @@
+{
+  "name": "KML/KMZ文件的加载(转GeoJson)",
+  "api": "Kml2JsonLayer",
+  "libs": [
+    "mars2d",
+    "kmlGeojson"
+  ],
+  "resources": [
+    "Kml2JsonLayer.js"
+  ]
+}

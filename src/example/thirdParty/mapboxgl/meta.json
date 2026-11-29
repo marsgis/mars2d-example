@@ -1,0 +1,7 @@
+{
+  "name": "Mapbox GL图层",
+  "libs": [
+    "mars2d",
+    "mapbox-gl"
+  ]
+}

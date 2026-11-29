@@ -1,0 +1,8 @@
+{
+  "name": "全国温度图",
+  "api": "ImageLayer",
+  "libs": [
+    "mars2d",
+    "kriging"
+  ]
+}

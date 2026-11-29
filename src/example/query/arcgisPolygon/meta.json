@@ -1,0 +1,9 @@
+{
+  "name": "ArcGIS Server面的查询统计分析",
+  "api": "QueryArcServer",
+  "libs": [
+    "mars2d",
+    "echarts",
+    "turf"
+  ]
+}

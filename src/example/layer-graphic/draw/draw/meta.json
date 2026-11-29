@@ -1,0 +1,12 @@
+{
+  "name": "标绘（绘制点、线、面、圆、矩形等）",
+  "api": "GraphicLayer",
+  "libs": [
+    "mars2d",
+    "terraformer",
+    "kmlGeojson"
+  ],
+  "resources": [
+    "/temp/css/divGraphic.css"
+  ]
+}

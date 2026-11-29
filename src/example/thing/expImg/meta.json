@@ -1,0 +1,8 @@
+{
+  "name": "场景出图(导出图片)",
+  "api": "ExpImg",
+  "resources": [
+    "/lib/dom2img/modern-screenshot.js",
+    "/lib/dom2img/screenShotPlugin.umd.js"
+  ]
+}

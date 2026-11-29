@@ -1,0 +1,8 @@
+{
+  "name": "简单线",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ]
+}

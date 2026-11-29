@@ -1,0 +1,8 @@
+{
+  "name": "微博",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ]
+}

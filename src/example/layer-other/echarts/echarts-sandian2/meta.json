@@ -1,0 +1,8 @@
+{
+  "name": "散点图城市空气质量",
+  "api": "EchartsLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-echarts"
+  ]
+}

@@ -1,0 +1,35 @@
+# =========================================================
+# .gitignore · mars2d-example
+# 结构：按产物类型分类，统一忽略项已并入对应分类
+# =========================================================
+
+# ---------- 编辑器+缓存+日志 相关 -----
+# 仅共享项目级格式化设置，其余个人配置继续忽略
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+/.cache
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/.idea
+.history/
+*.sublime-workspace
+
+
+# ---------- 依赖 ----------
+node_modules
+package-lock.json
+yarn.lock
+
+# ---------- 构建与缓存产物 ----------
+/dist
+
+# ---------- 示例清单生成物（example.json 为手写分组源，example-config.json 由 meta 生成） ----------
+/public/config/example-config.json
+
+# ---------- 本地测试 ----------
+src/example/a-test

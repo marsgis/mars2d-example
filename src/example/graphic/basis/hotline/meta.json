@@ -1,0 +1,7 @@
+{
+  "name": "热力线",
+  "api": "Polyline",
+  "resources": [
+    "Hotline.js"
+  ]
+}

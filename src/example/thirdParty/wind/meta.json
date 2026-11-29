@@ -1,0 +1,7 @@
+{
+  "name": "风向图",
+  "libs": [
+    "mars2d",
+    "leaflet-wind"
+  ]
+}

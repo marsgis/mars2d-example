@@ -1,0 +1,8 @@
+{
+  "name": "北京",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ]
+}

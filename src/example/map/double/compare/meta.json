@@ -1,0 +1,7 @@
+{
+  "name": "双屏对比",
+  "api": "Map",
+  "resources": [
+    "compare.css"
+  ]
+}

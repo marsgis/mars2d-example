@@ -1,0 +1,102 @@
+/**
+ * 第3方公共类库配置文件
+ *
+ * @copyright mars2d.cn
+ * @author 木遥 2021-11-26
+ */
+window.configLibs = {
+  /// ///////////////////////Mars2D地图渲染相关库////////////////////////
+  mars2d: [// 地图 主库
+    "leaflet/leaflet.css",
+    "leaflet/leaflet.js",
+    "mars2d/mars2d.css",
+    "mars2d/mars2d.js",
+    "mars2d/plugins/esri/mars2d-esri.js" // 非必须，加载arcgis图层时需要
+  ],
+  "mars2d-esri": [
+    // arcgis服务支持插件
+    // "mars2d/plugins/esri/mars2d-esri.js"
+  ],
+  "mars2d-mapv": [
+    // mapv支持插件
+    "mapV/mapv.min.js",
+    "mars2d/plugins/mapv/mars2d-mapv.js"
+  ],
+  "mars2d-echarts": [
+    // echarts支持插件
+    "echarts/echarts.min.js",
+    "mars2d/plugins/echarts/mars2d-echarts.js"
+  ],
+  /// ///////////////////////leaflet第3方插件////////////////////////
+  OSMBuildings: [
+    // 建筑物3D立体 插件
+    "leaflet/thirdParty/OSMBuildings/OSMBuildings-Leaflet.js"
+  ],
+  CanvasGeojsonLayer: [
+    // 大数据Canvas合并渲染 插件
+    "leaflet/thirdParty/canvasGeojson/leaflet-canvas-geojson.js"
+  ],
+  timeDimension: [
+    // 时间播放 插件
+    "leaflet/thirdParty/timedimension/iso8601.min.js",
+    "leaflet/thirdParty/timedimension/leaflet.timedimension.control.css",
+    "leaflet/thirdParty/timedimension/leaflet.timedimension.js"
+  ],
+  "mapbox-gl": [
+    "leaflet/thirdParty/mapbox/mapbox-gl.css",
+    "leaflet/thirdParty/mapbox/mapbox-gl.js",
+    "leaflet/thirdParty/mapbox/leaflet-mapbox-gl.js"
+  ],
+  "leaflet-wind": [
+    "leaflet/thirdParty/wind/leaflet-wind.js"
+  ],
+  "leaflet-rotate": [
+    "leaflet/thirdParty/rotate/leaflet-rotate.js"
+  ],
+  "leaflet-trackplayback": [
+    "leaflet/thirdParty/trackplayback/leaflet.trackplayback.js"
+  ],
+
+
+  /// ///////////////////////mars3d及其插件////////////////////////
+  mars3d: [
+    // 地图 主库
+    "http://mars3d.cn/lib/Cesium/Widgets/widgets.css",
+    "http://mars3d.cn/lib/Cesium/Cesium.js",
+    "http://mars3d.cn/lib/turf/turf.min.js",
+    "http://mars3d.cn/lib/mars3d/mars3d.css",
+    "http://mars3d.cn/lib/mars3d/mars3d.js"
+  ],
+
+  /// ///////////////////////其他地图渲染相关库////////////////////////
+  turf: [
+    "turf/turf.min.js"
+  ],
+  echarts: [
+    "echarts/echarts.min.js",
+    "echarts/dark.js"
+  ],
+  "echarts-gl": [
+    "echarts/echarts.min.js",
+    "echarts/echarts-gl/echarts-gl.min.js"
+  ],
+  "echarts-liquidfill": [
+    "echarts/echarts.min.js",
+    "echarts/echarts-liquidfill/echarts-liquidfill.js"
+  ],
+  terraformer: [
+    "terraformer/terraformer-1.0.9.min.js",
+    "terraformer/terraformer-wkt-parser-1.2.0.min.js"
+  ],
+  kriging: [
+    "kriging/kriging.min.js"
+  ],
+  kmlGeojson: [
+    "geojson/kml-geojson.js" // 项目KML/KMZ解析加载GeoJson插件
+  ],
+  shpGeojson: [
+    "geojson/shp-geojson.js" // 项目KML/KMZ解析加载GeoJson插件
+  ],
+  geotiff: ["geotiff/geotiff.js", "geotiff/plotty.js"],
+  xlsx: ["xlsx/xlsx.full.min.js"]
+}

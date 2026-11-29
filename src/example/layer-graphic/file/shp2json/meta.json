@@ -1,0 +1,11 @@
+{
+  "name": "SHP文件的加载(转GeoJson)",
+  "api": "Shp2JsonLayer",
+  "libs": [
+    "mars2d",
+    "shpGeojson"
+  ],
+  "resources": [
+    "Shp2JsonLayer.js"
+  ]
+}

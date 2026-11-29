@@ -1,0 +1,7 @@
+{
+  "name": "旋转地图",
+  "libs": [
+    "mars2d",
+    "leaflet-rotate"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "动态点",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ]
+}

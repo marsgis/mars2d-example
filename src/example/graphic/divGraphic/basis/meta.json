@@ -1,0 +1,7 @@
+{
+  "name": "DivGraphic DIV点",
+  "api": "DivGraphic",
+  "resources": [
+    "/temp/css/divGraphic.css"
+  ]
+}

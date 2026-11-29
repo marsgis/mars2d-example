@@ -1,0 +1,8 @@
+{
+  "name": "强度线",
+  "api": "MapVLayer",
+  "libs": [
+    "mars2d",
+    "mars2d-mapv"
+  ]
+}

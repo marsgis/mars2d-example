@@ -1,0 +1,8 @@
+{
+  "name": "一带一路",
+  "api": "Polyline",
+  "libs": [
+    "mars2d",
+    "turf"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "行政区突出展示",
+  "api": "GeoJsonLayer",
+  "resources": [
+    "/temp/css/divGraphic.css"
+  ]
+}

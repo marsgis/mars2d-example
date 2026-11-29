@@ -1,0 +1,24 @@
+# 编辑器级约定：新建文件、保存时的缩进/换行/空白。
+# JS/TS/Vue 的实际排版以 .prettierrc 为唯一标准（printWidth 与 max_line_length 保持一致）。
+root = true
+
+# 匹配全部文件
+[*]
+# 缩进风格，可选"space"、"tab"
+indent_style = space
+# 缩进的空格数
+indent_size = 2
+# 结尾换行符
+end_of_line = lf
+# 设置字符集
+charset = utf-8
+# 删除一行中的前后空格
+trim_trailing_whitespace = true
+# 在文件结尾插入新行
+insert_final_newline = true
+# 行宽提示：部分编辑器插件支持，Prettier 以 .prettierrc 的 printWidth 为准
+max_line_length = 150
+
+[*.md]
+# 删除一行中的前后空格
+trim_trailing_whitespace = false

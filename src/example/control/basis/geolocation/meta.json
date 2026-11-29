@@ -1,0 +1,8 @@
+{
+  "name": "移动端位置定位",
+  "api": "ToolButton",
+  "resources": [
+    "https://webapi.amap.com/maps?v=1.4.15&key=ac4fc0bd7dbc89e56265f7455591ee83",
+    "Geolocation.js"
+  ]
+}
