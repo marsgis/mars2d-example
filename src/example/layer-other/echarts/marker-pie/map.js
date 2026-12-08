@@ -1,11 +1,81 @@
 /**
  * 示例：饼形图标记
- * 演示：请求在线点位数据，每个点位用 L.marker + divIcon 挂一个 div，再在 div 上用 echarts.init 渲染饼图（道路长度分类占比）
- * API：L.marker/L.divIcon（Leaflet 原生）、echarts.init、mars2d.Util.fetchJson、mars2d.Map#fitBounds
+ * 演示：使用示例内置的点位数据，每个点位用 L.marker + divIcon 挂一个 div，再在 div 上用 echarts.init 渲染饼图（道路长度分类占比）
+ * API：L.marker/L.divIcon（Leaflet 原生）、echarts.init、mars2d.Map#fitBounds
  * 要点：divIcon 的 div 必须等 marker 加入图层（DOM 挂到地图 pane）后，document.getElementById 才取得到，否则 echarts.init 传 null；每个点一个 echarts 实例，切换示例时必须逐个 dispose，否则 DOM 移除后实例仍驻留内存
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
+
+// 点位数据（原 echarspoint.json 在线数据，内联到示例中，避免依赖外网数据服务）
+const arrPointData = [
+  {
+    PortName: "南通市",
+    TotalLength: 233991,
+    DeepUsedLength: 51077,
+    DeepUnUsedLength: 131008,
+    UnDeepUsedLength: 28579,
+    UnDeepUnUsedLength: 23327,
+    X: 120.83720389900009,
+    Y: 32.00030006500003,
+    id: 8,
+  },
+  {
+    PortName: "南京市",
+    TotalLength: 91025,
+    DeepUsedLength: 36909,
+    DeepUnUsedLength: 12551,
+    UnDeepUsedLength: 28251,
+    UnDeepUnUsedLength: 13313,
+    X: 118.73599633300012,
+    Y: 32.08923823900005,
+    id: 9,
+  },
+  {
+    PortName: "镇江市",
+    TotalLength: 147431,
+    DeepUsedLength: 35499,
+    DeepUnUsedLength: 52026,
+    UnDeepUsedLength: 18359,
+    UnDeepUnUsedLength: 41547,
+    X: 119.61540071200011,
+    Y: 32.18204232800008,
+    id: 10,
+  },
+  {
+    PortName: "扬州市",
+    TotalLength: 49649,
+    DeepUsedLength: 30245,
+    DeepUnUsedLength: 9140,
+    UnDeepUsedLength: 8164,
+    UnDeepUnUsedLength: 2101,
+    X: 119.3991518150001,
+    Y: 32.271322643000076,
+    id: 36,
+  },
+  {
+    PortName: "常州市",
+    TotalLength: 9849,
+    DeepUsedLength: 3484,
+    DeepUnUsedLength: 836,
+    UnDeepUsedLength: 4115,
+    UnDeepUnUsedLength: 1415,
+    X: 119.98426756200001,
+    Y: 31.971521771000027,
+    id: 37,
+  },
+  {
+    PortName: "江阴市",
+    TotalLength: 23570,
+    DeepUsedLength: 22365,
+    DeepUnUsedLength: 1205,
+    UnDeepUsedLength: 0,
+    UnDeepUnUsedLength: 0,
+    X: 120.32921593100002,
+    Y: 31.927882063000027,
+    id: 38,
+  },
+]
 
 let map // mars2d.Map二维地图对象
 let layerWork // 装载所有点位 marker 的图层组
@@ -25,7 +95,7 @@ export function onMounted(mapInstance) {
   layerWork = L.featureGroup()
   map.addLayer(layerWork)
 
-  getEcharsPoint()
+  showData(arrPointData)
 }
 
 // ========== 3. 清理（与 onMounted 对称）==========
@@ -47,23 +117,6 @@ export function onUnmounted() {
 }
 
 // ========== 4. 图表点位 ==========
-// 获取json项目
-function getEcharsPoint() {
-  mars2d.Util.fetchJson({
-    url: "data/demo/apidemo/echarspoint.json",
-  })
-    .then((data) => {
-      // 示例切换后请求可能才返回，此时地图已销毁，直接丢弃数据
-      if (!map) {
-        return
-      }
-      showData(data)
-    })
-    .catch((error) => {
-      console.log("请求出错了", error)
-    })
-}
-
 // 数据显示
 function showData(arrdata) {
   // 重复加载前先清掉旧点位与旧图表实例

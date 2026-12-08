@@ -42,15 +42,14 @@ export function onUnmounted() {
 
 // ========== 3. 数据加载 ==========
 function getJsonData() {
-  globalMsg("数据量较大，可能会卡顿，正在加载中请耐心等待......")
   mars2d.Util.fetchJson({
-    url: "data/demo/apidemo/weibo.json",
+    url: `${window.server_origin}/mars3d-server/graphic/china/jingdian/data.json?key=${window.server_token}`,
   })
-    .then((data) => {
+    .then((res) => {
       if (!map) {
         return // 示例已卸载，丢弃晚到的请求结果
       }
-      showMapVLayer(data)
+      showMapVLayer(res.data)
     })
     .catch((error) => {
       console.log("请求出错了", error)
@@ -58,27 +57,15 @@ function getJsonData() {
 }
 
 // ========== 4. MapV 图层绘制 ==========
-function showMapVLayer(rs) {
+function showMapVLayer(arr) {
   if (!map) {
     return
   }
 
   const data1 = []
-  const data2 = []
-  const data3 = []
-  for (let i = 0; i < rs[0].length; i++) {
-    const geoCoord = rs[0][i].geoCoord
+  for (let i = 0; i < arr.length; i++) {
+    const geoCoord = arr[i].position
     data1.push({
-      geometry: {
-        type: "Point",
-        coordinates: geoCoord,
-      },
-    })
-  }
-
-  for (let i = 0; i < rs[1].length; i++) {
-    const geoCoord = rs[1][i].geoCoord
-    data2.push({
       geometry: {
         type: "Point",
         coordinates: geoCoord,
@@ -87,67 +74,14 @@ function showMapVLayer(rs) {
     })
   }
 
-  for (let i = 0; i < rs[2].length; i++) {
-    const geoCoord = rs[2][i].geoCoord
-    data3.push({
-      geometry: {
-        type: "Point",
-        coordinates: geoCoord,
-      },
-    })
-  }
-
   const dataSet = new this.mapv.DataSet(data1)
   const options = {
     fillStyle: "rgba(200, 200, 0, 0.8)",
     bigData: "Point", // 大数据模式：MapV 用更省内存的点渲染，适合几十万以上的数据
-    size: 0.7,
+    size: 3.0,
     draw: "simple",
   }
   const mapVLayer = new mars2d.layer.MapVLayer(options, dataSet)
   map.addLayer(mapVLayer)
   mapVLayers.push(mapVLayer)
-
-  const dataSet4 = new this.mapv.DataSet(data2)
-  const options4 = {
-    fillStyle: "rgba(255, 250, 0, 0.8)",
-    size: 0.7,
-    bigData: "Point",
-    draw: "simple",
-  }
-  const mapVLayer2 = new mars2d.layer.MapVLayer(options4, dataSet4)
-  map.addLayer(mapVLayer2)
-  mapVLayers.push(mapVLayer2)
-
-  const dataSet2 = new this.mapv.DataSet(data3)
-  const options2 = {
-    fillStyle: "rgba(255, 250, 250, 0.6)",
-    size: 0.7,
-    bigData: "Point",
-    draw: "simple",
-  }
-  const mapVLayer3 = new mars2d.layer.MapVLayer(options2, dataSet2)
-  map.addLayer(mapVLayer3)
-  mapVLayers.push(mapVLayer3)
-
-  // 动态闪烁点：time 在 0~10 之间随机，动画按这个区间分帧推进
-  const dataSet3 = new this.mapv.DataSet(data2)
-  const options3 = {
-    fillStyle: "rgba(255, 250, 250, 0.9)",
-    size: 1.1,
-    draw: "simple",
-    bigData: "Point",
-    animation: {
-      stepsRange: {
-        start: 0,
-        end: 10,
-      },
-      trails: 1,
-      duration: 6,
-    },
-  }
-
-  const mapVLayer4 = new mars2d.layer.MapVLayer(options3, dataSet3)
-  map.addLayer(mapVLayer4)
-  mapVLayers.push(mapVLayer4)
 }

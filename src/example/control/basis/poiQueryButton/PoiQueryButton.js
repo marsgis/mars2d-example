@@ -10,8 +10,8 @@ class PoiQueryButton extends mars2d.control.ToolButton {
     // 初始化页面
     this._initQueryUI()
 
-    // 查询控制器
-    this._gaodePOI = new mars2d.query.QueryPOI()
+    // 查询控制器：高德 token 由示例面板保存，本示例没有独立面板，读取其他示例保存的配置
+    this._gaodePOI = new mars2d.query.QueryPOI({ key: readExampleTokens("gaode") })
 
     // 创建矢量数据图层
     this.graphicLayer = new mars2d.layer.GraphicLayer()

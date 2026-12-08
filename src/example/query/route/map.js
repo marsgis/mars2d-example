@@ -2,9 +2,17 @@
  * 示例：路径规划查询
  * 演示：用 mars2d.query.QueryRoute 调用高德/天地图/百度路径规划服务，途经起点、终点选点后按步行/骑行/驾车查询路线并上图，同时显示距离、耗时与导航文字
  * API：mars2d.query.QueryRoute、mars2d.graphic.Polyline、mars2d.MeasureUtil.formatDistance
- * 要点：依赖外网在线路径规划服务（示例 token 不保证长期有效）；起点/终点用 map.graphicLayer.startDraw 绘制，查询时取 coordinates（[经度, 纬度]）；服务返回的 points 是 [经度, 纬度] 的 WGS84 数组，需 PointTrans.coords2latlngs 转成 LatLng 再上图
+ * 要点：token 在示例面板配置，保存后刷新页面生效；起点/终点用 map.graphicLayer.startDraw 绘制，查询时取 coordinates（[经度, 纬度]）；服务返回的 points 是 [经度, 纬度] 的 WGS84 数组，需 PointTrans.coords2latlngs 转成 LatLng 再上图
  */
 import * as mars2d from "mars2d"
+
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；三家查询服务都支持多个 token，返回数组
+const tiandituTokens = readExampleTokens("tianditu")
+const gaodeTokens = readExampleTokens("gaode")
+const baiduTokens = readExampleTokens("baidu")
+// 服务值 -> 对应 token 数组，切换服务时同步更新
+const serviceTokens = { gaode: gaodeTokens, tdt: tiandituTokens, baidu: baiduTokens }
 
 let map // mars2d.Map二维地图对象
 let routeLayer // 路径线所在图层
@@ -33,6 +41,7 @@ export function onMounted(mapInstance) {
 
   routeQuery = new mars2d.query.QueryRoute({
     service: mars2d.QueryServiceType.GAODE,
+    key: serviceTokens[mars2d.QueryServiceType.GAODE],
   })
 }
 
@@ -80,7 +89,7 @@ export function removeAll() {
 
 // 切换服务
 export function changeService(type) {
-  routeQuery.setOptions({ service: type })
+  routeQuery.setOptions({ service: type, key: serviceTokens[type] })
 }
 
 // 起点按钮

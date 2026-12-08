@@ -62,8 +62,8 @@
               <input
                 v-model="searchValue"
                 type="text"
-                placeholder="输入示例名称或 API 关键字"
-                aria-label="按示例名称或 API 筛选"
+                placeholder="输入示例名称、拼音或 API 关键字"
+                aria-label="按示例名称、拼音或 API 筛选"
                 @input="searchDetail"
                 @keyup.enter="searchDetail"
               />
@@ -175,7 +175,8 @@
 import MarsIcon from "@mars/components/mars-ui/mars-icon/index.vue"
 import ExampleCard from "./example-card.vue"
 import { resolveCategoryIcon } from "./category-icon"
-import { getFunctionManifestUrl } from "@mars/utils/example-source"
+import { getFunctionManifestUrl, getPinyinIndexUrl } from "@mars/utils/example-source"
+import { createPinyinIndex, matchesExample, normalizeSearchKeyword } from "@mars/utils/example-search"
 import { DEFAULT_OPEN_PAGE, OPEN_PAGE_OPTIONS } from "@mars/utils/open-page"
 // 编辑器必须静态导入：Vite 8 dev 下动态 import 预构建的 editor bundle 会一直 pending（已复现），
 // 静态导入同时确保 monaco worker 环境在实例化前就绪。
@@ -253,7 +254,10 @@ export default {
     },
   },
   created() {
+    // 拼音索引只在搜索时读取，不参与渲染
+    this.pinyinIndex = new Map()
     this.restoreOpenPage()
+    this.loadPinyinIndex()
     this.initExampleList()
   },
   mounted() {
@@ -479,19 +483,31 @@ export default {
     jumpurl(item) {
       this.$emit("jump", item, this.openPage)
     },
-    matchItem(item, keyword) {
-      return [item.name, item.api, item.main].some((field) => (field || "").toLowerCase().includes(keyword))
+    // 拼音索引：构建期按分组树显示名生成，失败时只影响拼音命中，列表与直匹配不受影响
+    async loadPinyinIndex() {
+      try {
+        const response = await fetch(getPinyinIndexUrl())
+        if (!response.ok) {
+          throw new Error(`拼音索引加载失败：${response.status} ${response.statusText}`)
+        }
+        this.pinyinIndex = createPinyinIndex(await response.json())
+      } catch (error) {
+        console.warn("[example-list] 拼音索引加载失败，搜索只匹配名称/API/目录", error)
+      }
+      // 索引到达前用户可能已输入关键字：补一次筛选，让拼音命中立即生效
+      if (this.searchValue.trim() && !this.loading) {
+        this.searchDetail()
+      }
     },
     searchDetail() {
-      const keyword = (this.searchValue || "").trim().toLowerCase()
-      if (!keyword) {
+      const keyword = normalizeSearchKeyword(this.searchValue)
+      if (!keyword.text) {
         this.list = this.sidebarList
         return
       }
-      const newList = JSON.parse(JSON.stringify(this.sidebarList))
-      this.list = newList.reduce((result, item) => {
+      this.list = (this.sidebarList || []).reduce((result, item) => {
         const children = (item.children || []).reduce((groups, item1) => {
-          const cards = (item1.children || []).filter((item2) => this.matchItem(item2, keyword))
+          const cards = (item1.children || []).filter((item2) => matchesExample(item2, keyword, this.pinyinIndex))
           if (cards.length) {
             groups.push({ ...item1, children: cards, count: cards.length })
           }

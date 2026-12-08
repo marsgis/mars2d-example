@@ -1,8 +1,8 @@
 /**
  * 示例：建筑物3D立体
  * 演示：用 OSM Buildings 第三方插件（lib: OSMBuildings）在二维底图上按建筑轮廓与高度渲染带光影的立体建筑，单击建筑读取属性弹 popup
- * API：OSMBuildings（插件全局类，date/load/set/click）、L.popup、mars2d.Util.fetchJson
- * 要点：插件通过全局 OSMBuildings 使用，不是 mars2d 内置图层；date() 决定光照/阴影方向；数据在 Mars2D 兼容数据服务 在线服务上，异步返回时要判空 map/osmb；OSMBuildings 本身是 Leaflet 图层，onUnmounted 用 map.removeLayer 释放
+ * API：OSMBuildings（插件全局类，date/set/click）、L.popup、mars2d.Util.fetchJson
+ * 要点：插件通过全局 OSMBuildings 使用，不是 mars2d 内置图层；插件只认 feature.id 与 properties.height/levels，数据里的 NAME、floor 需要先归一化，否则点不到建筑、高度也走默认 5 米；插件只在 zoom >= 15 时渲染，低于该层级画面空白；不要再调用 load()，它拉的是 OSM 官方瓦片数据（实测 403），直接用 set() 传本地数据；date() 决定光照/阴影方向；异步返回时要判空 map/osmb
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -12,9 +12,10 @@ let geojson // 建筑物 GeoJSON 数据（点击时按 feature id 查名称）
 let osmb // OSM Buildings 图层实例
 
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
+// 注意：OSMBuildings 只在 zoom >= 15 时渲染建筑，低于该层级画面会一直空白
 export const mapOptions = {
   zoom: 16,
-  center: { lng: 116.445315, lat: 39.916728 },
+  center: { lng: 117.242, lat: 31.8368 },
 }
 
 // 事件对象，用于抛出事件给vue（本示例没有需要抛给面板的事件，保留以统一各示例结构）
@@ -30,8 +31,6 @@ export function onMounted(mapInstance) {
   osmb
     // date() 设置光照时间，决定建筑明暗与阴影方向
     .date(new Date(2017, 5, 15, 17, 30))
-    // load() 不传 url 时先拉取插件默认的 OSM 建筑数据，随后再用下面的北京数据 set() 覆盖
-    .load()
     .click(function (e) {
       console.log("单击了:", e)
 
@@ -39,19 +38,19 @@ export function onMounted(mapInstance) {
     })
 
   mars2d.Util.fetchJson({
-    url: "data/demo/geojson/buildings-bj.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/buildings-hf.json`,
   })
     .then((data) => {
       // 请求返回时示例可能已被切走（map/osmb 已置空），直接丢弃结果
       if (!map || !osmb) {
         return
       }
-      geojson = data
+      geojson = normalizeBuildings(data)
       osmb.set(geojson)
     })
     .catch((error) => {
       console.log("请求出错了", error)
-      globalNotify("数据加载失败", "北京建筑物数据请求失败，请检查网络后重试")
+      globalNotify("数据加载失败", "合肥建筑物数据请求失败，请检查网络后重试")
     })
 }
 
@@ -80,15 +79,32 @@ function showPopup(evt) {
   L.popup().setContent(name).setLatLng(L.latLng(evt.lat, evt.lon)).openOn(map)
 }
 
+// 插件只认 feature.id 与 properties.height/levels，这里把 NAME、floor 补齐成插件需要的字段
+function normalizeBuildings(featureCollection) {
+  const features = (featureCollection.features || []).map((feature, index) => {
+    const properties = feature.properties || {}
+    const floor = Number(properties.floor)
+    return {
+      type: "Feature",
+      // 没有 id 时用下标兜底，保证点击能回查到对应建筑
+      id: feature.id ?? properties.id ?? index,
+      properties: {
+        ...properties,
+        name: properties.name || properties.NAME || "",
+        // 缺 height 时按每层 3 米换算，插件没有 height/levels 会统一按 5 米渲染
+        height: properties.height || (Number.isFinite(floor) ? floor * 3 : undefined),
+      },
+      geometry: feature.geometry,
+    }
+  })
+  return { type: "FeatureCollection", features }
+}
+
 // 插件点击回调只给 feature id，需要回到 geojson 里查建筑名称
 function getFeatureNameById(id) {
-  if (!geojson || !id) {
+  if (!geojson || id === undefined || id === null) {
     return null
   }
-  const features = geojson.features
-  for (let i = 0; i < features.length; i++) {
-    if (features[i].properties.id === id) {
-      return features[i].properties.name
-    }
-  }
+  const feature = geojson.features.find((item) => item.id === id || item.properties.id === id)
+  return feature ? feature.properties.name : null
 }

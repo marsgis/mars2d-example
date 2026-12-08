@@ -66,7 +66,7 @@
 mars2d-example
 ├── build               Vite 插件（vite-plugins.mts）与示例清单生成器
 ├── public              无需编译构建的静态资源【重要】
-│   ├── config          手写 example.json + 生成的 example-config.json、config.json 地图初始配置
+│   ├── config          手写 example.json + 生成的 example-config.json、example-pinyin.json、config.json 地图初始配置
 │   ├── font            第三方字体（glyphicons 等）
 │   ├── img             图片资源
 │   ├── lib             示例依赖资源（leaflet、mars2d、echarts、turf 等 + includeLibs.js 依赖清单）
@@ -195,8 +195,8 @@ cd mars2d-example
 | `npm run serve`             | 生成开发清单并启动 dev server（监听所有网卡）   |
 | `npm run dev`               | 生成开发清单并启动 dev server                   |
 | `npm run build`             | lint/format → 生成构建清单 → vite build         |
-| `npm run generate:examples` | 只生成/更新 `public/config/example-config.json` |
-| `npm run check:examples`    | 只校验清单源与配置 map，不写文件                |
+| `npm run generate:examples` | 只生成/更新 `public/config/example-config.json` 与 `example-pinyin.json` |
+| `npm run check:examples`    | 只校验清单源、配置 map 与拼音索引，不写文件 |
 | `npm run preview`           | 预览构建产物（vite preview）                    |
 | `npm run lint`              | 类型检查（vue-tsc）+ ESLint                     |
 | `npm run lint:fix`          | 类型检查 + ESLint 自动修复                      |
@@ -257,10 +257,11 @@ npm run build
 
 ### 示例清单数据源
 
-示例清单由两份文件组成：
+示例清单由三份文件组成：
 
-- `public/config/example.json`：手写三级分组树，叶子只写 `main`（可选 `key`、`label`），数组顺序即展示顺序；共 8 个顶层分组、185 个示例条目。
+- `public/config/example.json`：手写三级分组树，叶子只写 `main`（可选 `key`、`label`），数组顺序即展示顺序；共 8 个顶层分组、182 个示例条目。
 - `public/config/example-config.json`：由 `src/example/**/meta.json` 自动生成的配置 map（gitignore，运行 `npm run generate:examples` 生成）。
+- `public/config/example-pinyin.json`：由分组树显示名自动生成的拼音索引，供列表页搜索匹配全拼/首字母（gitignore，随 `npm run generate:examples` 生成）。
 
 示例访问地址：`http://localhost:2001/example-editor.html?id=map/create/options`
 
@@ -273,7 +274,7 @@ npm run build
   - 命令式提示：$message、$alert、$notify、$showLoading / $hideLoading（mars-ui/index.ts 统一导出并挂载到 window）
   - 安装方式：`MarsUIInstall(app)`（mars-ui/index.ts 默认导出），同时注册所需的 ant-design-vue 组件
 - `src/components/mars-work`：示例框架组件。
-  - example-list.vue：列表页主体（分组导航、搜索、示例卡片）
+  - example-list.vue：列表页主体（分组导航、搜索、示例卡片）；搜索按显示名（中文、拼音全拼与首字母）、`api`、示例目录匹配
   - mars-head.vue：列表页顶部导航
   - main-operation.vue：编辑器/阅读页的面板入口，按 URL 中的示例 id 动态加载 `src/example/{id}/index.vue`
 

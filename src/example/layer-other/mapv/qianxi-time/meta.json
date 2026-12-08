@@ -1,5 +1,5 @@
 {
-  "name": "大迁徙图",
+  "name": "航线飞线图",
   "api": "MapVLayer",
   "libs": [
     "mars2d",

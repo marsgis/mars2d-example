@@ -12,8 +12,8 @@ const L = mars2d.L
 
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
 export const mapOptions = {
-  zoom: 7,
-  center: { lng: 118.100831, lat: 31.318573 },
+  zoom: 15,
+  center: { lng: 117.231439, lat: 31.836822 },
 }
 
 // 事件对象，用于抛出事件给vue（本示例没有需要抛给面板的事件，保留以统一各示例结构）
@@ -26,7 +26,7 @@ export function onMounted(mapInstance) {
 
   // L.CanvasGeojsonLayer 由 lib（example.json 的 libs: CanvasGeojsonLayer）提供，不是 mars2d 内置类
   mars2d.Util.fetchJson({
-    url: "data/demo/geojson/urban.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/buildings-hf.json`,
   })
     .then((geojson) => {
       // 请求返回时示例可能已被切走、map 已经置空，直接丢弃结果

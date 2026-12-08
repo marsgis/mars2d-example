@@ -52,7 +52,7 @@ export function onMounted(mapInstance) {
 
   // 加载外部geojson文件（异步，回调里需判断示例是否已卸载）
   mars2d.Util.fetchJson({
-    url: "data/demo/geojson/tianzhushan.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/tianzhushan.json`,
   })
     .then((geojson) => {
       // 请求返回时示例可能已卸载，map 已置空，直接跳过避免访问空地图

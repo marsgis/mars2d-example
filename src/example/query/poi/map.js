@@ -2,9 +2,17 @@
  * 示例：POI点查询
  * 演示：用 mars2d.query.QueryPOI 调用高德/天地图/百度 POI 服务，按指定城市、当前视域或绘制范围查询兴趣点，并用 Marker 上图
  * API：mars2d.query.QueryPOI、mars2d.graphic.Marker、map.getExtent
- * 要点：示例使用示例工程的公共 token，失效或超量需自行申请替换（见 mars2d.Token）；城市参数各服务不同——天地图要传行政区国标码，高德/百度传城市名；范围查询用 limit:true 严格限定在范围内
+ * 要点：token 在示例面板配置，保存后刷新页面生效；城市参数各服务不同——天地图要传行政区国标码，高德/百度传城市名；范围查询用 limit:true 严格限定在范围内
  */
 import * as mars2d from "mars2d"
+
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；三家查询服务都支持多个 token，返回数组
+const tiandituTokens = readExampleTokens("tianditu")
+const gaodeTokens = readExampleTokens("gaode")
+const baiduTokens = readExampleTokens("baidu")
+// 服务值 -> 对应 token 数组，切换服务时同步更新
+const serviceTokens = { gaode: gaodeTokens, tdt: tiandituTokens, baidu: baiduTokens }
 
 let map // mars2d.Map二维地图对象
 
@@ -28,10 +36,11 @@ export const eventTarget = new mars2d.BaseClass()
 export function onMounted(mapInstance) {
   map = mapInstance // 记录map
 
-  globalNotify("已知问题提示", `(1) token如果访问失效或超流量了，请您自行申请替换mars2d.Token.update相关方法`)
+  globalNotify("已知问题提示", `(1) token如果访问失效或超流量了，请在面板中配置自己申请的 token 后刷新页面`)
 
   queryPOI = new mars2d.query.QueryPOI({
     service: mars2d.QueryServiceType.GAODE,
+    key: serviceTokens[mars2d.QueryServiceType.GAODE],
   })
 
   // 创建矢量数据图层
@@ -93,7 +102,7 @@ export function onUnmounted() {
 // ========== 3. 面板交互方法：切换服务与查询 ==========
 // 切换服务
 export function changeService(type) {
-  queryPOI.setOptions({ service: type })
+  queryPOI.setOptions({ service: type, key: serviceTokens[type] })
 }
 
 /**

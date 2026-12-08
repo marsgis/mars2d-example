@@ -14,6 +14,9 @@ export const FUNCTION_MANIFEST_FILE = "example.json"
 /** 配置 map 文件名 */
 export const EXAMPLE_CONFIG_MAP_FILE = "example-config.json"
 
+/** 列表页拼音搜索索引：构建期由 build/example-manifest-core.mjs 生成 */
+export const PINYIN_INDEX_FILE = "example-pinyin.json"
+
 /**
  * 获取功能示例分组树地址（public/config/example.json）
  * @returns 清单地址，如 /config/example.json
@@ -28,6 +31,14 @@ export function getFunctionManifestUrl(): string {
  */
 export function getExampleConfigMapUrl(): string {
   return `${getBaseUrl()}config/${EXAMPLE_CONFIG_MAP_FILE}`
+}
+
+/**
+ * 获取列表页拼音搜索索引地址（public/config/example-pinyin.json，构建期生成）
+ * @returns 拼音索引地址，如 /config/example-pinyin.json
+ */
+export function getPinyinIndexUrl(): string {
+  return `${getBaseUrl()}config/${PINYIN_INDEX_FILE}`
 }
 
 /** BASE_URL 归一化：保证以 / 结尾，避免子路径部署时拼出 /subconfig/... */

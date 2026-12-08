@@ -6,14 +6,17 @@
  * - 缩略图：扫描示例目录 thumbnail.jpg，变体为 thumbnail-<key>.jpg，写入配置 map 的 thumbnail；
  * - public/config/example.json：手写功能分组树，数组顺序即展示顺序；
  * - public/config/example-config.json：本模块从 meta 自动生成，只含被分组树引用的配置；
- * - 构建产物中的 example.json/example-config.json 由 Vite 插件按配置里的 devOnly 过滤后写入 dist，
- *   手写源文件本身不改写。
+ * - public/config/example-pinyin.json：本模块从分组树的显示名自动生成，供列表面板做拼音搜索；
+ * - 构建产物中的 example.json/example-config.json/example-pinyin.json 由 Vite 插件按配置里的
+ *   devOnly 过滤后写入 dist，手写源文件本身不改写。
  */
 import fs from "node:fs"
 import path from "node:path"
+import { pinyin } from "pinyin-pro"
 
 export const MANUAL_MANIFEST_FILE = "public/config/example.json"
 export const CONFIG_MAP_FILE = "public/config/example-config.json"
+export const PINYIN_INDEX_FILE = "public/config/example-pinyin.json"
 
 export const CONFIG_FIELD_ORDER = ["name", "thumbnail", "hasPannel", "api", "tags", "libs", "resources", "params", "hidden", "pannelFiles", "devOnly"]
 
@@ -655,6 +658,63 @@ function pickConfigMap(refs, allConfigs) {
   return result
 }
 
+/**
+ * 列表页拼音搜索索引：显示名 → 无声调拼音音节（空格分隔，ü 归一为 v）。
+ *
+ * - 显示名取分组树 label 覆盖后的名称，即列表页实际展示的文本；同一显示名只写一条。
+ * - 只收录中文音节：英文/数字部分由运行时按名称直接匹配覆盖，首字母缩写也只取中文字。
+ * - 键名按码点排序，保证生成物与 `--check` 比较不受遍历顺序影响。
+ *
+ * @param {Array<Array<object>>} manifests 分组树数组
+ * @param {Record<string, object>} configMap 完整配置 map（id → 配置）
+ * @returns {Record<string, string>} 显示名 → 拼音音节
+ */
+export function buildPinyinIndex(manifests, configMap) {
+  const index = {}
+  for (const manifest of manifests) {
+    for (const leaf of collectLeaves(manifest)) {
+      const name = resolveLeafDisplayName(leaf, configMap)
+      if (!name || index[name] !== undefined) {
+        continue
+      }
+      const syllables = toPinyinSyllables(name)
+      if (syllables) {
+        index[name] = syllables
+      }
+    }
+  }
+  return Object.fromEntries(
+    Object.keys(index)
+      .sort()
+      .map((name) => [name, index[name]])
+  )
+}
+
+/**
+ * 分组树叶子的实际显示名：label 覆盖优先，否则取配置 map 的 name。
+ * @param {object} leaf 分组树叶子
+ * @param {Record<string, object>} configMap 配置 map（id → 配置）
+ * @returns {string} 显示名；无法确定时返回空串
+ */
+export function resolveLeafDisplayName(leaf, configMap) {
+  const label = leaf && typeof leaf.label === "string" ? leaf.label.trim() : ""
+  if (label) {
+    return label
+  }
+  const configId = configIdOfLeaf(leaf)
+  const config = configId && configMap ? configMap[configId] : undefined
+  return config && typeof config.name === "string" ? config.name.trim() : ""
+}
+
+/** 取文本中文字符的无声调拼音音节（空格分隔，ü→v）；无中文时返回空串 */
+function toPinyinSyllables(text) {
+  const hanOnly = text.replace(/[^\u4e00-\u9fa5]/g, "")
+  if (!hanOnly) {
+    return ""
+  }
+  return pinyin(hanOnly, { toneType: "none" }).split(/\s+/).filter(Boolean).join(" ").replace(/ü/g, "v").toLowerCase()
+}
+
 export function generateManifests(options = {}) {
   const root = options.root || process.cwd()
   const mode = options.mode || "build"
@@ -674,6 +734,7 @@ export function generateManifests(options = {}) {
   const allConfigs = buildAllConfigs(allRefs, examples, errors)
   const buildRelease = filterManifestForBuild(functional, allConfigs)
   const buildConfig = pickConfigMap(collectRefs(buildRelease), allConfigs)
+  const searchIndex = buildPinyinIndex([functional], allConfigs)
   const release = mode === "build" ? buildRelease : functional
 
   const referencedMains = new Set(allRefs.map((ref) => ref.main))
@@ -704,6 +765,7 @@ export function generateManifests(options = {}) {
     config: allConfigs,
     buildRelease,
     buildConfig,
+    searchIndex,
     errors,
     warnings,
     stats: {
@@ -713,6 +775,7 @@ export function generateManifests(options = {}) {
       configEntries: Object.keys(allConfigs).length,
       buildEntries: collectLeaves(buildRelease).length,
       buildConfigEntries: Object.keys(buildConfig).length,
+      pinyinEntries: Object.keys(searchIndex).length,
       devOnly,
       notPublished: examples.size - referencedMains.size,
     },
@@ -742,8 +805,11 @@ export function loadBuildRuntimeManifest(root) {
   if (errors.length > 0) {
     throw new Error("[example-manifest] " + errors.join("；"))
   }
+  const configMap = pickConfigMap(collectRefs(release), config)
   return {
     release,
-    config: pickConfigMap(collectRefs(release), config),
+    config: configMap,
+    // 拼音索引只收录发布清单用到的显示名，开发中示例的名称不进入产物
+    searchIndex: buildPinyinIndex([release], configMap),
   }
 }

@@ -2,12 +2,16 @@
  * 示例：Mapbox
  * 演示：用 type:"mapbox" 加载 5 种 Mapbox 样式底图，并在面板里动态叠加/移除一个 MapboxLayer（方式2：创建地图后再 addLayer）
  * API：mars2d.layer.MapboxLayer、map.addLayer、map.removeLayer
- * 要点：Mapbox 图层需要 username/styleId/token 三者且样式在账号下存在；同一地图再叠加一个 MapboxLayer 时用 zIndex:999 保证压住底图；切换示例时先移除叠加图层再释放 map
+ * 要点：Mapbox 图层需要 username/styleId/token 三者且样式在账号下存在；token 在示例面板配置，保存后刷新页面生效；同一地图再叠加一个 MapboxLayer 时用 zIndex:999 保证压住底图；切换示例时先移除叠加图层再释放 map
  */
 import * as mars2d from "mars2d"
 
 let map // mars2d.Map二维地图对象
 let tileLayer // 叠加的图层
+
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取
+const mapboxToken = readExampleTokens("mapbox")
 
 // ========== 1. 地图参数（合并/覆盖 config.json）==========
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
@@ -23,7 +27,7 @@ export const mapOptions = {
       type: "mapbox",
       username: "marsgis", // Mapbox 账号名，与 styleId/token 一起决定请求的样式
       styleId: "cki0adkar2b0e19mv9tpiewld", // Mapbox 后台创建的地图样式 id
-      token: mars2d.Token.mapbox, // 公共 token，正式项目请换成自己账号的 token
+      token: mapboxToken, // 在示例面板配置自己的 token
     },
     {
       name: "mapbox街道图",
@@ -31,7 +35,7 @@ export const mapOptions = {
       type: "mapbox",
       username: "marsgis",
       styleId: "cki0a0ire3jvh19r92vwfau1e",
-      token: mars2d.Token.mapbox,
+      token: mapboxToken,
     },
     {
       name: "mapbox基础底图",
@@ -39,7 +43,7 @@ export const mapOptions = {
       type: "mapbox",
       username: "marsgis",
       styleId: "cki09kw472a8j19mvog00aoe0",
-      token: mars2d.Token.mapbox,
+      token: mapboxToken,
     },
     {
       name: "mapbox黑色底图",
@@ -47,7 +51,7 @@ export const mapOptions = {
       type: "mapbox",
       username: "marsgis",
       styleId: "cki0a2mtc2vyo1bqu76p8ks8m",
-      token: mars2d.Token.mapbox,
+      token: mapboxToken,
       show: true, // show:true 的项才是默认底图
     },
     {
@@ -56,7 +60,7 @@ export const mapOptions = {
       type: "mapbox",
       username: "marsgis",
       styleId: "cki0a92b123qo1aluk0e5v7sb",
-      token: mars2d.Token.mapbox,
+      token: mapboxToken,
     },
   ],
 }
@@ -97,7 +101,7 @@ export function addLayer() {
     type: "mapbox",
     username: "marsgis",
     styleId: "cki0a92b123qo1aluk0e5v7sb",
-    token: mars2d.Token.mapbox,
+    token: mapboxToken,
     zIndex: 999, // 叠加层要在底图之上
   })
   map.addLayer(tileLayer)

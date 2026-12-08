@@ -1,11 +1,10 @@
 /**
  * 示例：动态轨迹
- * 演示：请求车辆轨迹文本数据，把 EPSG3857 米坐标转成经纬度后交给 MapV 的 DataSet，用两个 MapVLayer 叠加绘制轨迹线与流动光点动画
+ * 演示：加载公交线网 GeoJSON 数据，把线路坐标交给 MapV 的 DataSet，用两个 MapVLayer 叠加绘制轨迹线与流动光点动画
  * API：mars2d.layer.MapVLayer、mars2d.Util.sendAjax、map.addLayer
- * 要点：mapv 由示例框架按 example.json 的 libs 配置全局加载（代码里的 this.mapv 即 iframe window 上的 mapv）；数据是 EPSG3857 米坐标，必须用 L.CRS.EPSG3857.projection 反算成经纬度；动画由 options.animation 的 time 轴驱动，移除图层即停止
+ * 要点：mapv 由示例框架按 example.json 的 libs 配置全局加载（代码里的 this.mapv 即 iframe window 上的 mapv）；数据为 GeoJSON FeatureCollection，geometry.coordinates 本身就是经纬度，无需再投影转换；动画 time 值按每条线的点数归一到 0~100，让长短线路都能完整播放；移除图层即停止动画
  */
 import * as mars2d from "mars2d"
-const L = mars2d.L
 
 let map // mars2d.Map二维地图对象
 let mapVLayers = [] // 本示例创建的 MapV 图层（卸载时统一移除，动画随图层停止）
@@ -20,7 +19,7 @@ export function onMounted(mapInstance) {
 
   map.container.style.backgroundColor = "#11243C" // 深色背景衬托发光轨迹
   map.basemap = 2017 // 2017 是 config.json 中内置"蓝色地图"的 id
-  map.setView([30.41, 114.32], 11) // Leaflet 的坐标数组顺序是 [纬度, 经度]
+  map.setView([39.93, 116.4], 10) // 数据为北京公交线网，视角定位到北京；Leaflet 的坐标数组顺序是 [纬度, 经度]
 
   getJsonData()
 }
@@ -42,13 +41,12 @@ export function onUnmounted() {
 
 // ========== 3. 数据加载 ==========
 function getJsonData() {
-  return mars2d.Util.sendAjax({ url: "data/demo/apidemo/wuhan-car.txt" })
+  return mars2d.Util.sendAjax({ url: `${window.server_origin}/mars3d-server/file/vector/geojson/bj-bus.json` })
     .then(function (rs) {
       if (!map) {
         return // 示例已卸载，丢弃晚到的请求结果
       }
-      rs = rs.data.split("\n")
-      showMapVLayer(rs)
+      showMapVLayer(rs.data)
     })
     .catch(function (error) {
       console.log(error)
@@ -61,31 +59,33 @@ function showMapVLayer(rs) {
     return
   }
 
+  // sendAjax 未指定 responseType，拿到的是响应文本，这里按 GeoJSON 解析
+  const geojson = typeof rs === "string" ? JSON.parse(rs) : rs
+  const features = geojson.features || []
+
   const data = []
   const timeData = []
 
-  // leaflet只识别经纬度坐标，需要将数据中的米坐标转成经纬度坐标
-  const projection = L.CRS.EPSG3857.projection
-
-  for (let i = 0; i < rs.length; i++) {
-    const item = rs[i].split(",")
-    const coordinates = []
-    if (item.length < 2) {
+  for (let i = 0; i < features.length; i++) {
+    const geometry = features[i].geometry
+    if (!geometry || !geometry.coordinates || geometry.coordinates.length < 2) {
       continue
     }
-    for (let j = 0; j < item.length; j += 2) {
-      // 需要将数据中的米坐标转成经纬度坐标
-      const latLng = projection.unproject(L.point([item[j], item[j + 1]]))
-      coordinates.push([latLng.lng, latLng.lat])
+
+    // coordinates 已是 [经度, 纬度]，逐点生成动画数据；time 按点数归一到 0~100，长短线路都能走完
+    const coordinates = geometry.coordinates
+    const timeStep = 100 / (coordinates.length - 1)
+    for (let j = 0; j < coordinates.length; j++) {
       timeData.push({
         geometry: {
           type: "Point",
-          coordinates: [latLng.lng, latLng.lat],
+          coordinates: coordinates[j],
         },
         count: 1,
-        time: j,
+        time: Math.round(j * timeStep),
       })
     }
+
     data.push({
       geometry: {
         type: "LineString",

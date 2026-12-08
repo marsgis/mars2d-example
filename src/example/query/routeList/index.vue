@@ -1,5 +1,6 @@
 <template>
   <mars-dialog :visible="true" right="10" top="10" width="330">
+    <token-config :keys="['gaode']" />
     <a-form>
       <a-form-item label="服务">
         <mars-select v-model:value="selectService" :options="serviceOptions" @change="changeService"> </mars-select>
@@ -40,6 +41,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from "vue"
 import * as mapWork from "./map.js"
+import TokenConfig from "@mars/components/mars-sample/token-config.vue"
 
 interface DataItem {
   key: number

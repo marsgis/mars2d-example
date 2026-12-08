@@ -2,7 +2,7 @@
  * 示例：线的运动动画
  * 演示：Polyline 配置 snakingSpeed 后调用 snakeIn() 做线条"生长"动画，Marker 跟着线头移动、地图同步联动
  * API：mars2d.graphic.Polyline#snakeIn、graphic.on("snake"/"snakeend")、map.setView
- * 要点：动画速度由 style.snakingSpeed 控制；线头取 latlngs 的最后一个点；GeoJSON 是异步加载，返回时示例可能已切换，回调需判空
+ * 要点：snakestart 在 snakeIn() 内部同步触发，事件必须先绑定再调用 snakeIn()；snake/snakeend 事件参数自带线头坐标 ev.latlng，不能用 graphicLine.latlngs 取最后一个点（snakeIn 期间 getLatLngs() 返回的是原始完整线，末点是终点而不是线头）；动画速度由 style.snakingSpeed 控制；GeoJSON 是异步加载，返回时示例可能已切换，回调需判空
  */
 import * as mars2d from "mars2d"
 
@@ -20,7 +20,7 @@ export function onMounted(mapInstance) {
 
   // 加载数据
   mars2d.Util.fetchJson({
-    url: "data/demo/geojson/tianzhushan.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/tianzhushan.json`,
   })
     .then((geojson) => {
       // 请求返回时示例可能已经切换/卸载，此时 map 已置空，直接丢弃本次数据
@@ -68,9 +68,6 @@ function showTianzhushan(latlngs) {
   })
   graphicLayer.addGraphic(graphicLine)
 
-  // 开始运动
-  graphicLine.snakeIn()
-
   // 创建随着线运动的marker点
   const marker = new mars2d.graphic.Marker({
     latlng: latlngs[0],
@@ -86,12 +83,16 @@ function showTianzhushan(latlngs) {
   const inhtml = '<div style="width:250px;text-align: center;"><h4>木遥环天柱山骑行</h4><br/><img src="img/photo/tzs.jpg" /></div>'
   marker.bindPopup(inhtml).openPopup()
 
+  // 事件必须在 snakeIn() 之前绑定：snakestart 在 snakeIn() 内部同步触发，绑定晚了会漏掉
   graphicLine.on("snakestart snake snakeend", function (ev) {
-    const temp = graphicLine.latlngs
-    const currLatlng = temp[temp.length - 1]
+    // snake / snakeend 事件自带线头坐标；snakestart 没有坐标，用线的起点
+    const currLatlng = ev.latlng || latlngs[0]
 
     marker.setLatLng(currLatlng)
 
     map.setView(currLatlng) // 地图跟随线头移动
   })
+
+  // 开始运动
+  graphicLine.snakeIn()
 }

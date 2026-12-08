@@ -58,7 +58,7 @@ export function showDrawDemo() {
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "标绘示例数据",
     // 数据内含点/线/面，不强制 symbol.type，按 GeoJSON 几何类型自动创建对应矢量
-    url: "data/demo/geojson/mars2d-draw.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/mars2d-draw.json`,
   })
   map.addLayer(geoJsonLayer)
 

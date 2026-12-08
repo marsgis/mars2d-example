@@ -2,10 +2,14 @@
  * 示例：天地图
  * 演示：用 type:"tdt" 加载天地图电子、影像、地形三类底图（每类由底图 + 注记两个图层组成分组），并在状态栏展示天地图版权信息
  * API：mars2d.layer.TdtLayer、mapOptions.basemaps、map.controls
- * 要点：天地图 token 用 mars2d.Token.tiandituArr 轮换，正式项目请换成自己申请的 token；地形瓦片最高只到 14 级，示例给 ter_d 配了 errorTileUrl 兜底；版权栏由示例插入状态栏并在底图切换时手动同步
+ * 要点：天地图 token 在示例面板配置，保存后刷新页面生效；地形瓦片最高只到 14 级，示例给 ter_d 配了 errorTileUrl 兜底；版权栏由示例插入状态栏并在底图切换时手动同步
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
+
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；天地图支持多个 key，返回数组
+const tiandituTokens = readExampleTokens("tianditu")
 
 let map // mars2d.Map二维地图对象
 
@@ -26,8 +30,8 @@ export const mapOptions = {
       type: "group",
       name: "天地图电子",
       layers: [
-        { type: "tdt", layer: "vec_d", key: mars2d.Token.tiandituArr },
-        { type: "tdt", layer: "vec_z", key: mars2d.Token.tiandituArr },
+        { type: "tdt", layer: "vec_d", key: tiandituTokens },
+        { type: "tdt", layer: "vec_z", key: tiandituTokens },
       ],
       show: true, // show:true 的组才是默认底图
       attribution: attributionHtml,
@@ -36,8 +40,8 @@ export const mapOptions = {
       type: "group",
       name: "天地图影像",
       layers: [
-        { type: "tdt", layer: "img_d", key: mars2d.Token.tiandituArr },
-        { type: "tdt", layer: "img_z", key: mars2d.Token.tiandituArr },
+        { type: "tdt", layer: "img_d", key: tiandituTokens },
+        { type: "tdt", layer: "img_z", key: tiandituTokens },
       ],
       attribution: attributionHtml,
     },
@@ -46,8 +50,8 @@ export const mapOptions = {
       name: "天地图地形",
       layers: [
         // 地形瓦片最高只到 14 级，超出层级会请求失败，用 errorTileUrl 兜底显示占位图
-        { type: "tdt", layer: "ter_d", key: mars2d.Token.tiandituArr, errorTileUrl: "img/tile/errortile.png" },
-        { type: "tdt", layer: "ter_z", key: mars2d.Token.tiandituArr },
+        { type: "tdt", layer: "ter_d", key: tiandituTokens, errorTileUrl: "img/tile/errortile.png" },
+        { type: "tdt", layer: "ter_z", key: tiandituTokens },
       ],
       attribution: attributionHtml,
     },

@@ -31,7 +31,7 @@ export function onMounted(mapInstance) {
   })
   map.addLayer(clusterLayer)
   mars2d.Util.fetchJson({
-    url: "data/demo/apidemo/mudi.json",
+    url: `${window.server_origin}/mars3d-server/graphic/china/jingdian/data.json?key=${window.server_token}`,
   })
     .then((res) => {
       // 请求返回时示例可能已经切换/卸载，此时 map 与图层都已置空，直接丢弃本次数据
@@ -70,17 +70,17 @@ function addFeature(graphicLayer, arr) {
   for (let i = 0, len = arr.length; i < len; i++) {
     const item = arr[i]
     const graphic = new mars2d.graphic.Marker({
-      latlng: [item.lat, item.lng],
+      latlng: [item.position[1], item.position[0]],
       style: {
-        image: "img/marker/bike.png",
+        image: "img/marker/mark1.png",
         horizontalOrigin: mars2d.HorizontalOrigin.CENTER,
         verticalOrigin: mars2d.VerticalOrigin.BOTTOM,
         label: {
-          text: "皖A12345",
+          text: item.attr.景区名称,
           merge: true, // 合并在marker一个div内，便于聚合
           color: "#0000FF",
           font_size: 13,
-          offsetY: -25,
+          offsetY: -65,
           // className:"",//也可以直接指定css样式名
           background: true,
           background_color: "#e9e9f7",
@@ -90,7 +90,7 @@ function addFeature(graphicLayer, arr) {
           padding: 2,
         },
       },
-      attr: item,
+      attr: item.attr,
     })
     graphicLayer.addGraphic(graphic)
 
@@ -100,32 +100,20 @@ function addFeature(graphicLayer, arr) {
         if (!item) {
           return false
         }
-        const inthtml = `
-    <table style="width:350px;">
-      <tr>
-        <th scope="col" colspan="2" style="text-align:center;font-size:15px;">${item.text} </th>
-      </tr>
-      <tr>
-        <td>省：</td>
-        <td>${item.province}</td>
-      </tr>
-      <tr>
-        <td>市：</td>
-        <td>${item.city}</td>
-      </tr>
-      <tr>
-        <td>县/区：</td>
-        <td>${item.district}</td>
-      </tr>
-      <tr>
-        <td>地址：</td>
-        <td>${item.address}</td>
-      </tr>
-      <tr>
-        <td>视频：</td>
-        <td><video src='${window.server_origin}/mars3d-server/file/video/lukou.mp4' controls autoplay style="width: 300px;" ></video></td>
-      </tr>
-    </table>`
+        const inthtml = `<table style="width: auto;">
+        <tr>
+          <th scope="col" colspan="2" style="text-align:center;font-size:15px;">${item.景区名称} </th>
+        </tr>
+        <tr>
+          <td>等级：</td><td>${item.等级}</td>
+        </tr>
+        <tr>
+          <td>地址：</td> <td>${item.编码地址}</td>
+        </tr>
+        <tr>
+          <td>视频：</td> <td><video src='${window.server_origin}/mars3d-server/file/video/lukou.mp4' controls autoplay style="width: 300px;" ></video></td>
+        </tr>
+      </table>`
         return inthtml
       },
       { maxWidth: 350 }

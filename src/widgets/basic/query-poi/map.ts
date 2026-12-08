@@ -4,6 +4,7 @@
  * @author 火星吴彦祖 2022-01-10
  */
 import * as mars2d from "mars2d"
+import { readTokenConfig } from "@mars/utils/token-store"
 const L = mars2d.L
 
 let map: mars2d.Map | null = null // 地图对象
@@ -19,6 +20,7 @@ export function onMounted(mapInstance: mars2d.Map): void {
 
   queryPoi = new mars2d.query.QueryPOI({
     service: mars2d.QueryServiceType.GAODE,
+    key: readTokenConfig().gaode,
   })
 
   graphicLayer = new mars2d.layer.GraphicLayer({

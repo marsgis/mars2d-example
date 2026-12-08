@@ -2,9 +2,13 @@
  * 示例：路径规划查询(多条)
  * 演示：先绘制起点、查询当前视域内的企业 POI 作为多个终点，再用 mars2d.query.QueryRoute#queryArr 批量查询起点到各终点的路径，结果列表可定位到对应路线
  * API：mars2d.query.QueryRoute#queryArr、mars2d.query.QueryPOI#queryPolygon、mars2d.graphic.Polyline
- * 要点：依赖外网高德 POI/路径规划服务（示例 token 不保证长期有效）；多条路径是逐个串行请求（queryArr 内部递归），POI 点数越多耗时越长；showRouteResult 用 endPointArr[i] 与返回数组下标对齐，二者顺序必须一致
+ * 要点：高德 token 在示例面板配置，保存后刷新页面生效；多条路径是逐个串行请求（queryArr 内部递归），POI 点数越多耗时越长；showRouteResult 用 endPointArr[i] 与返回数组下标对齐，二者顺序必须一致
  */
 import * as mars2d from "mars2d"
+
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；高德服务支持多个 token，返回数组
+const gaodeTokens = readExampleTokens("gaode")
 
 let map // mars2d.Map二维地图对象
 let queryRoute // 路径规划查询服务（QueryRoute 实例）
@@ -30,10 +34,12 @@ export function onMounted(mapInstance) {
 
   queryRoute = new mars2d.query.QueryRoute({
     service: mars2d.QueryServiceType.GAODE,
+    key: gaodeTokens,
   })
 
   queryPOI = new mars2d.query.QueryPOI({
     service: mars2d.QueryServiceType.GAODE,
+    key: gaodeTokens,
   })
 
   // 创建矢量数据图层
@@ -138,29 +144,33 @@ export function endPoint() {
   const extent = map.getExtent() // 当前视域内
 
   // 用当前视域的矩形范围查企业 POI 作为候选终点（矩形用左上、右下两点表示）
-  queryPOI.queryPolygon({
-    text: "企业",
-    polygon: mars2d.PointTrans.coords2latlngs([
-      [extent.xmin, extent.ymin],
-      [extent.xmin, extent.ymax],
-      [extent.xmax, extent.ymax],
-      [extent.xmax, extent.ymin],
-    ]),
-    page: 0,
-    count: 10,
-    success: function (res) {
-      hideLoading()
+  queryPOI
+    .queryPolygon({
+      text: "企业",
+      polygon: mars2d.PointTrans.coords2latlngs([
+        [extent.xmin, extent.ymin],
+        [extent.xmin, extent.ymax],
+        [extent.xmax, extent.ymax],
+        [extent.xmax, extent.ymin],
+      ]),
+      page: 0,
+      count: 10,
+      success: function (res) {
+        hideLoading()
 
-      const count = res.count
-      eventTarget.fire("end", { count })
+        const count = res.count
+        eventTarget.fire("end", { count })
 
-      addEndPointEntity(res.list)
-    },
-    error: function (msg) {
-      globalMsg(msg)
-      hideLoading()
-    },
-  })
+        addEndPointEntity(res.list)
+      },
+      error: function (msg) {
+        globalMsg(msg)
+        hideLoading()
+      },
+    })
+    .catch(() => {
+      // 错误已由 error 回调提示，这里吞掉同一个 Promise 的 rethrow，避免未捕获异常
+    })
 }
 
 // 切换服务

@@ -28,8 +28,9 @@ yarn.lock
 # ---------- 构建与缓存产物 ----------
 /dist
 
-# ---------- 示例清单生成物（example.json 为手写分组源，example-config.json 由 meta 生成） ----------
+# ---------- 示例清单生成物（example.json 为手写分组源，example-config.json / example-pinyin.json 由 meta 与分组树生成） ----------
 /public/config/example-config.json
+/public/config/example-pinyin.json
 
 # ---------- 本地测试 ----------
 src/example/a-test

@@ -292,12 +292,6 @@
             "main": "layer-tile/type/arcgis-cache"
           },
           {
-            "main": "layer-tile/type/arcgis-cache-proj4"
-          },
-          {
-            "main": "layer-tile/type/arcgis-compact"
-          },
-          {
             "main": "layer-tile/type/sm-tile"
           },
           {
@@ -712,9 +706,6 @@
           },
           {
             "main": "layer-other/echarts/echarts-sandian3"
-          },
-          {
-            "main": "layer-other/echarts/sandian-weibo"
           },
           {
             "main": "layer-other/echarts/outflow-line"

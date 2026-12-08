@@ -2,7 +2,7 @@
  * 示例：ArcGIS Server面的查询统计分析
  * 演示：用 mars2d.query.QueryArcServer 查询绘制范围内的规划用地面，按绘制范围裁剪求交后统计各用地类别的面积，并在面板用表格/饼图/柱状图展示
  * API：mars2d.query.QueryArcServer、mars2d.layer.GeoJsonLayer、turf.intersect / turf.area
- * 要点：依赖外网 ArcGIS 服务（server.mars2d.cn）；turf 由 example.json 的 libs 引入为全局变量（turf.intersect 为 v7 的 featureCollection 用法）；turf.area 返回平方米，需乘 0.0015 换算为亩
+ * 要点：turf 由 example.json 的 libs 引入为全局变量（turf.intersect 为 v7 的 featureCollection 用法）；turf.area 返回平方米，需乘 0.0015 换算为亩
  */
 import * as mars2d from "mars2d"
 

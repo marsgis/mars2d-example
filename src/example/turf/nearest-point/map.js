@@ -1,8 +1,8 @@
 /**
  * 示例：最近点分析
- * 演示：单击地图生成查询点，用 turf.nearestPoint 从机场数据中找出最近机场，并用虚线连线和 Popup 标注
+ * 演示：单击地图生成查询点，用 turf.nearestPoint 从项目数据中找出最近项目，并用虚线连线和 Popup 标注
  * API：mars2d.layer.GeoJsonLayer、graphic.toGeoJSON、turf.nearestPoint、map.on(mars2d.EventType.click)
- * 要点：机场数据异步加载，加载完成前单击地图只提示“正在加载”；单击监听用具名函数注册，卸载时用 map.off 解绑；机场数据来自 Mars2D 兼容数据服务 在线接口
+ * 要点：项目数据异步加载，加载完成前单击地图只提示“正在加载”；单击监听用具名函数注册，卸载时用 map.off 解绑；项目数据来自 Mars2D 兼容数据服务 在线接口
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -12,20 +12,17 @@ let pointLayer
 
 // ========== 1. 地图参数（合并/覆盖 config.json）==========
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
-export const mapOptions = {
-  zoom: 5,
-  center: { lng: 112.166014, lat: 33.548525 },
-}
+export const mapOptions = {}
 
 // ========== 2. 地图初始化 ==========
 // 初始化地图业务，生命周期钩子函数（必须），框架在地图初始化完成后自动调用该函数
 export function onMounted(mapInstance) {
   map = mapInstance // 记录map
 
-  // 机场点位图层：内嵌 poi 图标，数据由在线 geojson 异步加载
+  // 项目点位图层：内嵌 poi 图标，数据由在线 geojson 异步加载
   pointLayer = new mars2d.layer.GeoJsonLayer({
-    name: "机场",
-    url: "data/demo/geojson/airport.json",
+    name: "项目",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/hfty-point.json`,
     symbol: {
       styleOptions: {
         image: "./img/marker/airportBlue.png",
@@ -34,14 +31,14 @@ export function onMounted(mapInstance) {
         verticalOrigin: mars2d.VerticalOrigin.CENTER,
       },
     },
-    popup: "{NAME}",
+    popup: "{项目名称}",
   })
   map.addLayer(pointLayer)
 
-  // 点击地图进行最近飞机场分析
+  // 点击地图进行最近飞项目分析
   // 创建矢量数据图层
   graphicLayer = new mars2d.layer.GraphicLayer({
-    zIndex: 20, // 分析结果放在机场点位之上
+    zIndex: 20, // 分析结果放在项目点位之上
   })
   map.addLayer(graphicLayer)
 
@@ -128,7 +125,7 @@ function mapOnClickListener(e) {
     },
   })
   graphicLayer.addGraphic(endPoint)
-  endPoint.bindPopup("离该点最近的机场为:<br />" + nearestPoint.attr.NAME).openPopup()
+  endPoint.bindPopup("离该点最近的项目为:<br />" + nearestPoint.attr.项目名称).openPopup()
 }
 
 // ========== 5. 面板交互方法 ==========

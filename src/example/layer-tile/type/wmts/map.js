@@ -10,6 +10,10 @@ const L = mars2d.L
 let map // mars2d.Map二维地图对象
 let wmtsLayer // 叠加的WMTS图层
 
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；本示例未配置面板，读取其他示例保存的天地图 token
+const tiandituTokens = readExampleTokens("tianditu")
+
 // ========== 1. 地图参数（合并/覆盖 config.json）==========
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
 export const mapOptions = function (option) {
@@ -25,8 +29,8 @@ export const mapOptions = function (option) {
         name: "国家天地图",
         type: "group",
         layers: [
-          { type: "tdt", layer: "vec_d", key: mars2d.Token.tiandituArr },
-          { type: "tdt", layer: "vec_z", key: mars2d.Token.tiandituArr },
+          { type: "tdt", layer: "vec_d", key: tiandituTokens },
+          { type: "tdt", layer: "vec_z", key: tiandituTokens },
         ],
         show: true,
       },

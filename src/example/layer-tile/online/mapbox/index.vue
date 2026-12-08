@@ -1,4 +1,9 @@
 <template>
+  <!-- Token 面板：保存后刷新页面，map.js 读取并传给 MapboxLayer -->
+  <mars-dialog :visible="true" right="10" top="70" width="330" title="Token 配置">
+    <token-config :keys="['mapbox']" />
+  </mars-dialog>
+
   <!-- 面板按钮对应 map.js 里「方式2」的两个方法：创建地图后动态叠加 / 移除 MapboxLayer -->
   <div class="map_btn">
     <a-space :size="10">
@@ -21,6 +26,7 @@
 <script setup lang="ts">
 import { onMounted } from "vue"
 import * as mapWork from "./map.js"
+import TokenConfig from "@mars/components/mars-sample/token-config.vue"
 import { useWidget } from "@mars/widgets/common/store/widget"
 
 const { activate } = useWidget()

@@ -46,7 +46,6 @@ export function createEditorConfig(overrides: Partial<Config> = {}): Config {
     // 2D 站点固定 mars2d；不传时编辑器默认按 mars3d 组装 lib 路径
     packageName: "mars2d",
     resourcePublicPath: process.env.EXAMPLE_SOURCE_PATH,
-    framework: "vue",
     // 顶栏只保留 API / 教程：隐藏源码下载与技术栈切换入口
     hiddenLinks: ["btn-jump-github", "btn-jump-stack"],
     configSourceUrl: getFunctionManifestUrl(),

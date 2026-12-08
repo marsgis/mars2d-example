@@ -320,9 +320,7 @@
       "name": "轨道交通",
       "type": "arcgis_dynamic",
       "url": "{server_origin}/mars3d-server/arcgis/hefei/guidao/MapServer?key={server_token}",
-      "layers": [
-        0
-      ],
+      "layers": [0],
       "popup": "{名称}<br>起终点：{起终点}",
       "f": "image",
       "identifyGeometryFormat": "xy"
@@ -495,14 +493,8 @@
           "吴小郢小学": {
             "image": "img/marker/mark2.png",
             "shadowUrl": "img/marker/emergency.gif",
-            "shadowSize": [
-              100,
-              100
-            ],
-            "shadowAnchor": [
-              50,
-              50
-            ]
+            "shadowSize": [100, 100],
+            "shadowAnchor": [50, 50]
           },
           "六十一中 (南区)": {
             "image": "img/marker/mark3.png"

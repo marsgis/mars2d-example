@@ -8,6 +8,10 @@ import * as mars2d from "mars2d"
 
 let map // mars2d.Map二维地图对象
 
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；本示例未配置面板，读取其他示例保存的天地图 token
+const tiandituTokens = readExampleTokens("tianditu")
+
 // ========== 1. 地图参数（合并/覆盖 config.json）==========
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
 export const mapOptions = {
@@ -20,8 +24,8 @@ export const mapOptions = {
       name: "国家天地图",
       layers: [
         // 与地图 crs 一致地声明瓦片服务为 EPSG:4490（天地图经纬度瓦片矩阵）
-        { type: "tdt", layer: "vec_d", crs: mars2d.CRS.EPSG4490, key: mars2d.Token.tiandituArr },
-        { type: "tdt", layer: "vec_z", crs: mars2d.CRS.EPSG4490, key: mars2d.Token.tiandituArr },
+        { type: "tdt", layer: "vec_d", crs: mars2d.CRS.EPSG4490, key: tiandituTokens },
+        { type: "tdt", layer: "vec_z", crs: mars2d.CRS.EPSG4490, key: tiandituTokens },
       ],
       show: true,
     },

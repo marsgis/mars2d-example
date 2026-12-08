@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@icon-park/svg": "^1.4.2",
-    "@marsgis/editor": "^1.6.3",
+    "@marsgis/editor": "^1.6.4",
     "ant-design-vue": "^4.2.6",
     "dayjs": "^1.11.23",
     "echarts": "^6.1.0",
@@ -47,6 +47,7 @@
     "globals": "^17.13.0",
     "less": "^4.9.1",
     "neostandard": "^0.14.1",
+    "pinyin-pro": "^3.29.5",
     "prettier": "3.10.1",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",

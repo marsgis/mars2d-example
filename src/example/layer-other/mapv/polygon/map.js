@@ -1,8 +1,8 @@
 /**
- * 示例：北京
- * 演示：加载北京村庄的 GeoJSON，直接交给 MapV 的 DataSet 绘制面带渐变填充
+ * 示例：合肥建筑物
+ * 演示：加载合肥建筑物面的 GeoJSON，把要素摊平成 MapV DataSet 数据后绘制面
  * API：mars2d.layer.MapVLayer、mars2d.Util.fetchJson、map.addLayer
- * 要点：MapV 的 DataSet 可直接吃 GeoJSON FeatureCollection，按 geometry 类型渲染；strokeStyle 是面边界线颜色，size 是面线宽相关参数；数据来自在线接口 Mars2D 兼容数据服务
+ * 要点：mapv 的 DataSet 只接收 [{ geometry }] 数组，GeoJSON FeatureCollection 必须先按 features 摊平，否则整个 FeatureCollection 会被当成一条没有 geometry 的数据、页面什么都不画；strokeStyle 是面边界线颜色，size 与 lineWidth 控制边界粗细
  */
 import * as mars2d from "mars2d"
 
@@ -10,14 +10,16 @@ let map // mars2d.Map二维地图对象
 let mapVLayer // 北京村庄 MapV 图层
 
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
-export const mapOptions = {}
+export const mapOptions = {
+  zoom: 15,
+  center: { lng: 117.234445, lat: 31.832959 },
+}
 
 // ========== 1. 地图初始化 ==========
 // 初始化地图业务，生命周期钩子函数（必须），框架在地图初始化完成后自动调用该函数
 export function onMounted(mapInstance) {
   map = mapInstance // 记录map
-
-  map.setView([39.93, 116.402], 12) // Leaflet 的坐标数组顺序是 [纬度, 经度]
+  map.basemap = 2017 // 切换为 config.json 中 id=2017 的蓝色底图
 
   getJsonData()
 }
@@ -38,9 +40,9 @@ export function onUnmounted() {
 
 // ========== 3. 数据加载 ==========
 function getJsonData() {
-  mars2d.Util.fetchJson({
-    url: "data/demo/geojson/beijing-village.json",
-  })
+  const url = `${window.server_origin}/mars3d-server/file/vector/geojson/buildings-hf.json` // 合肥建筑物面数据
+
+  mars2d.Util.fetchJson({ url: url })
     .then((data) => {
       if (!map) {
         return // 示例已卸载，丢弃晚到的请求结果
@@ -58,8 +60,10 @@ function showMapVLayer(geojson) {
     return
   }
 
-  // MapV 的 DataSet 支持直接传 GeoJSON FeatureCollection
-  const dataSet = new this.mapv.DataSet(geojson)
+  // DataSet 只认 [{ geometry }] 数组：GeoJSON 先取 features，已是数组的数据保持原样
+  const features = geojson.features || geojson
+  const data = features.map((feature) => ({ geometry: feature.geometry }))
+  const dataSet = new this.mapv.DataSet(data)
 
   const options = {
     fillStyle: "rgba(255, 80, 53, 0.8)",

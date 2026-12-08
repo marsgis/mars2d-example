@@ -24,6 +24,7 @@ const marsGlobals = {
   globalNotify: "readonly",
   showLoading: "readonly",
   hideLoading: "readonly",
+  readExampleTokens: "readonly", // public/temp/js/example-token.js 提供的 Token 读取
 
   // 2D 主库与示例中按需加载的第三方全局（includeLibs.js / map.js 直接使用）
   Cesium: "readonly",

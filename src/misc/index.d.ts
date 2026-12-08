@@ -12,6 +12,8 @@ declare global {
     _mapInstance: any // map地图对象
     mapWork: any // map.js内部对象
     currentPath: string // 当前示例的所在目录路径
+    server_origin: string // 演示数据服务地址
+    server_token: string // 演示数据服务令牌
 
     $message: any // 公用信息弹窗方法
     $alert: any

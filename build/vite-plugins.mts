@@ -68,9 +68,9 @@ function createBuildPlugin(): Plugin {
     closeBundle() {
       const root = config.root
       const outDir = path.resolve(root, config.build.outDir)
-      const { release, config: configMap } = loadBuildRuntimeManifest(root)
+      const { release, config: configMap, searchIndex } = loadBuildRuntimeManifest(root)
       copyExamples(root, outDir, release)
-      writeManifest(outDir, release, configMap)
+      writeManifest(outDir, release, configMap, searchIndex)
       pruneOutDir(outDir)
     },
   }
@@ -115,12 +115,21 @@ function copyExamples(root: string, outDir: string, release: unknown[]): void {
 }
 
 /** 写入过滤后的运行清单：去掉 devOnly 叶子，并把配置 map 收敛到清单实际引用的 id */
-function writeManifest(outDir: string, release: unknown[], configMap: Record<string, unknown>): void {
+function writeManifest(outDir: string, release: unknown[], configMap: Record<string, unknown>, searchIndex: Record<string, string>): void {
   const targetDir = path.join(outDir, "config")
   fs.mkdirSync(targetDir, { recursive: true })
   fs.writeFileSync(path.join(targetDir, "example.json"), JSON.stringify(release, null, 2) + "\n", "utf8")
   fs.writeFileSync(path.join(targetDir, "example-config.json"), JSON.stringify(configMap, null, 2) + "\n", "utf8")
-  console.log("[build-example-manifest] 已写入发布清单：功能 " + collectLeaves(release).length + " 条，配置 " + Object.keys(configMap).length + " 条")
+  fs.writeFileSync(path.join(targetDir, "example-pinyin.json"), JSON.stringify(searchIndex, null, 2) + "\n", "utf8")
+  console.log(
+    "[build-example-manifest] 已写入发布清单：功能 " +
+      collectLeaves(release).length +
+      " 条，配置 " +
+      Object.keys(configMap).length +
+      " 条，拼音索引 " +
+      Object.keys(searchIndex).length +
+      " 条"
+  )
 }
 
 /** 清理产物：vite 会把 public/ 整体复制进 outDir，删掉第三方 package.json 并去掉失效的 sourceMappingURL */

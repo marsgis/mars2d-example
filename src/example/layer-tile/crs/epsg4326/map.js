@@ -8,6 +8,10 @@ import * as mars2d from "mars2d"
 
 let map // mars2d.Map二维地图对象
 
+// ========== 0. 读取示例面板保存的 Token ==========
+// 面板把 token 存在 localStorage，统一由 temp/js/example-token.js 读取；本示例未配置面板，读取其他示例保存的天地图 token
+const tiandituTokens = readExampleTokens("tianditu")
+
 // ========== 1. 地图参数（合并/覆盖 config.json）==========
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
 export const mapOptions = {
@@ -21,8 +25,8 @@ export const mapOptions = {
       type: "group",
       layers: [
         // crs:"EPSG:4326" 告诉 TdtLayer 用天地图经纬度瓦片矩阵（_c/wmts），并自动补偿与 4326 地图的层级差
-        { type: "tdt", layer: "vec_d", crs: "EPSG:4326", key: mars2d.Token.tiandituArr },
-        { type: "tdt", layer: "vec_z", crs: "EPSG:4326", key: mars2d.Token.tiandituArr },
+        { type: "tdt", layer: "vec_d", crs: "EPSG:4326", key: tiandituTokens },
+        { type: "tdt", layer: "vec_z", crs: "EPSG:4326", key: tiandituTokens },
       ],
       show: true,
     },

@@ -1,5 +1,6 @@
 <template>
   <mars-dialog :visible="true" right="10" top="10" width="330">
+    <token-config :keys="['tianditu', 'gaode', 'baidu']" />
     <div>
       <a-space align="start">
         <span class="mars-pannel-item-label">服务：</span>
@@ -63,6 +64,7 @@ import { onBeforeMount, onBeforeUnmount, ref, toRaw } from "vue"
 import { fetchJson } from "@mars/utils/mars-util"
 import * as mapWork from "./map.js"
 import { $message } from "@mars/components/mars-ui/index"
+import TokenConfig from "@mars/components/mars-sample/token-config.vue"
 import { Cascader } from "ant-design-vue"
 
 interface DataItem {

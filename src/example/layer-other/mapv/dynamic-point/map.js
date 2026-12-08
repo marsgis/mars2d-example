@@ -43,13 +43,13 @@ export function onUnmounted() {
 // ========== 3. 数据加载 ==========
 function getJsonData() {
   mars2d.Util.fetchJson({
-    url: "data/demo/apidemo/weibo2.json",
+    url: `${window.server_origin}/mars3d-server/graphic/china/jingdian/data.json?key=${window.server_token}`,
   })
-    .then((data) => {
+    .then((res) => {
       if (!map) {
         return // 示例已卸载，丢弃晚到的请求结果
       }
-      showMapVLayer(data)
+      showMapVLayer(res.data)
     })
     .catch((error) => {
       console.log("请求出错了", error)
@@ -57,14 +57,14 @@ function getJsonData() {
 }
 
 // ========== 4. MapV 图层绘制 ==========
-function showMapVLayer(rs) {
+function showMapVLayer(arr) {
   if (!map) {
     return
   }
 
   const data = []
-  for (let i = 0; i < rs[0].length; i++) {
-    const geoCoord = rs[0][i].geoCoord
+  for (let i = 0; i < arr.length; i++) {
+    const geoCoord = arr[i].position
     data.push({
       geometry: {
         type: "Point",
