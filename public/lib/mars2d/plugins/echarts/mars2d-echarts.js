@@ -1,272 +1,114 @@
 /**
  * Mars2D平台插件,结合echarts可视化功能插件  mars2d-echarts 免费公开版
- * 版本信息：v3.5.2
- * 编译日期：2026-11-29 08:45:35
+ * 版本信息：v3.5.4
+ * 编译日期：2026-12-08 01:33:36
  * 版权所有：Copyright by http://mars2d.cn
  *
  * Apache-2.0 WITH Mars2D Additional Terms | https://mars2d.cn
  * Runtime logo and F12 console notice must be retained.
  * Commercial license: http://mars2d.cn/buy.html
  */
-function _0x4210(t, s) {
-  t = t - 352
-  const n = _0x2dfe()
-  let e = n[t]
-  if (_0x4210["AMQZAZ"] === undefined) {
-    var i = function (t) {
-      const s = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/="
-      let n = "",
-        e = ""
-      for (
-        let e = 0, i, o, r = 0;
-        (o = t["charAt"](r++));
-        ~o && ((i = e % 4 ? i * 64 + o : o), e++ % 4) ? (n += String["fromCharCode"](255 & (i >> ((-2 * e) & 6)))) : 0
-      ) {
-        o = s["indexOf"](o)
-      }
-      for (let t = 0, s = n["length"]; t < s; t++) {
-        e += "%" + ("00" + n["charCodeAt"](t)["toString"](16))["slice"](-2)
-      }
-      return decodeURIComponent(e)
-    }
-    ;((_0x4210["VGSDzf"] = i), (_0x4210["VrNNnp"] = {}), (_0x4210["AMQZAZ"] = !![]))
-  }
-  const o = n[0]
-  _0x4210["YwLkMN"] !== o && ((_0x4210["VrNNnp"] = {}), (_0x4210["YwLkMN"] = o))
-  const r = _0x4210["VrNNnp"][t]
-  return (r === undefined ? ((e = _0x4210["VGSDzf"](e)), (_0x4210["VrNNnp"][t] = e)) : (e = r), e)
-}
-function _0x2dfe() {
-  const t = [
-    "tgf5zxjqB2K",
-    "zNvUy3rPB24",
-    "zxHWB3j0CW",
-    "y29VCMrPBMe",
-    "jf9Qow50oxK",
-    "Bg9Nsw5MBW",
-    "DgvtExn0zw0",
-    "nJi2mty3mhbkC3DWtq",
-    "BgvY",
-    "yxrH",
-    "x19TB2rLBa",
-    "CgLK",
-    "z2v0",
-    "Ew91Da",
-    "6k+35BYv5ywLigvJAge",
-    "BwfW",
-    "C2v0t3b0Aw8",
-    "nMvxCfDMAq",
-    "AgLKzq",
-    "zxH0zw5Kq28",
-    "C2nOzwr1Bgu",
-    "CMfUC2zVCM0",
-    "qNjVD3nLCG",
-    "ChjVAMvJDgK",
-    "zgvMAw5Luhi",
-    "zwfJAfnLCMK",
-    "EM9VBwfUAw0",
-    "Aw5PDa",
-    "ndq1mJe2y0jtweTv",
-    "DMLZAwjPBgK",
-    "zwnOyxj0CW",
-    "C3r5Bgu",
-    "C2v0",
-    "CNrZiow6KW",
-    "B3bLCNr5",
-    "z2v0qK1HCa",
-    "CMLNAw4",
-    "mtqZnJmWAgT3rhHK",
-    "zwnjBNn0yw4",
-    "z2v0t3DUuhi",
-    "twvYy2f0B3i",
-    "Bgf5zxi",
-    "igvJAgfYDhm",
-    "C2nYAxb0B3i",
-    "jf9LAxe4zdm",
-    "rg9TvxrPBa",
-    "ioEjIoACRo+8MJmUns4",
-    "CLbVAw50vg8",
-    "x3nOB3C",
-    "ywjZB2X1Dgu",
-    "y3jLyxrLr3u",
-    "B2rLBa",
-    "DxrPBa",
-    "CMvNAxn0zxi",
-    "BMv3u2L6zq",
-    "rvbtrZm4ntC",
-    "x19LC01Vzhu",
-    "mtu5m1n4zNLguW",
-    "CgfUzq",
-    "CMvZAxPL",
-    "Bg5N",
-    "yxrPB24",
-    "z2v0u2L6zq",
-    "EKLUzgv4",
-    "zgf0yvrVug8",
-    "AgfZtgf5zxi",
-    "v2vIA2L0vhi",
-    "zgvMyxvSDa",
-    "yw55m2q",
-    "z2v0wNi",
-    "DhnpChrPB24",
-    "Bgf0tg5Nvg8",
-    "CNrZiow6KYa",
-    "Bwf0CML4",
-    "x21HCa",
-    "y2HHCNrZ",
-    "zM9YrwfJAa",
-    "jf8XDNHIAxO",
-    "mJDlqKvtyKS",
-    "DhjHBNnMB3i",
-    "BwfYCZjK",
-    "zNnLDa",
-    "mti3ndiXn0zLugzXsa",
-    "B25szw1VDMu",
-    "C2v0twfWt2y",
-    "ywjZ",
-    "5PYF77YAmJaYnI0X",
-    "jf80yxHZCgy",
-    "C2HVDW",
-    "jf9UCwr6Ata",
-    "mtK1nMjWB3HNrW",
-    "yxLLCG",
-    "Dw5KzwzPBMu",
-    "BwfYCZjKtwe",
-    "zwn0",
-    "Bw92zuHHBMq",
-    "BgvMDa",
-    "BxbVBMvUDe0",
-    "Awv3",
-    "jf82ogf0DhK",
-    "rwnOyxj0C0W",
-    "B3b0Aw9UCW",
-    "AgvPz2H0",
-    "z2v0vMLLD3a",
-    "yMLUza",
-    "BxnuCMfUC2y",
-    "CfjVyw0",
-    "B3jTt3jPz2K",
-    "mZa4ndq2tLb3vvjk",
-    "EM9VBufUAw0",
-    "jf9Vz2XKBw4",
-    "vxrPBa",
-    "Aw50",
-    "B29Tlq",
-    "B2zM",
-    "y3jLyxrL",
-    "yw1K",
-    "z2v0ugfUzq",
-    "mhb4",
-    "mJuZnJmXCfzcs0XU",
-    "y3jLyxrLrwW",
-    "DMLZAwjSzq",
-  ]
-  _0x2dfe = function () {
-    return t
-  }
-  return _0x2dfe()
-}
-;((function (t, s) {
-  const n = _0x4210,
-    e = t()
+;((function (t, e) {
+  const s = _0x226b,
+    n = t()
   while (!![]) {
     try {
       const t =
-        -parseInt(n(384)) / 1 +
-        -parseInt(n(373)) / 2 +
-        (-parseInt(n(444)) / 3) * (-parseInt(n(355)) / 4) +
-        (parseInt(n(424)) / 5) * (parseInt(n(404)) / 6) +
-        -parseInt(n(469)) / 7 +
-        (parseInt(n(415)) / 8) * (-parseInt(n(465)) / 9) +
-        parseInt(n(394)) / 10
-      if (t === s) break
-      else e["push"](e["shift"]())
+        parseInt(s(417)) / 1 +
+        -parseInt(s(466)) / 2 +
+        -parseInt(s(403)) / 3 +
+        (parseInt(s(456)) / 4) * (parseInt(s(496)) / 5) +
+        (parseInt(s(426)) / 6) * (-parseInt(s(400)) / 7) +
+        parseInt(s(481)) / 8 +
+        -parseInt(s(482)) / 9
+      if (t === e) break
+      else n["push"](n["shift"]())
     } catch (t) {
-      e["push"](e["shift"]())
+      n["push"](n["shift"]())
     }
   }
-})(_0x2dfe, 157711),
-  !(function (t, s) {
-    const n = _0x4210
-    "object" == typeof exports && n(357) + "d" != typeof module
-      ? s(exports, window["mars2d"] || require("mars2d"), window[n(417)] || require("echarts"))
-      : n(388) == typeof define && define[n(381)]
-        ? define([n(389), "mars2d", "echarts"], s)
-        : s(((t = "undefine" + "d" != typeof globalThis ? globalThis : t || self)["mars2d-e" + n(462)] = {}), t[n(467)], t["echarts"])
-  })(this, function (t, s, n) {
+})(_0x1b73, 601374),
+  !(function (t, e) {
+    const s = _0x226b
+    "object" == typeof exports && "undefine" + "d" != typeof module
+      ? e(exports, window["mars2d"] || require("mars2d"), window[s(462)] || require("echarts"))
+      : "function" == typeof define && define["amd"]
+        ? define([s(480), "mars2d", "echarts"], e)
+        : e(((t = s(465) + "d" != typeof globalThis ? globalThis : t || self)["mars2d-e" + s(457)] = {}), t[s(441)], t[s(462)])
+  })(this, function (t, e, s) {
     "use strict"
-    const e = _0x4210
+    const n = _0x226b
     function i(t) {
-      const s = _0x4210
-      if (t && t[s(443) + "le"]) return t
-      var n = Object[s(380)](null)
+      const e = _0x226b
+      if (t && t["__esModu" + "le"]) return t
+      var s = Object["create"](null)
       return (
         t &&
-          Object["keys"](t)[s(463)](function (e) {
-            const i = s
-            if (i(454) !== e) {
-              var o = Object[i(426) + "opertyDe" + i(430)](t, e)
-              Object["definePr" + "operty"](
+          Object[e(437)](t)["forEach"](function (n) {
+            const i = e
+            if ("default" !== n) {
+              var o = Object[i(448) + "opertyDe" + i(476)](t, n)
+              Object[i(506) + "operty"](
+                s,
                 n,
-                e,
                 o["get"]
                   ? o
                   : {
                       enumerable: !0,
                       get: function () {
-                        return t[e]
+                        return t[n]
                       },
                     }
               )
             }
           }),
-        (n[s(454)] = t),
-        n
+        (s[e(404)] = t),
+        s
       )
     }
-    var o = i(s),
-      r = i(n)
+    var o = i(e),
+      r = i(s)
     const h = o["L"]
     class a {
-      constructor(t, s) {
-        const n = _0x4210
-        ;((this[n(354)] = t),
-          (this["dimensio" + "ns"] = [n(447), "lat"]),
-          (this["$_eiq8d3"] = [0, 0]),
-          (this[n(364)] = s),
-          (this["_project" + "ion"] = h["Projecti" + "on"][n(427)]))
+      constructor(t, e) {
+        const s = _0x226b
+        ;((this["$_1v0k0e" + "u"] = t),
+          (this["dimensio" + "ns"] = [s(442), "lat"]),
+          (this["$_11dilt" + "t"] = [0, 0]),
+          (this["$_1ikr7w" + "g"] = e),
+          (this[s(491) + "ion"] = h["Projecti" + "on"]["Mercator"]))
       }
-      [e(471) + "fset"](t) {
-        this["$_eiq8d3"] = t
+      ["setMapOf" + "fset"](t) {
+        this["$_11dilt" + "t"] = t
       }
-      [e(422)]() {
-        return this["$_nqdzi0"]
+      ["getBMap"]() {
+        return this["$_1v0k0e" + "u"]
       }
       ["prepareC" + "ustoms"]() {
-        const t = e,
-          s = r[t(439)],
-          n = this["getViewR" + "ect"]()
+        const t = _0x226b,
+          e = r[t(433)],
+          s = this[t(399) + t(463)]()
         return {
-          coordSys: { type: t(358) + "p", x: n["x"], y: n["y"], width: n["width"], height: n["height"] },
+          coordSys: { type: t(508) + "p", x: s["x"], y: s["y"], width: s[t(502)], height: s["height"] },
           api: {
-            coord: s[t(369)](this["dataToPo" + "int"], this),
-            size: s[t(369)](function (n, e) {
+            coord: e[t(504)](this["dataToPo" + t(432)], this),
+            size: e["bind"](function (s, n) {
               const i = t
               return (
-                (e = e || [0, 0]),
-                s[i(402)](
+                (n = n || [0, 0]),
+                e[i(443)](
                   [0, 1],
                   function (t) {
-                    const s = i,
-                      o = e[t],
-                      r = n[t] / 2,
+                    const e = i,
+                      o = n[t],
+                      r = s[t] / 2,
                       h = [],
                       a = []
                     return (
                       (h[t] = o - r),
                       (a[t] = o + r),
-                      (h[1 - t] = a[1 - t] = e[1 - t]),
-                      Math[s(472)](this[s(451) + s(377)](h)[t] - this["dataToPo" + "int"](a)[t])
+                      (h[1 - t] = a[1 - t] = n[1 - t]),
+                      Math["abs"](this[e(435) + "int"](h)[t] - this["dataToPo" + "int"](a)[t])
                     )
                   },
                   this
@@ -276,201 +118,352 @@ function _0x2dfe() {
           },
         }
       }
-      ["dataToPo" + e(377)](t) {
-        const s = e,
-          n = null === t[1] ? h["CRS"][s(442)][s(410) + "on"]["MAX_LATI" + "TUDE"] : t[1],
-          i = this["$_nqdzi0"][s(458) + "LayerPoi" + "nt"]([n, t[0]]),
-          o = this[s(431)]
-        return [i["x"] - o[0], i["y"] - o[1]]
+      ["dataToPo" + "int"](t) {
+        const e = _0x226b,
+          s = null === t[1] ? h[e(402)][e(498)]["projecti" + "on"]["MAX_LATI" + "TUDE"] : t[1],
+          n = this[e(503) + "u"]["latLngTo" + e(495) + "nt"]([s, t[0]]),
+          i = this["$_11dilt" + "t"]
+        return [n["x"] - i[0], n["y"] - i[1]]
       }
-      ["pointToD" + e(396)](t) {
-        const s = e,
-          n = this[s(431)],
-          i = this["$_nqdzi0"]["layerPoi" + "ntToLatL" + "ng"]([t[0] + n[0], t[1] + n[1]])
-        return [i[s(447)], i["lat"]]
+      ["pointToD" + n(507)](t) {
+        const e = n,
+          s = this["$_11dilt" + "t"],
+          i = this["$_1v0k0e" + "u"][e(477) + "ntToLatL" + "ng"]([t[0] + s[0], t[1] + s[1]])
+        return [i["lng"], i["lat"]]
       }
-      ["getViewR" + e(359)]() {
-        const t = e,
-          s = this["$_nqdzi0"][t(449)]()
-        return new r["graphic"]["Bounding" + "Rect"](0, 0, s["x"], s["y"])
+      ["getViewR" + "ect"]() {
+        const t = n,
+          e = this[t(503) + "u"][t(493)]()
+        return new r["graphic"]["Bounding" + "Rect"](0, 0, e["x"], e["y"])
       }
-      ["getRoamT" + e(408)]() {
-        const t = e
-        return r[t(460)][t(380)]()
+      [n(500) + n(397)]() {
+        return r["matrix"]["create"]()
       }
     }
     if (
-      ((a["dimensio" + "ns"] = ["lng", "lat"]),
-      (a[e(380)] = function (t, s) {
-        const n = e
+      ((a["dimensio" + "ns"] = ["lng", n(444)]),
+      (a[n(459)] = function (t, e) {
+        const s = n
         let i
-        const o = t[n(407) + "r"][n(425) + "ce"][n(354)]
-        ;(t["eachComp" + "onent"](n(358) + "p", function (t) {
-          const e = n
-          s[e(456)]()["painter"] && (i || (i = new a(o, s)), (t["coordina" + e(393)] = i), i[e(471) + e(468)](t["__mapOff" + e(419)] || [0, 0]))
+        const o = t["schedule" + "r"]["ecInstan" + "ce"]["$_1v0k0e" + "u"]
+        ;(t["eachComp" + "onent"](s(508) + "p", function (t) {
+          const n = s
+          e[n(411)]()["painter"] && (i || (i = new a(o, e)), (t[n(425) + "teSystem"] = i), i["setMapOf" + "fset"](t[n(418) + n(478)] || [0, 0]))
         }),
-          t[n(412) + "es"](function (t) {
-            const s = n
-            "mars2dMa" + "p" === t[s(399)](s(390) + s(393)) && (i || (i = new a(o)), (t["coordina" + "teSystem"] = i))
+          t[s(410) + "es"](function (t) {
+            const e = s
+            e(508) + "p" === t["get"]("coordina" + "teSystem") && (i || (i = new a(o)), (t[e(425) + e(473)] = i))
           }))
       }),
-      null == r || !r["init"])
+      null == r || !r[n(505)])
     )
-      throw new Error("请引入 echa" + e(420))
-    ;(r[e(440) + "Coordina" + "teSystem"]("mars2dMa" + "p", a),
-      r[e(440) + "Action"]({ type: "mars2dMa" + e(371), event: "mars2dMa" + "pRoam", update: "updateLa" + e(400) }, function (t, s) {}),
-      r[e(406) + e(362) + e(438)]({
-        type: e(358) + "p",
+      throw new Error("请引入 echa" + "rts 库")
+    ;(r["register" + n(475) + "teSystem"]("mars2dMa" + "p", a),
+      r["register" + n(430)]({ type: n(508) + n(453), event: "mars2dMa" + "pRoam", update: "updateLa" + "yout" }, function (t, e) {}),
+      r["extendCo" + n(472) + "odel"]({
+        type: "mars2dMa" + "p",
         getBMap: function () {
-          const t = e
-          return this[t(354)]
+          return this["$_1v0k0e" + "u"]
         },
         defaultOption: { roam: !1 },
       }),
-      r[e(406) + "mponentV" + e(363)]({
-        type: "mars2dMa" + "p",
-        init: function (t, s) {
-          const n = e
-          ;((this["$_68atty"] = s), (this["_map"] = t[n(407) + "r"]["ecInstan" + "ce"][n(354)]))
-          const i = t["schedule" + "r"][n(425) + "ce"][n(354)],
-            o = s["getZr"]()["painter"][n(368) + "ortRoot"](),
-            r = i[n(366)][n(374) + n(448)] && h[n(409)][n(455)]
-          o["classNam" + "e"] = " leaflet" + "-layer l" + "eaflet-z" + n(378) + (r ? "animated" : n(405)) + (n(429) + "-layer")
-          const a = h[n(432)]["testProp"]([n(466) + "mOrigin", n(453) + "ansformO" + n(423), n(370) + n(372) + "n"])
-          ;((o[n(418)][a] = "50% 50%"),
-            (this["$_1vxbiz" + "o"] = o),
-            this[n(461)]["on"]("moveend", this["moveHand" + "ler"], this),
-            this[n(461)]["on"]("zoomend", this["moveHand" + n(395)], this),
-            this["_map"]["on"](n(413), this[n(360) + n(395)], this))
+      r["extendCo" + n(464) + n(409)]({
+        type: n(508) + "p",
+        init: function (t, e) {
+          const s = n
+          ;((this[s(461) + "g"] = e), (this["_map"] = t["schedule" + "r"]["ecInstan" + "ce"]["$_1v0k0e" + "u"]))
+          const i = t[s(447) + "r"]["ecInstan" + "ce"]["$_1v0k0e" + "u"],
+            o = e["getZr"]()["painter"][s(405) + "ortRoot"](),
+            r = i["options"][s(509) + s(427)] && h[s(450)][s(428)]
+          o[s(407) + "e"] = " leaflet" + s(489) + "eaflet-z" + "oom-" + (r ? "animated" : s(487)) + (s(422) + "-layer")
+          const a = h["DomUtil"]["testProp"]([s(449) + s(470), s(458) + s(469) + s(406), "msTransf" + s(414) + "n"])
+          ;((o["style"][a] = "50% 50%"),
+            (this["$_n2dhyu"] = o),
+            this[s(421)]["on"](s(452), this["moveHand" + "ler"], this),
+            this[s(421)]["on"]("zoomend", this["moveHand" + s(439)], this),
+            this["_map"]["on"](s(460), this["moveHand" + "ler"], this))
         },
         moveHandler(t) {
-          const s = e,
-            n = this["_map"]["containe" + s(434) + s(387) + "nt"]([0, 0]),
-            i = [n["x"] || 0, n["y"] || 0]
-          ;((this[s(464) + "o"]["style"]["left"] = i[0] + "px"), (this["$_1vxbiz" + "o"]["style"]["top"] = i[1] + "px"))
-          const o = this[s(397)]
-          ;(o && ((o["__mapOff" + "set"] = i), o[s(390) + "teSystem"] && o["coordina" + s(393)]["setMapOf" + "fset"](i)),
-            this["$_68atty"]["dispatch" + "Action"]({ type: "mars2dMa" + "pRoam" }))
+          const e = n,
+            s = this["_map"]["containe" + "rPointTo" + e(495) + "nt"]([0, 0]),
+            i = [s["x"] || 0, s["y"] || 0]
+          ;((this["$_n2dhyu"]["style"]["left"] = i[0] + "px"), (this["$_n2dhyu"]["style"]["top"] = i[1] + "px"))
+          const o = this[e(423)]
+          ;(o && ((o["__mapOff" + e(478)] = i), o["coordina" + e(473)] && o["coordina" + "teSystem"]["setMapOf" + e(454)](i)),
+            this[e(461) + "g"][e(419) + e(430)]({ type: e(508) + e(453) }))
         },
         dispose: function (t) {
-          const s = e
-          ;(this[s(461)]["off"]("moveend", this["moveHand" + s(395)], this),
-            this["_map"]["off"]("zoomend", this["moveHand" + "ler"], this),
-            this[s(461)]["off"]("zoomanim", this["moveHand" + s(395)], this))
+          const e = n
+          ;(this["_map"]["off"]("moveend", this["moveHand" + e(439)], this),
+            this[e(421)][e(467)](e(440), this[e(474) + "ler"], this),
+            this["_map"][e(467)](e(460), this["moveHand" + e(439)], this))
         },
       }))
     const c = o["L"]
-    class d extends c["Layer"] {
+    class u extends c["Layer"] {
       constructor(t = {}) {
-        const s = e
+        const e = n
         ;(super(t),
           (this["options"] = t),
-          c["Util"]["stamp"](this),
-          (this["options"]["id"] = this["options"]["id"] ?? o[s(376)][s(437) + "id"]()),
-          (this["options"]["pid"] = this[s(366)]["pid"] ?? -1))
+          c[e(483)]["stamp"](this),
+          (this["options"]["id"] = this["options"]["id"] ?? o[e(483)]["createGu" + "id"]()),
+          (this["options"]["pid"] = this[e(420)][e(412)] ?? -1))
       }
       get ["isAdded"]() {
-        const t = e
-        return this[t(461)] && this["_map"][t(452)](this)
+        const t = n
+        return this["_map"] && this[t(421)]["hasLayer"](this)
       }
-      get ["pid"]() {
-        const t = e
-        return this["options"][t(398)]
+      get [n(412)]() {
+        const t = n
+        return this[t(420)][t(412)]
       }
       set ["pid"](t) {
-        const s = e
-        this[s(366)][s(398)] = t
+        const e = n
+        this["options"][e(412)] = t
       }
       get ["id"]() {
-        const t = e
-        return this[t(366)]["id"]
+        return this["options"]["id"]
       }
       set ["id"](t) {
         this["options"]["id"] = t
       }
-      get ["name"]() {
-        return this["options"]["name"]
+      get [n(401)]() {
+        const t = n
+        return this["options"][t(401)]
       }
-      set ["name"](t) {
-        const s = e
-        this[s(366)]["name"] = t
+      set [n(401)](t) {
+        const e = n
+        this[e(420)][e(401)] = t
       }
-      get [e(428)]() {
-        const t = e
-        return this[t(352)]
+      get ["layer"]() {
+        return this["$_182nw3" + "t"]
       }
-      get [e(353)]() {
-        return this["_show"]
+      get [n(431)]() {
+        const t = n
+        return this[t(486)]
       }
       set ["show"](t) {
-        const s = e
-        ;((this[s(435)] = t), (this[s(375)][s(418)][s(416) + "ty"] = t ? s(386) : "hidden"))
+        const e = n
+        ;((this["_show"] = t), (this["$_1dop03" + "x"]["style"][e(436) + "ty"] = t ? "visible" : "hidden"))
       }
       ["onAdd"](t) {
-        const s = e
-        if (!r) throw new Error(s(401) + s(459))
-        ;((this[s(461)] = t),
-          (this["$_ogldmn"] = this["$_rqmxhm"]()),
-          (this[s(352)] = r[s(414)](this[s(375)])),
-          (this["$_4axspf"]["$_nqdzi0"] = t),
-          this["setEchar" + s(457)](this[s(366)]),
-          this[s(461)]["on"]("resize", this[s(391)], this))
+        const e = n
+        if (!r) throw new Error(e(468) + "rts 库 ")
+        ;((this["_map"] = t),
+          (this[e(424) + "x"] = this["$_1e38tp" + "g"]()),
+          (this["$_182nw3" + "t"] = r[e(505)](this["$_1dop03" + "x"])),
+          (this[e(446) + "t"]["$_1v0k0e" + "u"] = t),
+          this["setEchar" + "tsOption"](this[e(420)]),
+          this["_map"]["on"](e(438), this["$_1gf9q1" + "0"], this))
       }
-      [e(470)]() {
-        const t = e
-        ;(this[t(352)] && (this["$_4axspf"]["clear"](), this["$_4axspf"]["dispose"](), delete this["$_4axspf"]),
-          this["$_ogldmn"] && (c[t(432)]["remove"](this["$_ogldmn"]), delete this["$_ogldmn"]),
-          this[t(461)][t(379)](t(446), this[t(391)], this),
-          delete this[t(461)])
+      [n(398)]() {
+        const t = n
+        ;(this[t(446) + "t"] && (this["$_182nw3" + "t"][t(490)](), this[t(446) + "t"]["dispose"](), delete this["$_182nw3" + "t"]),
+          this[t(424) + "x"] && (c[t(484)]["remove"](this["$_1dop03" + "x"]), delete this[t(424) + "x"]),
+          this["_map"]["off"]("resize", this["$_1gf9q1" + "0"], this),
+          delete this["_map"])
       }
       ["setZInde" + "x"](t) {
-        const s = e
-        ;((this["options"][s(450)] = t), this[s(375)] && (this["$_ogldmn"][s(418)][s(450)] = t))
+        const e = n
+        ;((this["options"]["zIndex"] = t), this[e(424) + "x"] && (this["$_1dop03" + "x"]["style"][e(413)] = t))
       }
-      ["$_rqmxhm"]() {
-        const t = e,
-          s = this[t(461)]["getSize"](),
-          n = document[t(385) + "ement"]("div")
+      [n(497) + "g"]() {
+        const t = n,
+          e = this["_map"]["getSize"](),
+          s = document[t(492) + "ement"]("div")
         return (
-          (n[t(418)]["position"] = t(436)),
-          (n["style"]["top"] = "0px"),
-          (n["style"][t(361)] = t(383)),
-          (n["style"][t(367)] = s["y"] + "px"),
-          (n[t(418)]["width"] = s["x"] + "px"),
-          (n[t(418)][t(450)] = this["options"][t(450)] || 99),
-          this["_map"][t(382)](this["options"][t(445)] || "overlayP" + "ane")["appendCh" + "ild"](n),
-          n
+          (s[t(415)]["position"] = t(488)),
+          (s["style"][t(494)] = t(485)),
+          (s["style"]["left"] = t(485)),
+          (s["style"]["height"] = e["y"] + "px"),
+          (s[t(415)][t(502)] = e["x"] + "px"),
+          (s["style"]["zIndex"] = this["options"][t(413)] || 99),
+          this[t(421)]["getPane"](this["options"]["pane"] || "overlayP" + "ane")["appendCh" + "ild"](s),
+          s
         )
       }
-      ["$_j9nt9y"](t) {
-        const s = e
-        if (!this[s(352)]) return
-        const n = t[s(441)]
-        ;((this[s(375)][s(418)]["width"] = n["x"] + "px"), (this[s(375)][s(418)]["height"] = n["y"] + "px"), this[s(352)]["resize"]())
+      ["$_1gf9q1" + "0"](t) {
+        if (!this["$_182nw3" + "t"]) return
+        const e = t["newSize"]
+        ;((this["$_1dop03" + "x"]["style"]["width"] = e["x"] + "px"),
+          (this["$_1dop03" + "x"]["style"]["height"] = e["y"] + "px"),
+          this["$_182nw3" + "t"]["resize"]())
       }
-      ["setEchar" + e(457)](t, s, n) {
-        const i = e
-        this[i(352)] && ((t["mars2dMa" + "p"] = t[i(358) + "p"] || { roam: !0 }), this["$_4axspf"][i(403) + "n"](t, s, n))
+      ["setEchar" + n(471)](t, e, s) {
+        const i = n
+        this[i(446) + "t"] && ((t[i(508) + "p"] = t["mars2dMa" + "p"] || { roam: !0 }), this["$_182nw3" + "t"][i(434) + "n"](t, e, s))
       }
-      ["on"](t, s, n) {
-        const i = e
-        return this["$_4axspf"] ? (this[i(352)]["on"](t, s, n || this), this) : super["on"](t, s, n)
+      ["on"](t, e, s) {
+        const i = n
+        return this["$_182nw3" + "t"] ? (this[i(446) + "t"]["on"](t, e, s || this), this) : super["on"](t, e, s)
       }
-      ["onByQuer" + "y"](t, s, n, i) {
-        const o = e
-        return (this[o(352)]["on"](t, s, n, i || this), this)
+      ["onByQuer" + "y"](t, e, s, n) {
+        return (this["$_182nw3" + "t"]["on"](t, e, s, n || this), this)
       }
-      ["off"](t, s, n) {
-        const i = e
-        return this["$_4axspf"] ? (this["$_4axspf"][i(379)](t, s, n || this), this) : super["off"](t, s, n)
+      [n(467)](t, e, s) {
+        const i = n
+        return this["$_182nw3" + "t"] ? (this[i(446) + "t"][i(467)](t, e, s || this), this) : super["off"](t, e, s)
       }
     }
-    ;((o[e(428)][e(365) + e(356)] = d),
-      o["LayerUti" + "l"]["register"]("echarts", d),
-      o["Log"][e(392)]("mars2d-e" + "charts插件" + "注册成功    " + e(433) + "2    编译日" + e(473) + "1-29 08:" + "45:35"),
-      (t["EchartsL" + e(356)] = d),
-      Object[e(411) + e(421)](t, "__esModu" + "le", { value: !0 }))
+    ;(!(function (t, e, s) {
+      const i = n
+      Object["isExtens" + "ible"](e) &&
+        (t["Util"] && "function" == typeof t["Util"]["register" + i(499)] ? t["Util"]["register" + i(499)](e, s) : Object["assign"](e, s))
+    })(o, o[n(408)], { EchartsLayer: u }),
+      o["LayerUti" + "l"]["register"]("echarts", u),
+      o["Log"][n(429)]("mars2d-e" + n(455) + n(416) + " 版本：3.5." + n(445) + "期：2026-1" + n(479) + "33:36"),
+      (t[n(451) + "ayer"] = u),
+      Object["definePr" + n(501)](t, "__esModu" + "le", { value: !0 }))
   }))
+function _0x226b(t, e) {
+  t = t - 397
+  const s = _0x1b73()
+  let n = s[t]
+  if (_0x226b["VpocCb"] === undefined) {
+    var i = function (t) {
+      const e = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/="
+      let s = "",
+        n = ""
+      for (
+        let n = 0, i, o, r = 0;
+        (o = t["charAt"](r++));
+        ~o && ((i = n % 4 ? i * 64 + o : o), n++ % 4) ? (s += String["fromCharCode"](255 & (i >> ((-2 * n) & 6)))) : 0
+      ) {
+        o = e["indexOf"](o)
+      }
+      for (let t = 0, e = s["length"]; t < e; t++) {
+        n += "%" + ("00" + s["charCodeAt"](t)["toString"](16))["slice"](-2)
+      }
+      return decodeURIComponent(n)
+    }
+    ;((_0x226b["bISDTT"] = i), (_0x226b["wlTuQh"] = {}), (_0x226b["VpocCb"] = !![]))
+  }
+  const o = s[0]
+  _0x226b["kqFPap"] !== o && ((_0x226b["wlTuQh"] = {}), (_0x226b["kqFPap"] = o))
+  const r = _0x226b["wlTuQh"][t]
+  return (r === undefined ? ((n = _0x226b["bISDTT"](n)), (_0x226b["wlTuQh"][t] = n)) : (n = r), n)
+}
+function _0x1b73() {
+  const t = [
+    "C3r5Bgu",
+    "5RoO5yAm5OIq5yQFicaGia",
+    "otKYmZq3BwjOt0zL",
+    "x19TyxbpzMy",
+    "zgLZCgf0y2G",
+    "B3b0Aw9UCW",
+    "x21HCa",
+    "igvJAgfYDhm",
+    "x19TB2rLBa",
+    "jf8Xzg9Wmdm",
+    "y29VCMrPBMe",
+    "nJzovvfSr1m",
+    "yxrPB24",
+    "yw55m2q",
+    "Bg9Nsw5MBW",
+    "qwn0Aw9U",
+    "C2HVDW",
+    "Aw50",
+    "DxrPBa",
+    "C2v0t3b0Aw8",
+    "zgf0yvrVug8",
+    "DMLZAwjPBgK",
+    "A2v5CW",
+    "CMvZAxPL",
+    "BgvY",
+    "EM9VBwvUza",
+    "BwfYCZjK",
+    "Bg5N",
+    "BwfW",
+    "Bgf0",
+    "ncaGicdNVjBOR5hML6u",
+    "jf8XodjUDZm",
+    "C2nOzwr1Bgu",
+    "z2v0t3DUuhi",
+    "DhjHBNnMB3i",
+    "qNjVD3nLCG",
+    "rwnOyxj0C0W",
+    "Bw92zwvUza",
+    "CfjVyw0",
+    "zNnLDa",
+    "y2HHCNrZ5O+s5lU2",
+    "mtjIvhnJrfO",
+    "y2HHCNrZ",
+    "v2vIA2L0vhi",
+    "y3jLyxrL",
+    "EM9VBwfUAw0",
+    "jf8XAwTYn3C",
+    "zwnOyxj0CW",
+    "zwn0",
+    "BxbVBMvUDfy",
+    "Dw5KzwzPBMu",
+    "mtCXnZy1nMfzsxnUBW",
+    "B2zM",
+    "6k+35BYv5ywLigvJAge",
+    "yw5ZzM9YBu8",
+    "Bu9YAwDPBG",
+    "DhnpChrPB24",
+    "BxbVBMvUDe0",
+    "DgvtExn0zw0",
+    "Bw92zuHHBMq",
+    "q29VCMrPBMe",
+    "C2nYAxb0B3i",
+    "Bgf5zxjqB2K",
+    "C2v0",
+    "mI0WocaWmtO",
+    "zxHWB3j0CW",
+    "nJyYmdeYmhbeANr2rq",
+    "nJy3ndC3ogTKBfz4Ea",
+    "vxrPBa",
+    "rg9TvxrPBa",
+    "mhb4",
+    "x3nOB3C",
+    "AgLKzq",
+    "ywjZB2X1Dgu",
+    "lwXHEwvYigW",
+    "y2XLyxi",
+    "x3bYB2PLy3q",
+    "y3jLyxrLrwW",
+    "z2v0u2L6zq",
+    "Dg9W",
+    "tgf5zxjqB2K",
+    "mteYotuWmfzfCwD5rW",
+    "jf8Xztm4Dha",
+    "rvbtrZm4ntC",
+    "tw9KDwXL",
+    "z2v0uM9HBvq",
+    "B3bLCNr5",
+    "D2LKDgG",
+    "jf8XDJbRmgu",
+    "yMLUza",
+    "Aw5PDa",
+    "zgvMAw5Luhi",
+    "yxrH",
+    "BwfYCZjKtwe",
+    "EM9VBufUAw0",
+    "CMfUC2zVCM0",
+    "B25szw1VDMu",
+    "z2v0vMLLD1i",
+    "mtq3mtGYCxjWB21Z",
+    "BMfTzq",
+    "q1jt",
+    "mtKZmJK2vefcq3zy",
+    "zgvMyxvSDa",
+    "z2v0vMLLD3a",
+    "CMLNAw4",
+    "y2XHC3noyw0",
+    "Bgf5zxi",
+    "Awv3",
+    "zwfJAfnLCMK",
+    "z2v0wNi",
+    "CgLK",
+    "EKLUzgv4",
+    "B3jTt3jPz2K",
+  ]
+  _0x1b73 = function () {
+    return t
+  }
+  return _0x1b73()
+}
 
 /*! BUILD:ZX */
-/*! M2D-SIGNED:eyJwYXlsb2FkIjp7InNjaGVtYSI6MiwiYnVpbGRJZCI6ImM2NTcwMGY2LTU2YjQtNGMxYy1hOWNmLTFmOTgwMThmODBkNyIsImNyZWF0ZWRBdCI6IjIwMjYtMTEtMjkgMDg6NDU6MzUiLCJjdXN0b21lcklkIjoiWlgiLCJ2ZXJzaW9uIjoiMy41LjIiLCJzb3VyY2VEaWdlc3QiOiIwYWI1ZWQwMDdlNTkxZGRhOTdjZGU2YjQ5MGM4ZTFlM2E2NzI3NjBlMWEyNzhhYTg4OGIyZTE4ZmRhNzc4ZDI1IiwicHJvdGVjdGlvbiI6InNlbGVjdGl2ZS12MSIsImFiaUlkIjoiODc3ZjRhM2ZjZGIwODMyN2E3OWE5Yjc3IiwiYXJ0aWZhY3RJZCI6Ijk2ZDU2MDVhYzU0ODdlMzgxNTYzYTRjNjgxZWIzYzQ1IiwicGFja2FnZSI6Im1hcnMyZC1lY2hhcnRzIiwic2hhMjU2IjoiY2Q1M2Q2Yzg4MjhkNDlmNDVjNzg3N2MxNzBlOGVhY2NhNDgzOTQwN2E3NDA0Nzg5ZWE4ZWY3ZThkM2I5NGY0NyJ9LCJrZXlJZCI6bnVsbCwic2lnbmF0dXJlIjpudWxsfQ */
+/*! M2D-SIGNED:eyJwYXlsb2FkIjp7InNjaGVtYSI6MiwiYnVpbGRJZCI6ImY3MzAyMThmLTU3OTEtNDdiNS04M2Y3LTcwZTUxNGRlMDliNyIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDggMDE6MzM6MzYiLCJjdXN0b21lcklkIjoiWlgiLCJ2ZXJzaW9uIjoiMy41LjQiLCJzb3VyY2VEaWdlc3QiOiJhN2FmZWFkYmI4NDVmNjg0ZGM2NzJjYzhjMzIwYjIzM2NlOWJhNjg2MTI2MWNmNzI5OWY4MmY3ZTU2YzNmOTM5IiwicHJvdGVjdGlvbiI6InNlbGVjdGl2ZS12MSIsImFiaUlkIjoiZDM2YzYzMzFlOGVhMzk4ODAyYWIyODgxIiwiYXJ0aWZhY3RJZCI6IjEwMDVjZDY5Y2EwNWYwODFkOWUyOTFmZjFiYTBmMDUwIiwicGFja2FnZSI6Im1hcnMyZC1lY2hhcnRzIiwic2hhMjU2IjoiMGE1NThmMjkzNGQzMjE0ZmY2MmM4ZjkzYmE0YTRmZjEwOGNhYTQ0ZmQxMWZjOTQ0MjUzYjdmY2ZlNzg0ZmQ2MSJ9LCJrZXlJZCI6bnVsbCwic2lnbmF0dXJlIjpudWxsfQ */

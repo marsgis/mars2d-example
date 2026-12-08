@@ -35,10 +35,13 @@ export const mapOptions = {
   center: [30.1794045, 102.946967], // 取F12打印的 地图center 值后按需调整（数组写法是 [lat, lng]）
   basemaps: [
     {
-      name: "四川省",
+      name: "四川省本地缓存样本",
       // ArcGIS 切片缓存无需服务描述文件，直接按 /{z}/{y}/{x} 规则取图（注意 y 在 x 前）
       type: "arcgis_cache",
-      url: "http://data.mars2d.cn/arcgis_cache/sichuan/_alllayers/{z}/{y}/{x}.png",
+      url: "data/demo/arcgis-cache/sichuan/_alllayers/{z}/{y}/{x}.png",
+      minNativeZoom: 1,
+      maxNativeZoom: 1,
+      rectangle: { xmin: 97.069404, ymin: 24.778035, xmax: 109.233209, ymax: 34.505272 },
       show: true,
     },
   ],

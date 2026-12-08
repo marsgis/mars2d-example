@@ -43,7 +43,7 @@ export function onUnmounted() {
 // ========== 3. 数据加载 ==========
 function getJsonData() {
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/apidemo/weibo2.json",
+    url: "data/demo/apidemo/weibo2.json",
   })
     .then((data) => {
       if (!map) {

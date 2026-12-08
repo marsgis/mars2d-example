@@ -42,7 +42,7 @@ export function onUnmounted() {
 // ========== 3. 数据加载 ==========
 function getJsonData() {
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/geojson/mapvchina.json",
+    url: "data/demo/geojson/mapvchina.json",
   })
     .then((data) => {
       if (!map) {

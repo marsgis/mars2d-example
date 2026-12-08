@@ -35,7 +35,7 @@ export const mapOptions = {
       name: "单张图片",
       icon: "img/basemaps/bingmap.png",
       type: "image",
-      url: "//data.mars2d.cn/file/img/world/world.jpg",
+      url: "{server_origin}/mars3d-server/file/image/map/world/world.jpg",
       opacity: 0.5, // 方便对比
       crs: mars2d.CRS.EPSG4326,
       show: true,
@@ -44,13 +44,13 @@ export const mapOptions = {
       name: "夜晚图片",
       icon: "img/basemaps/blackMarble.png",
       type: "image",
-      url: "//data.mars2d.cn/file/img/world/night.jpg",
+      url: "{server_origin}/mars3d-server/file/image/map/world/night.jpg",
     },
     {
       name: "蓝色底图",
       icon: "img/basemaps/bd-c-midnight.png",
       type: "image",
-      url: "//data.mars2d.cn/file/img/world/blue.jpg",
+      url: "{server_origin}/mars3d-server/file/image/map/world/blue.jpg",
     },
   ],
 }
@@ -70,7 +70,7 @@ export function addLayer() {
 
   // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
   tileLayer = new mars2d.layer.ImageLayer({
-    url: "//data.mars2d.cn//file/img/radar/201906211112.PNG",
+    url: `${window.server_origin}/mars3d-server/file/image/map/radar/201906211112.PNG`,
     zIndex: 999, // 使该图层处于最上层
     rectangle: { xmin: 73.16895, xmax: 134.86816, ymin: 12.2023, ymax: 54.11485 },
     alpha: 0.7,

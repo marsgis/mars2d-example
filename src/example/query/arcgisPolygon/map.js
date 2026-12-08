@@ -27,7 +27,8 @@ export function onMounted(mapInstance) {
 
   // 查询服务
   queryMapserver = new mars2d.query.QueryArcServer({
-    url: "http://server.mars2d.cn/arcgis/rest/services/mars/guihua/MapServer/0",
+    url: `${window.server_origin}/mars3d-server/arcgis/hefei/guihua/FeatureServer/0`,
+    token: window.server_token,
   })
 
   // 用于显示查询结果（geojson）的图层

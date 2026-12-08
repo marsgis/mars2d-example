@@ -2,7 +2,7 @@
  * 示例：时间播放
  * 演示：用 leaflet.timedimension 插件的时间轴控件，让 GeoJSON 轨迹数据按时间逐步播放
  * API：L.TimeDimension、L.Control.TimeDimension、mars2d.Util.fetchJson（插件由 example.json 的 libs: timeDimension 引入）
- * 要点：period 是 ISO 8601 时长格式（"PT5M" = 5 分钟），表示时间轴步长；autoPlay 打开后播放器用 setInterval 持续运行，卸载时必须在 player.stop() 清掉；geojson 数据来自外部服务 data.mars2d.cn，需联网
+ * 要点：period 是 ISO 8601 时长格式（"PT5M" = 5 分钟），表示时间轴步长；autoPlay 打开后播放器用 setInterval 持续运行，卸载时必须在 player.stop() 清掉；geojson 数据来自外部服务 Mars2D 兼容数据服务，需联网
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -52,7 +52,7 @@ export function onMounted(mapInstance) {
 
   // 加载外部geojson文件（异步，回调里需判断示例是否已卸载）
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/geojson/tianzhushan.json",
+    url: "data/demo/geojson/tianzhushan.json",
   })
     .then((geojson) => {
       // 请求返回时示例可能已卸载，map 已置空，直接跳过避免访问空地图

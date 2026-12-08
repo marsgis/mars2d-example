@@ -50,7 +50,7 @@ export function onUnmounted() {
 // 获取json项目
 function getEcharsPoint() {
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/apidemo/echarspoint.json",
+    url: "data/demo/apidemo/echarspoint.json",
   })
     .then((data) => {
       // 示例切换后请求可能才返回，此时地图已销毁，直接丢弃数据

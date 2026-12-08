@@ -298,7 +298,8 @@ npm run build
 ## 数据流与接口约定
 
 - 请求封装：`src/utils/mars-util.ts` 的 `fetchJson`（原生 fetch，15s 超时）；需要 JSON 时优先使用，示例内也可按各自数据源直接请求
-- baseURL 来源：无统一配置；示例内按各自数据源使用完整 URL（如 `//data.mars2d.cn/file/...`）
+- 在线演示默认使用 Mars3D Server。服务配置见 `public/config/config.json`。
+- 部分演示读取 `public/data/demo/` 中的原格式数据。ArcGIS 缓存样本仅覆盖示例的初始范围。
 - 地图配置加载：不使用项目封装，使用 `mars2d.Util.fetchJson` 读取 `config/config.json`（public/temp/js/common.js）
 - 鉴权：无（纯示例项目，不涉及登录态）
 - 拦截器 / 错误处理：无统一拦截器；各示例自行处理请求异常；config.json 加载失败时通过 globalAlert 弹窗提示（common.js）

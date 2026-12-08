@@ -30,7 +30,7 @@ export function onMounted(mapInstance) {
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "各省市",
-    url: "http://data.mars2d.cn/file/geojson/areas/100000_full.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/100000_full.json`,
     symbol: {
       type: "polygon",
       styleOptions: {

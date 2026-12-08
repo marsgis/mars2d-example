@@ -38,7 +38,7 @@ export async function addTileLayer() {
   // 加载江西省各县年平均降水量数据
   let result
   try {
-    result = await mars2d.Util.fetchJson({ url: "https://data.mars3d.cn/file/apidemo/jxjy.json" })
+    result = await mars2d.Util.fetchJson({ url: `${window.server_origin}/mars3d-server/file/vector/apidata/jxjy.json` })
   } catch (error) {
     console.log("加载降水数据失败", error)
     globalNotify("数据加载失败", "江西省降水数据请求失败，请检查网络后重试")

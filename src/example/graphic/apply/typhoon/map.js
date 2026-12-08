@@ -2,7 +2,7 @@
  * 示例：台风轨迹
  * 演示：按在线台风数据绘制历史轨迹线/轨迹点、实时风圈和预测路径，面板表格勾选台风后飞行定位
  * API：mars2d.graphic.Point/Polyline/Polygon/Label/DivGraphic、mars2d.layer.GraphicLayer、map.flyToGraphic
- * 要点：风圈半径单位是公里，按四个象限的半径拼成多边形；数据来自 data.mars2d.cn 在线接口；Typhoon 类在 Typhoon.js 中（由 example.json 的 resources 以经典脚本加载，不走 map.js 的构建转换）
+ * 要点：风圈半径单位是公里，按四个象限的半径拼成多边形；数据来自 Mars3D Server 在线接口；Typhoon 类在 Typhoon.js 中（由 example.json 的 resources 以经典脚本加载，不走 map.js 的构建转换）
  */
 import * as mars2d from "mars2d"
 

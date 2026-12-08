@@ -199,12 +199,12 @@ const modelOptions = [
   {
     value: "qiche",
     label: "小汽车",
-    style: { scale: 1, url: "//data.mars2d.cn/gltf/mars/qiche.gltf" },
+    style: { scale: 1, url: `${window.server_origin}/mars3d-server/model/vehicle/car.glb?key=${window.server_token}` },
   },
   {
     value: "jingche",
     label: "警车",
-    style: { scale: 1, url: "//data.mars2d.cn/gltf/mars/jingche/jingche.gltf" },
+    style: { scale: 1, url: `${window.server_origin}/mars3d-server/model/vehicle/policecar.glb?key=${window.server_token}` },
   },
 ]
 
@@ -340,7 +340,7 @@ interface typhoon {
 const typhoonList = ref<typhoon[]>([]) // 列表数据
 onMounted(() => {
   // 访问后端接口，取台风列表数据
-  const url = "//data.mars2d.cn/file/apidemo/typhoon/list_2020.json"
+  const url = `${window.server_origin}/mars3d-server/file/vector/apidata/typhoon/list_2020.json`
   fetchJson({ url })
     .then(function (data: any) {
       typhoonList.value = data.typhoonList.map((item: any) => ({

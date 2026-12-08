@@ -2,7 +2,7 @@
  * 示例：浮动监控点
  * 演示：用 DivGraphic 的 HTML 拼出摄像头图标 + 竖线 + 底部动画点，单击时 Popup 里播放监控视频，同时演示图层右键菜单
  * API：mars2d.graphic.DivGraphic、graphic.bindPopup、graphicLayer.bindContextMenu
- * 要点：样式来自 divCamera.css（example.json 的 resources 引入）；视频是 data.mars2d.cn 的在线 mp4，需网络可访问；offsetY 让 DIV 整体向上偏移，使底部小圆点对准坐标位置
+ * 要点：样式来自 divCamera.css（example.json 的 resources 引入）；视频是 Mars3D Server 的在线 mp4，需网络可访问；offsetY 让 DIV 整体向上偏移，使底部小圆点对准坐标位置
  */
 import * as mars2d from "mars2d"
 
@@ -83,7 +83,7 @@ function addGraphic(graphicLayer, position) {
   graphicImg.bindPopup(function () {
     const html = `
       <div>
-        <video src="//data.mars2d.cn/file/video/lukou.mp4" controls autoplay style="width: 300px;"></video>
+        <video src="${window.server_origin}/mars3d-server/file/video/lukou.mp4" controls autoplay style="width: 300px;"></video>
       </div> `
     return html
   })

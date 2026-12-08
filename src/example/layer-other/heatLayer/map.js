@@ -40,7 +40,7 @@ export function onUnmounted() {
 // 显示热力图
 function showHeatLayer() {
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/apidemo/heat.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/apidata/heat-fuzhou.json`,
   })
     .then((data) => {
       // 示例切换后请求可能才返回，此时地图已销毁，直接丢弃数据
@@ -52,8 +52,8 @@ function showHeatLayer() {
       const arrdata = data.Data
       for (let i = 0; i < arrdata.length; i++) {
         const item = arrdata[i]
-        // 后端字段 X/Y 是经纬度，HeatLayer 需要 [纬度, 经度, 权重] 顺序
-        mpts.push([item.Y, item.X, item.Count])
+        // 后端字段 x/y 是经纬度，HeatLayer 需要 [纬度, 经度, 权重] 顺序
+        mpts.push([item.y, item.x, item.t0])
       }
 
       // 热力图：radius/blur 用 HeatLayer 默认值，gradient 按强度比例着色

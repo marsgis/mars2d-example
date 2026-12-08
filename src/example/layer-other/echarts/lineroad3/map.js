@@ -1,6 +1,6 @@
 /**
- * 示例：铁路热力图Arc
- * 演示：通过 mars2d-esri 插件的 L.esri.query 调用在线 ArcGIS 服务查询合肥铁路线要素，再用 EchartsLayer 的 lines 绘制带流光的铁路热力线
+ * 示例：轨道交通热力图
+ * 演示：通过 L.esri.query 查询合肥轨道交通线，再用 EchartsLayer 的 lines 绘制流光效果。
  * API：L.esri.query（mars2d-esri 插件）、mars2d.layer.EchartsLayer、mars2d.Map#setView
  * 要点：依赖 example.json libs 中的 mars2d-esri 插件与在线 ArcGIS 服务，离线环境不可用；服务返回的 geometry.coordinates 是 [经度, 纬度] 的线坐标，可直接给 lines 使用；查询是异步回调，示例切走后要判断地图是否已销毁
  */
@@ -44,8 +44,8 @@ export function onUnmounted() {
 
 // ========== 4. 图表图层 ==========
 function getJsonData() {
-  const url = "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/33"
-  const query = L.esri.query({ url })
+  const url = `${window.server_origin}/mars3d-server/arcgis/hefei/guidao/FeatureServer/0`
+  const query = L.esri.query({ url }).token(window.server_token)
 
   // query.where('Maj_Area >500000');
   query.run(function (error, featureCollection, response) {
@@ -73,16 +73,18 @@ function showEchartsLayer(featureCollection) {
       continue
     }
 
-    // 线色相按线路索引在色相环上取样，hStep 用线内点数做步长
-    const hStep = 1 / feature.geometry.coordinates.length
-    busLines.push({
-      coords: feature.geometry.coordinates,
-      lineStyle: {
-        normal: {
-          color: echarts.color.modifyHSL("#5A94DF", Math.round(hStep * i)),
+    const { type, coordinates } = feature.geometry
+    const parts = type === "MultiLineString" ? coordinates : [coordinates]
+    for (const coords of parts) {
+      busLines.push({
+        coords,
+        lineStyle: {
+          normal: {
+            color: echarts.color.modifyHSL("#5A94DF", Math.round(i / coords.length)),
+          },
         },
-      },
-    })
+      })
+    }
   }
 
   const options = {

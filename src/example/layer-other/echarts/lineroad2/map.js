@@ -45,7 +45,7 @@ export function onUnmounted() {
 // ========== 4. 图表图层 ==========
 function getJsonData() {
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/apidemo/bjgj.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/apidata/bjgj.json`,
   })
     .then((data) => {
       // 示例切换后请求可能才返回，此时地图已销毁，直接丢弃数据

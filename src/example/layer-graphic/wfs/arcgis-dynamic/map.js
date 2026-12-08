@@ -63,10 +63,13 @@ export function onMounted(mapInstance) {
   map = mapInstance // 记录首次创建的map
 
   // 添加底图 [需要引用esri-leaflet插件]
-  // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
-  dynamicLayer = new mars2d.layer.ArcGisDynamicLayer({
-    name: "合肥建筑物",
-    url: "//server.mars2d.cn/arcgis/rest/services/mars/guihua/MapServer",
+  // 图层工厂会设置服务要求的点选坐标格式。
+  dynamicLayer = mars2d.LayerUtil.create({
+    type: "arcgis_dynamic",
+    name: "合肥规划用地",
+    url: `${window.server_origin}/mars3d-server/arcgis/hefei/guihua/MapServer?key=${window.server_token}`,
+    f: "image",
+    identifyGeometryFormat: "xy",
     popup: "all",
     // 单击/查询到的要素用该样式画在临时高亮图层上（动态出图本身是图片，无法单独改要素样式）
     highlight: {

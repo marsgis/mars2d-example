@@ -27,7 +27,7 @@ export function onMounted(mapInstance) {
   // 安徽省卫星底图
   tileLayer = new mars2d.layer.TileLayer({
     name: "安徽省卫星",
-    url: "https://data.mars3d.cn/tile/anhui/{z}/{x}/{y}.png",
+    url: `${window.server_origin}/mars3d-server/xyz/img/{z}/{x}/{y}?key=${window.server_token}`,
     minZoom: 1,
     maxZoom: 12,
     rectangle: { xmin: 114.811691, xmax: 119.703609, ymin: 29.35597, ymax: 34.698585 },

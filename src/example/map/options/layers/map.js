@@ -9,10 +9,11 @@ import * as mars2d from "mars2d"
 let map // initMap 创建的地图对象
 
 // ========== 1. 地图初始化（传参方式添加图层）==========
-function initMap() {
+function initMap(options) {
   // 添加可叠加图层有3种方式（参数除指定的type类型外无需type参数，其他参数都相同）:
   // 方式1：在创建地球前的传参中配置 operationallayers 参数
   map = new mars2d.Map("mars2dContainer", {
+    templateValues: options.templateValues,
     zoom: 5,
     center: { lng: 110.522461, lat: 37.509726 },
     control: {
@@ -44,7 +45,7 @@ function initMap() {
       {
         name: "中国地质",
         type: "tile",
-        url: "https://data.mars3d.cn/tile/dizhiChina/{z}/{x}/{y}.png",
+        url: "{server_origin}/mars3d-server/xyz/china/dizhi/{z}/{x}/{y}?key={server_token}",
         minZoom: 0,
         maxZoom: 10,
         // 瓦片只覆盖中国范围，用 rectangle 限定请求范围
@@ -66,7 +67,7 @@ function initMap() {
   // 方式3：在创建地图后调用addLayer添加图层(用 mars2d.LayerUtil.create 工厂方法创建)
   const layerImg = mars2d.LayerUtil.create({
     type: "image",
-    url: "//data.mars2d.cn/file/img/radar/201906211112.PNG",
+    url: "{server_origin}/mars3d-server/file/image/map/radar/201906211112.PNG",
     rectangle: { xmin: 73.16895, xmax: 134.86816, ymin: 12.2023, ymax: 54.11485 },
     alpha: 0.7, // 图片图层整体透明度
   })

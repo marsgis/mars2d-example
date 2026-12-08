@@ -2,7 +2,7 @@
  * 示例：业务后端数据图层
  * 演示：用 mars2d.layer.BusineDataLayer 从后端接口取业务数据，按经纬度字段上图，并把数据推给面板生成树
  * API：mars2d.layer.BusineDataLayer、map.addLayer、layer.on(mars2d.EventType.load)
- * 要点：数据接口要返回带经纬度字符串的列表，坐标用 formatLatlng 自定义解析（返回 null 的项会被跳过）；styleField/styleFieldOptions 可按属性值批量换样式；数据来自在线接口 data.mars3d.cn
+ * 要点：数据接口要返回带经纬度字符串的列表，坐标用 formatLatlng 自定义解析（返回 null 的项会被跳过）；styleField/styleFieldOptions 可按属性值批量换样式；数据来自在线接口 Mars3D Server
  */
 import * as mars2d from "mars2d"
 
@@ -29,7 +29,7 @@ export function onMounted(mapInstance) {
 
   // BusineDataLayer 业务数据(通过API接口获取)图层
   graphicLayer = new mars2d.layer.BusineDataLayer({
-    url: "https://data.mars3d.cn/file/apidemo/gaoxiao.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/apidata/gaoxiao.json`,
     symbol: {
       type: "marker",
       styleOptions: {

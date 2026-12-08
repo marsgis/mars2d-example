@@ -19,7 +19,7 @@ export const mapOptions = {
     {
       name: "中科大-东区",
       type: "image",
-      url: "//data.mars2d.cn/file/img/zkd-dq.png",
+      url: "{server_origin}/mars3d-server/file/image/map/zkd-dq.png",
       rectangle: { xmin: 117.259691, xmax: 117.267778, ymin: 31.834432, ymax: 31.84387 },
       show: true,
     },
@@ -37,7 +37,7 @@ export function onMounted(mapInstance) {
   // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
   tileLayer = new mars2d.layer.ImageLayer({
     name: "中科大-西区",
-    url: "//data.mars2d.cn/file/img/zkd-xq.png",
+    url: `${window.server_origin}/mars3d-server/file/image/map/zkd-xq.png`,
     rectangle: { xmin: 117.245648, xmax: 117.254431, ymin: 31.836891, ymax: 31.843413 },
   })
   map.addLayer(tileLayer)

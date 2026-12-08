@@ -22,7 +22,7 @@ export function onMounted(mapInstance) {
   map.setView([33.74, 134.38], 6)
 
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/apidemo/ship-japan.json",
+    url: "data/demo/apidemo/ship-japan.json",
   })
     .then((data) => {
       // 请求返回时示例可能已被切走、map 已置空，直接丢弃结果

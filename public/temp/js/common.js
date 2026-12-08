@@ -10,6 +10,9 @@ function init() {
     .then(function (json) {
       console.log("读取 config.json 配置文件完成", json) // 打印测试信息
 
+      window.server_origin = parentGlobal.server_origin = json.templateValues?.server_origin
+      window.server_token = parentGlobal.server_token = json.templateValues?.server_token
+
       // 构建地图
       const initMapFun = window.initMap ? window.initMap : globalInitMap
       parentGlobal._mapInstance = initMapFun(json)
@@ -24,6 +27,7 @@ init()
 
 // 构造地图主方法【必须】
 function globalInitMap(options) {
+  const { templateValues } = options
   if (window.mapOptions) {
     if (typeof window.mapOptions === "function") {
       options = window.mapOptions(options) || options
@@ -33,7 +37,7 @@ function globalInitMap(options) {
   }
 
   // 创建二维地图场景
-  return new mars2d.Map("mars2dContainer", options)
+  return new mars2d.Map("mars2dContainer", { templateValues, ...options })
 }
 
 // 调用项目的消息提示（自动消失）

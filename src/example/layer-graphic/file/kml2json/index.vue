@@ -6,7 +6,6 @@
       <mars-button @click="showExpressway">高速公路</mars-button>
       <mars-button @click="showMeteorological">气象等值面</mars-button>
       <mars-button class="gdp-btn" @click="showGDP">国家GDP数据</mars-button>
-      <mars-button class="gdp-btn" @click="showSafetyNotice">海上安全通告</mars-button>
     </div>
 
     <!-- </a-space> -->
@@ -123,11 +122,6 @@ const showGDP = () => {
   selectedKeys.value = []
 
   mapWork.showGDP()
-}
-const showSafetyNotice = () => {
-  selectedKeys.value = []
-
-  mapWork.showSafetyNotice()
 }
 </script>
 <style lang="less">

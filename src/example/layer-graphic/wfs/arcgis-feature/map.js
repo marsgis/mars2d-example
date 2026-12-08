@@ -47,8 +47,8 @@ export function onUnmounted() {
 function addLayer1() {
   pointLayer = new mars2d.layer.ArcGisFeatureLayer({
     name: "点状数据",
-    // 指向 MapServer 下的第 20 号图层
-    url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/20",
+    url: `${window.server_origin}/mars3d-server/arcgis/hefei/xiangmu/FeatureServer/0`,
+    token: window.server_token,
     popup: "all",
     symbol: {
       styleOptions: {
@@ -66,8 +66,8 @@ function addLayer1() {
 function addLayer2() {
   polygonLayer = new mars2d.layer.ArcGisFeatureLayer({
     name: "线面数据",
-    // 指向 MapServer 下的第 39 号图层
-    url: "https://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/39",
+    url: `${window.server_origin}/mars3d-server/arcgis/hefei/shequ/FeatureServer/0`,
+    token: window.server_token,
     popup: "all",
     //   minZoom: 16, // 数据量过大时，需要限制层级
     symbol: {

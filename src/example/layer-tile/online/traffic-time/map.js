@@ -2,7 +2,7 @@
  * 示例：实时交通态势图
  * 演示：用 mars2d.layer.GaodeLayer({ layer:"time" }) 叠加热力形式的高德实时路况，面板按钮可重复叠加/移除
  * API：mars2d.layer.GaodeLayer、map.addLayer、map.basemap
- * 要点：路况瓦片走 //server.mars2d.cn/proxy/ 代理转发；示例用 map.basemap = 2017 切到 config.json 里的蓝色底图，换 config.json 后要同步改这个 id；百度路况使用百度坐标系，不能叠在高德底图上，所以面板按钮改为打开百度示例
+ * 要点：路况瓦片走 https://server.mars3d.cn/mars3d-server/proxy/ 代理转发；示例用 map.basemap = 2017 切到 config.json 里的蓝色底图，换 config.json 后要同步改这个 id；百度路况使用百度坐标系，不能叠在高德底图上，所以面板按钮改为打开百度示例
  */
 import * as mars2d from "mars2d"
 
@@ -42,7 +42,7 @@ export function addGaodeLayer() {
   tileLayer = new mars2d.layer.GaodeLayer({
     layer: "time", // 高德实时路况图层
     minZoom: 4,
-    proxy: "//server.mars2d.cn/proxy/", // 路况瓦片经代理转发，避免高德路况服务的跨域/来源限制
+    proxy: `${window.server_origin}/mars3d-server/proxy/`, // 路况瓦片经代理转发，避免高德路况服务的跨域/来源限制
   })
   map.addLayer(tileLayer)
 }

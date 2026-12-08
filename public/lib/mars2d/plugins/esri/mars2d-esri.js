@@ -1,7 +1,7 @@
 /**
  * Mars2D平台插件,ArcGIS Server功能支持插件  mars2d-esri 免费公开版
- * 版本信息：v3.5.2
- * 编译日期：2026-11-29 08:45:35
+ * 版本信息：v3.5.4
+ * 编译日期：2026-12-08 01:33:36
  * 版权所有：Copyright by http://mars2d.cn
  *
  * Apache-2.0 WITH Mars2D Additional Terms | https://mars2d.cn
@@ -382,7 +382,7 @@
   function R(t, e) {
     return C(t, e)
   }
-  function k(t) {
+  function U(t) {
     if ("NaN" !== t.xmin && "NaN" !== t.ymin && "NaN" !== t.xmax && "NaN" !== t.ymax) {
       const i = e.latLng(t.ymin, t.xmin),
         s = e.latLng(t.ymax, t.xmax)
@@ -390,7 +390,7 @@
     }
     return null
   }
-  function U(t) {
+  function k(t) {
     return {
       xmin: (t = e.latLngBounds(t)).getSouthWest().lng,
       ymin: t.getSouthWest().lat,
@@ -418,10 +418,10 @@
     }
     return e
   }
-  function B(t) {
+  function E(t) {
     for (const e in t.attributes) if (e.match(G)) return e
   }
-  function D(t, e) {
+  function B(t, e) {
     let i
     const s = t.features || t.results,
       o = s && s.length
@@ -429,12 +429,12 @@
     const r = { type: "FeatureCollection", features: [] }
     if (o)
       for (let t = s.length - 1; t >= 0; t--) {
-        const e = R(s[t], i || B(s[t]))
+        const e = R(s[t], i || E(s[t]))
         r.features.push(e)
       }
     return r
   }
-  function E(t) {
+  function D(t) {
     return ("/" !== (t = e.Util.trim(t))[t.length - 1] && (t += "/"), t)
   }
   function z(t) {
@@ -444,7 +444,7 @@
       ;((t.url = t.url.split("?")[0]),
         (t.requestParams = JSON.parse(`{"${decodeURI(e).replace(/"/g, '\\"').replace(/&/g, '","').replace(/=/g, '":"')}"}`)))
     }
-    return ((t.url = E(t.url.split("?")[0])), t)
+    return ((t.url = D(t.url.split("?")[0])), t)
   }
   function q(t) {
     return /^(?!.*utility\.arcgis\.com).*\.arcgis\.com.*FeatureServer/i.test(t)
@@ -511,7 +511,7 @@
   function J(t) {
     const i = { geometry: null, geometryType: null }
     return t instanceof e.LatLngBounds
-      ? ((i.geometry = U(t)), (i.geometryType = "esriGeometryEnvelope"), i)
+      ? ((i.geometry = k(t)), (i.geometryType = "esriGeometryEnvelope"), i)
       : (t.getLatLng && (t = t.getLatLng()),
         t instanceof e.LatLng && (t = { type: "Point", coordinates: [t.lng, t.lat] }),
         t instanceof e.GeoJSON && ((t = t.getLayers()[0].feature.geometry), (i.geometry = F(t)), (i.geometryType = Z(t.type))),
@@ -574,15 +574,15 @@
   }
   const H = {
       warn: v,
-      cleanUrl: E,
+      cleanUrl: D,
       getUrlParams: z,
       isArcgisOnline: q,
       geojsonTypeToArcGIS: Z,
-      responseToFeatureCollection: D,
+      responseToFeatureCollection: B,
       geojsonToArcGIS: F,
       arcgisToGeoJSON: R,
-      boundsToExtent: U,
-      extentToBounds: k,
+      boundsToExtent: k,
+      extentToBounds: U,
       calcAttributionWidth: $,
       setEsriAttribution: N,
       getEsriAttributionHtmlString: j,
@@ -590,7 +590,7 @@
       _setGeometry: J,
       _getAttributionData: V,
       _updateMapAttribution: Q,
-      _findIdAttributeFromFeature: B,
+      _findIdAttributeFromFeature: E,
       _findIdAttributeFromResponse: M,
     },
     K = e.Class.extend({
@@ -603,7 +603,7 @@
         if (
           (t.request && t.options
             ? ((this._service = t), e.Util.setOptions(this, t.options))
-            : (e.Util.setOptions(this, t), (this.options.url = E(t.url))),
+            : (e.Util.setOptions(this, t), (this.options.url = D(t.url))),
           (this.params = e.Util.extend({}, this.params || {})),
           this.setters)
         )
@@ -709,7 +709,7 @@
               ;(this._trapSQLerrors(i), t.call(e, i, s, s))
             }, this))
           : this.request(function (i, s) {
-              ;(this._trapSQLerrors(i), t.call(e, i, s && D(s), s))
+              ;(this._trapSQLerrors(i), t.call(e, i, s && B(s), s))
             }, this)
       )
     },
@@ -736,7 +736,7 @@
         this._cleanParams(),
         (this.params.returnExtentOnly = !0),
         this.request((i, s) => {
-          s && s.extent && k(s.extent) ? t.call(e, i, k(s.extent), s) : ((i = { message: "Invalid Bounds" }), t.call(e, i, null, s))
+          s && s.extent && U(s.extent) ? t.call(e, i, U(s.extent), s) : ((i = { message: "Invalid Bounds" }), t.call(e, i, null, s))
         }, e)
       )
     },
@@ -793,7 +793,7 @@
     },
     run(t, e) {
       return this.request((i, s) => {
-        t.call(e, i, s && D(s), s)
+        t.call(e, i, s && B(s), s)
       }, e)
     },
   })
@@ -810,7 +810,7 @@
     setters: { layers: "layers", precision: "geometryPrecision", tolerance: "tolerance", returnGeometry: "returnGeometry" },
     params: { sr: 4326, layers: "all", tolerance: 3, returnGeometry: !0 },
     on(t) {
-      const e = U(t.getBounds()),
+      const e = k(t.getBounds()),
         i = t.getSize()
       return ((this.params.imageDisplay = [i.x, i.y, 96]), (this.params.mapExtent = [e.xmin, e.ymin, e.xmax, e.ymax]), this)
     },
@@ -828,7 +828,7 @@
       return this.request((i, s) => {
         if (i) t.call(e, i, void 0, s)
         else {
-          const i = D(s)
+          const i = B(s)
           s.results = s.results.reverse()
           for (let t = 0; t < i.features.length; t++) {
             i.features[t].layerId = s.results[t].layerId
@@ -891,7 +891,7 @@
         }
       if (
         (t.properties && t.properties.Values && (o.pixel.properties.values = t.properties.Values),
-        i && i.features && ((o.catalogItems = D(i)), s && s.length === o.catalogItems.features.length))
+        i && i.features && ((o.catalogItems = B(i)), s && s.length === o.catalogItems.features.length))
       )
         for (let t = s.length - 1; t >= 0; t--) o.catalogItems.features[t].properties.catalogItemVisibility = s[t]
       return o
@@ -903,7 +903,7 @@
   const at = e.Evented.extend({
     options: { proxy: !1, useCors: l, timeout: 0 },
     initialize(t) {
-      ;((t = t || {}), (this._requestQueue = []), (this._authenticating = !1), e.Util.setOptions(this, t), (this.options.url = E(this.options.url)))
+      ;((t = t || {}), (this._requestQueue = []), (this._authenticating = !1), e.Util.setOptions(this, t), (this.options.url = D(this.options.url)))
     },
     get(t, e, i, s) {
       return this._request("get", t, e, i, s)
@@ -2575,7 +2575,13 @@
       return new ft(t, e)
     },
   }
-  class wt extends bt {
+  function wt(t, e, i) {
+    return (
+      !!Object.isExtensible(e) &&
+      (t.Util && "function" == typeof t.Util.registerModule ? (t.Util.registerModule(e, i), !0) : (Object.assign(e, i), !0))
+    )
+  }
+  class It extends bt {
     initialize(t) {
       ;((t.pane = t.pane ?? "tilePane"),
         super.initialize(t),
@@ -2631,8 +2637,8 @@
         }
     }
   }
-  ;((n.layer.ArcGisImageLayer = wt), n.LayerUtil.register("arcgis_image", wt))
-  class It extends ft {
+  ;(wt(n, n.layer, { ArcGisImageLayer: It }), n.LayerUtil.register("arcgis_image", It))
+  class Ct extends ft {
     initialize(t) {
       ;(super.initialize(t),
         (this.options.id = this.options.id ?? n.Util.createGuid()),
@@ -2686,8 +2692,8 @@
       return (this.options.customTags && this.options.customTags(i, t), r.default.Util.template(this.tileUrl, r.default.Util.extend(i, this.options)))
     }
   }
-  ;((n.layer.ArcGisTileLayer = It), n.LayerUtil.register("arcgis_tile", It))
-  class Ct extends vt {
+  ;(wt(n, n.layer, { ArcGisTileLayer: Ct }), n.LayerUtil.register("arcgis_tile", Ct))
+  class Ot extends vt {
     get isAdded() {
       return this._map && this._map.hasLayer(this)
     }
@@ -2758,11 +2764,11 @@
       }
     }
     onAdd(t) {
-      ;((this.$_1u4mknk = !0), super.onAdd(t))
+      ;((this.$_ly0ky = !0), super.onAdd(t))
       const e = setTimeout(() => {
         this._popupTimer === e &&
           ((this._popupTimer = null),
-          this.$_1u4mknk &&
+          this.$_ly0ky &&
             this._map === t &&
             !this._popup &&
             (this.options.highlight || this.listens("click")) &&
@@ -2771,7 +2777,7 @@
       this._popupTimer = e
     }
     onRemove(t) {
-      ;((this.$_1u4mknk = !1),
+      ;((this.$_ly0ky = !1),
         null != this._popupTimer && (clearTimeout(this._popupTimer), (this._popupTimer = null)),
         t.off("click", this._getPopupData, this),
         t.off("dblclick", this._resetPopupState, this),
@@ -2780,7 +2786,7 @@
     }
     _renderPopup(t, e, i, s) {
       var o
-      if (!this.$_1u4mknk) return
+      if (!this.$_ly0ky) return
       const r = null === (o = this.options) || void 0 === o ? void 0 : o.highlight,
         a = n.Util.geoJsonToGraphics(i, { type: null == r ? void 0 : r.type, style: r }),
         l = { layer: this, graphic: a.length > 0 ? a[0] : null, graphics: a, geojson: i, latlng: t }
@@ -2803,8 +2809,8 @@
       this.listens("click") && this.fire(n.EventType.click, l)
     }
   }
-  ;((n.layer.ArcGisDynamicLayer = Ct), n.LayerUtil.register("arcgis_dynamic", Ct))
-  class Ot extends At {
+  ;(wt(n, n.layer, { ArcGisDynamicLayer: Ot }), n.LayerUtil.register("arcgis_dynamic", Ot))
+  class Pt extends At {
     get isAdded() {
       return this._map && this._map.hasLayer(this)
     }
@@ -2983,17 +2989,18 @@
       return this
     }
   }
-  ;((n.layer.ArcGisFeatureLayer = Ot),
-    n.LayerUtil.register("arcgis_feature", Ot),
+  ;(wt(n, n.layer, { ArcGisFeatureLayer: Pt }),
+    n.LayerUtil.register("arcgis_feature", Pt),
     (r.default.esri = Tt),
-    Object.assign(n, { esri: Tt }),
-    n.Log.logInfo("mars2d-esri插件注册成功     版本：3.5.2    编译日期：2026-11-29 08:45:35"),
-    (t.ArcGisDynamicLayer = Ct),
-    (t.ArcGisFeatureLayer = Ot),
-    (t.ArcGisImageLayer = wt),
-    (t.ArcGisTileLayer = It),
+    wt(n, n, { esri: Tt }) || n.Log.logWarn("mars2d-esri：ESM 下不支持注入 mars2d.esri；请使用 L.esri 或从 mars2d-esri 导入 esri。"),
+    n.Log.logInfo("mars2d-esri插件注册成功     版本：3.5.4    编译日期：2026-12-08 01:33:36"),
+    (t.ArcGisDynamicLayer = Ot),
+    (t.ArcGisFeatureLayer = Pt),
+    (t.ArcGisImageLayer = It),
+    (t.ArcGisTileLayer = Ct),
+    (t.esri = Tt),
     Object.defineProperty(t, "__esModule", { value: !0 }))
 })
 
 /*! BUILD:ZX */
-/*! M2D-SIGNED:eyJwYXlsb2FkIjp7InNjaGVtYSI6MiwiYnVpbGRJZCI6ImM2NTcwMGY2LTU2YjQtNGMxYy1hOWNmLTFmOTgwMThmODBkNyIsImNyZWF0ZWRBdCI6IjIwMjYtMTEtMjkgMDg6NDU6MzUiLCJjdXN0b21lcklkIjoiWlgiLCJ2ZXJzaW9uIjoiMy41LjIiLCJzb3VyY2VEaWdlc3QiOiIwYWI1ZWQwMDdlNTkxZGRhOTdjZGU2YjQ5MGM4ZTFlM2E2NzI3NjBlMWEyNzhhYTg4OGIyZTE4ZmRhNzc4ZDI1IiwicHJvdGVjdGlvbiI6InNlbGVjdGl2ZS12MSIsImFiaUlkIjoiODc3ZjRhM2ZjZGIwODMyN2E3OWE5Yjc3IiwiYXJ0aWZhY3RJZCI6ImZiMDEyYmIxYTliNTVhNmViZjE1MDcyMzE2YWUzZDFmIiwicGFja2FnZSI6Im1hcnMyZC1lc3JpIiwic2hhMjU2IjoiYzNlZTcxZDZhYzZjZDljMWM1N2UwZjdkMzcxMGVkYzE0Zjk4ZGI2MzIyYjliYjQ0MjBlNjRmMzQ2MTJlNTQwMyJ9LCJrZXlJZCI6bnVsbCwic2lnbmF0dXJlIjpudWxsfQ */
+/*! M2D-SIGNED:eyJwYXlsb2FkIjp7InNjaGVtYSI6MiwiYnVpbGRJZCI6ImY3MzAyMThmLTU3OTEtNDdiNS04M2Y3LTcwZTUxNGRlMDliNyIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDggMDE6MzM6MzYiLCJjdXN0b21lcklkIjoiWlgiLCJ2ZXJzaW9uIjoiMy41LjQiLCJzb3VyY2VEaWdlc3QiOiJhN2FmZWFkYmI4NDVmNjg0ZGM2NzJjYzhjMzIwYjIzM2NlOWJhNjg2MTI2MWNmNzI5OWY4MmY3ZTU2YzNmOTM5IiwicHJvdGVjdGlvbiI6InNlbGVjdGl2ZS12MSIsImFiaUlkIjoiZDM2YzYzMzFlOGVhMzk4ODAyYWIyODgxIiwiYXJ0aWZhY3RJZCI6ImM0ZGVmMTViNzcwODI0MmIzMzZhNzllNjMwMGJiN2M5IiwicGFja2FnZSI6Im1hcnMyZC1lc3JpIiwic2hhMjU2IjoiMTkzNjk5Mzk3MzdmZTA2ZDFiMjNiMWY4NzM3MGJjNTJmM2VkYmY0OGY5OGEzMmQyOTY1MmY3OTBmMGU4YzM5YSJ9LCJrZXlJZCI6bnVsbCwic2lnbmF0dXJlIjpudWxsfQ */

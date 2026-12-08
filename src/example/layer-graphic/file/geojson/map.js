@@ -2,7 +2,7 @@
  * 示例：GeoJson数据
  * 演示：用 GeoJsonLayer 加载 6 份在线 GeoJSON（省界、规划面、安徽各市、世界各国、标绘、体育设施点），配置 symbol 样式、按属性配色、popup 与 flyTo
  * API：mars2d.layer.GeoJsonLayer、map.addLayer、map.getLayer
- * 要点：数据在 data.mars2d.cn 在线服务上，断网时图层加载失败；preferCanvas:true 让线面走 Canvas 渲染，要素多时比默认 SVG 快；symbol.styleField/styleFieldOptions 按属性值批量换色，不用逐个要素设置
+ * 要点：数据在 Mars3D Server 在线服务上，断网时图层加载失败；preferCanvas:true 让线面走 Canvas 渲染，要素多时比默认 SVG 快；symbol.styleField/styleFieldOptions 按属性值批量换色，不用逐个要素设置
  */
 import * as mars2d from "mars2d"
 
@@ -58,7 +58,7 @@ export function showDrawDemo() {
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "标绘示例数据",
     // 数据内含点/线/面，不强制 symbol.type，按 GeoJSON 几何类型自动创建对应矢量
-    url: "//data.mars2d.cn/file/geojson/mars2d-draw.json",
+    url: "data/demo/geojson/mars2d-draw.json",
   })
   map.addLayer(geoJsonLayer)
 
@@ -77,7 +77,7 @@ export function showPointDemo() {
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "体育设施点",
-    url: "//data.mars2d.cn/file/geojson/hfty-point.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/hfty-point.json`,
     symbol: {
       styleOptions: {
         image: "img/marker/mark1.png",
@@ -136,7 +136,7 @@ export function showChinaLineDemo() {
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "全国省界",
     // 数据本身是省界面（Polygon），这里强制按 polyline 渲染，只画省界轮廓
-    url: "http://data.mars2d.cn/file/geojson/areas/100000_full.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/100000_full.json`,
     symbol: {
       type: "polyline",
       styleOptions: {
@@ -162,7 +162,7 @@ export function showGuihuaDemo() {
     // 固定 id 便于下面用 map.getLayer(1987, "id") 演示按 id 取回图层再绑事件
     id: 1987,
     name: "用地规划",
-    url: "//data.mars2d.cn/file/geojson/guihua.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/guihua.json`,
     symbol: {
       type: "polygon",
       styleOptions: {
@@ -227,7 +227,7 @@ export function showAnhuiDemo() {
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "安徽各市",
-    url: "http://data.mars2d.cn/file/geojson/areas/340000_full.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340000_full.json`,
     symbol: {
       type: "polygon",
       styleOptions: {
@@ -295,7 +295,7 @@ export function showWorldDemo() {
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "世界各国",
-    url: "http://data.mars2d.cn/file/geojson/world.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/world.json`,
     symbol: {
       type: "polygon",
       styleOptions: {

@@ -34,9 +34,12 @@ export const mapOptions = {
   center: [35.325, 116.717], // center不是arcgis里面的值，此处正常标准经纬度就行
   basemaps: [
     {
-      name: "山东某市",
+      name: "山东某市本地缓存样本",
       type: "arcgis_cache",
-      url: "http://data.mars2d.cn/arcgis_cache/shandongImg/_alllayers/{z}/{y}/{x}.png",
+      url: "data/demo/arcgis-cache/shandongImg/_alllayers/{z}/{y}/{x}.png",
+      minNativeZoom: 1,
+      maxNativeZoom: 1,
+      rectangle: { xmin: 115.446645, ymin: 33.78296, xmax: 118.009557, ymax: 36.604966 },
       upperCase: false,
       show: true,
     },

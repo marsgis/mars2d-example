@@ -7,7 +7,7 @@
 import * as mars2d from "mars2d"
 
 let map // mars2d.Map二维地图对象
-let wmsLayer // 道路WMS图层
+let wmsLayer // 轨道交通 WMS 图层
 let resultLayer // 单击查询结果图层
 
 // ========== 1. 地图参数（合并/覆盖 config.json）==========
@@ -17,16 +17,17 @@ export const mapOptions = {
     {
       name: "基础教育设施",
       type: "wms",
-      url: "http://server.mars2d.cn/geoserver/mars/wms",
-      layers: "mars:hfjy",
+      url: "{server_origin}/mars3d-server/wms/hefei/xiangmu?key={server_token}",
+      layers: "xiangmu",
+      cql_filter: "\"设施类型\" IN ('小学','初中','高中','九年制','十二年制','完中','国际学校','特教','素质教育')",
       transparent: true,
       format: "image/png",
     },
     {
       name: "规划图",
       type: "wms",
-      url: "http://server.mars2d.cn/geoserver/mars/wms",
-      layers: "mars:hfgh",
+      url: "{server_origin}/mars3d-server/wms/hefei/guihua?key={server_token}",
+      layers: "guihua",
       transparent: true,
       format: "image/png",
     },
@@ -43,10 +44,10 @@ export function onMounted(mapInstance) {
 
   // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
   wmsLayer = new mars2d.layer.WmsLayer({
-    name: "道路",
+    name: "轨道交通线",
     type: "wms",
-    url: "http://server.mars2d.cn/geoserver/mars/wms",
-    layers: "mars:hfdl",
+    url: `${window.server_origin}/mars3d-server/wms/hefei/guidao?key=${window.server_token}`,
+    layers: "guidao",
     transparent: true,
     format: "image/png",
     // cql_filter: "1=1"

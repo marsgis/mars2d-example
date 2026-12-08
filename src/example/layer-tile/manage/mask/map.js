@@ -27,7 +27,7 @@ export function onMounted(mapInstance) {
   map = mapInstance // 记录首次创建的map
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
-    url: "//data.mars2d.cn/file/geojson/areas/340100.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340100.json`,
     mask: true, // 标识为遮罩层【重点参数】
     symbol: {
       styleOptions: {

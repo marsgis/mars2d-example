@@ -1,7 +1,7 @@
 /**
  * Mars2D地理信息平台  mars2d 免费公开版
- * 版本信息：v3.5.2
- * 编译日期：2026-11-29 08:45:35
+ * 版本信息：v3.5.4
+ * 编译日期：2026-12-08 01:33:36
  * 版权所有：Copyright by http://mars2d.cn
  *
  * Apache-2.0 WITH Mars2D Additional Terms | https://mars2d.cn
@@ -11,7 +11,7 @@
 import * as L from "leaflet"
 export { L }
 
-/** 由 mars2d-esri 插件在运行时注入，主包本身不提供 */
+/** 由 mars2d-esri 插件在 UMD 下注入的 esri-leaflet 命名空间；ESM 请使用 L.esri 或从 mars2d-esri 导入 esri */
 declare const esri: any
 
 declare const version: string
@@ -5673,12 +5673,12 @@ declare class GraphicLayer extends L.FeatureGroup {
   hasContextMenu(): boolean | any
   /**
    * 参数方式添加矢量对象, 同addGraphic
-   * @param {any | any[] | string} json 矢量数据构造参数，可以用toJSON方法导出的值； 传string时对应的值存放的json路径地址。
+   * @param {any | any[] | string} json 矢量数据构造参数或 JSON 文本，可以使用 toJSON 的导出值；URL 数据需先获取。
    * @param {any} [options] 加载控制参数,包含：
    * @param {boolean} [options.clear] 是否清除图层已有数据
    * @param {boolean} [options.flyTo] 是否加载完成后进行飞行到数据区域
    * @param {((...params: any[]) => any)} [options.onEachFeature] 创建每个Graphic前的回调
-   * @returns {Promise<(any[] | any)>} 绘制创建完成的Promise 添加后的Graphic对象
+   * @returns {Promise<(any[] | undefined)>} 添加后的 Graphic 对象；输入格式错误时返回 undefined
    */
   loadJSON(
     json: any | any[] | string,
@@ -5689,7 +5689,7 @@ declare class GraphicLayer extends L.FeatureGroup {
           onEachFeature?: (...params: any[]) => any
         }
       | any
-  ): Promise<any[] | any> | any
+  ): Promise<any[] | undefined> | any
   /**
    * 将图层转为Json简单对象，用于存储后再传参加载
    * @returns {any} Json简单对象
@@ -6072,7 +6072,7 @@ declare class CanvasMarkerLayer extends L.Layer {
    */
   getContext(): CanvasRenderingContext2D | null | any
   /**
-   * 添加 图标点矢量对象 到本图层
+   * 添加图标点矢量对象到本图层，绘制更新在下一帧合并执行。
    * @param {Marker} marker 图标点矢量对象
    * @returns {CanvasMarkerLayer} 当前对象本身，可以链式调用
    */
@@ -6788,11 +6788,12 @@ declare class GeoJsonLayer extends GraphicLayer {
    * @param {any} [newOptions] 新设定的参数，会与类的构造参数合并。
    * @param {string} [newOptions.url] geojson文件或服务url地址
    * @param {any} [newOptions.data] geojson格式规范数据对象，与url二选一即可。
+   * @param {boolean} [newOptions.clear] 成功加载后是否替换已有图形，false 时追加。
    * @param {any} [newOptions.类参数] 包含当前类支持的所有参数
    * @param {any} [newOptions.通用参数] 包含父类支持的所有参数
    * @returns {GeoJsonLayer} 当前对象本身，可以链式调用
    */
-  load(newOptions?: { url?: string; data?: any; 类参数?: any; 通用参数?: any }): GeoJsonLayer | any
+  load(newOptions?: { url?: string; data?: any; clear?: boolean; 类参数?: any; 通用参数?: any }): GeoJsonLayer | any
 }
 declare namespace GeoJsonLayer {
   /**
@@ -7141,6 +7142,8 @@ declare class VirtualGrid extends L.Layer {
  * WFS 矢量数据 图层
  * @param {any} options 参数对象，包括以下：
  * @param {string} options.url WFS服务的URL。
+ * @param {string} [options.requestMethod] 请求方式，支持将 WFS 参数放入查询字符串的 GET。
+ * @param {string} [options.version] WFS 协议版本
  * @param {string | string[]} [options.subdomains] URL模板中用于 {s} 占位符的子域。 如果此参数是单个字符串，则字符串中的每个字符都是一个子域。如果是 一个数组，数组中的每个元素都是一个子域。
  * @param {string} options.typeNS 要包含的图层的空间名
  * @param {string} options.typeName 要包含的图层名
@@ -7183,6 +7186,8 @@ declare class VirtualGrid extends L.Layer {
 declare class WfsLayer extends VirtualGrid {
   constructor(options?: {
     url: string
+    requestMethod?: string
+    version?: string
     subdomains?: string | string[]
     typeNS: string
     typeName: string
@@ -9619,6 +9624,10 @@ declare class Map extends L.Map {
    */
   readonly controls: any
   /**
+   * 获取或设置地图配置模板的键值对。
+   */
+  templateValues: any | undefined
+  /**
    * 获取或设置当前显示的底图，设置时可以传入图层id或name
    */
   basemap: string | number | L.TileLayer | any
@@ -10520,6 +10529,7 @@ declare namespace Map {
     | any
     | {
         zoom: number
+        templateValues?: any
         minZoom?: number
         maxZoom?: number
         center:
@@ -11793,7 +11803,8 @@ declare class BaseQueryRoute {
 /**
  * ArcGIS WFS矢量服务查询类
  * @param {any} options 参数对象，包括以下：
- * @param {string} options.url ArcGIS服务地址, 示例：'http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/37'
+ * @param {string} options.url ArcGIS 服务地址，例如 'https://server.mars3d.cn/mars3d-server/arcgis/hefei/xiangmu/FeatureServer/0'
+ * @param {string} [options.token] 服务访问令牌
  * @param {number} [options.pageSize] 每页条数
  * @param {any} [options.headers] 将被添加到HTTP请求头。
 
@@ -11809,6 +11820,7 @@ declare class BaseQueryRoute {
 declare class QueryArcServer extends BaseClass {
   constructor(options?: {
     url: string
+    token?: string
     pageSize?: number
     headers?: any
     id?: string | number
@@ -11913,7 +11925,7 @@ layer.on(mars2d.EventType.load, function (event) {
 /**
  * GeoServer WFS服务查询类
  * @param {any} options 参数对象，包括以下：
- * @param {string} options.url GeoServer服务地址, 示例：'http://server.mars2d.cn/geoserver/mars/wfs'
+ * @param {string} options.url GeoServer 服务地址，例如 'https://server.mars3d.cn/mars3d-server/wfs/hefei/xiangmu'
  * @param {string} options.layer 图层名称（命名空间:图层名称），多个图层名称用逗号隔开
  * @param {any} [options.headers] 将被添加到HTTP请求头。
 
@@ -12821,7 +12833,7 @@ declare const Convert3DUtil:
   | {
       /**
        * Mars3D 图层类型 -> Mars2D 图层类型。
-       * 未列出的类型（model、tileset、i3s、kml、czml、地形等）返回 null。
+       * 未列出的类型（tileset、i3s、kml、czml、地形等）返回 null。
        */
       LAYER_TYPE_MAP: { [key: string]: string }
       /**
@@ -12881,6 +12893,16 @@ declare const Convert3DUtil:
        * @returns {any[] | undefined} Mars2D 坐标数组
        */
       toLatLngs: (positions: any[] | any, allowRing?: boolean) => any[] | undefined
+      /**
+       * 将三维矩形的两个对角控制点展开为二维四角。跨越日界线时使用连续经度，
+       * 避免 Leaflet 将边线连向地球的另一侧。
+       * @param {any[]} positions 三维矩形控制点
+       * @param {any} style 三维矩形样式
+       * @returns {any[] | undefined} 矩形的二维轮廓
+       */
+      convertRectanglePositions: (positions: any[] | any, style: any) => any[] | undefined
+      west: any
+      east: any
       /**
        * 将数组形式的 dashArray 转为二维支持的字符串。
        * @param {any[] | string} dashArray 虚线配置
@@ -12956,9 +12978,20 @@ declare const Convert3DUtil:
        * 坐标或必要字段缺失时返回 null（调用方跳过并告警）。
        * @param {any} item Mars3D 图形 JSON
        * @param {Set<string>} downgradedTypes 已降级的 Mars3D 类型集合（用于汇总告警）
-       * @returns {any | any[] | null} Mars2D 图形配置；组图形返回数组
+       * @returns {any | null} Mars2D 图形配置
        */
-      convertGraphicItem: (item: any, downgradedTypes: Set<string>) => any | any[] | null
+      convertGraphicItem: (item: any, downgradedTypes: Set<string>) => any | null
+      /**
+       * 展开图形组和合并图元，逐个转换可独立加载的二维图形。
+       * @param {any} item Mars3D 图形 JSON
+       * @param {any[]} result 转换结果
+       * @param {Set<string>} downgradedTypes 已降级的图形类型
+       * @param {boolean} [hidden] 祖先图形是否隐藏
+       * @returns {void}
+       */
+      appendGraphic: (item: any, result: any[], downgradedTypes: Set<string>, hidden?: boolean) => void
+      type: any
+      style: any
       /**
        * 从图层 JSON / 数组 / 单个图形中提取待转换的数据项数组。
        * @param {any | any[]} source 已解析的输入
@@ -13023,6 +13056,18 @@ declare const Convert3DUtil:
        */
       convertModelLayer: (source: any) => any
       /**
+       * 转换未指定图形类型的 GeoJSON 样式，兼顾同一图层中的点、线和面。
+       * @param {any} style Mars3D 样式
+       * @returns {any} Mars2D 样式
+       */
+      convertSharedSymbolStyle: (style: any) => any
+      /**
+       * 转换 GeoJSON 的静态符号及按属性值配置的分类样式。
+       * @param {any} source Mars3D 符号配置
+       * @returns {any} Mars2D 符号配置
+       */
+      convertGeoJsonSymbol: (source: any) => any
+      /**
        * GeoJSON 图层转换。
        * @param {any} source Mars3D 图层 JSON
        * @returns {any} Mars2D 图层配置
@@ -13037,6 +13082,7 @@ declare const Convert3DUtil:
       /**
        * 将 Mars3D 单个图层 JSON 转为 Mars2D 图层配置对象。
        * 不支持的图层类型返回 null；返回值可直接交给 mars2d.LayerUtil.create() 或 Map 配置使用。
+       * TMS 需传入含层级、列号、行号占位符的瓦片 URL 模板，服务目录返回 null。
        * graphic 类型返回的 data 不会由图层自动加载，调用方需在创建图层后显式 loadJSON。
        * @param {any | string} json Mars3D 图层 JSON（各图层 #toJSON 结果）或 JSON 字符串
        * @returns {any | null} Mars2D 图层配置对象；不支持时返回 null
@@ -13050,7 +13096,7 @@ declare const Convert3DUtil:
        */
       applyDefaultShow: (layer: any, show: boolean) => void
       /**
-       * 转换地图中的图层数组；skippedTypes 用于汇总告警。
+       * 转换地图中的图层数组。
        * @param {any[]} list 图层 JSON 数组
        * @param {boolean | undefined} defaultShow 缺省 show；undefined 时保持原样
        * @returns {any[]} 转换后的图层配置
@@ -13079,6 +13125,7 @@ declare const Convert3DUtil:
        * 输出包含 center、basemaps、operationallayers、control；center 取三维 scene.center（相机位置）的经纬度，
        * 需要严格地面中心时由调用方覆盖；三维的 effect/thing 等字段不参与转换。
        * operationallayers 中的 graphic 图层带 data 时，Map 创建后需调用方显式 loadJSON。
+       * Mars3D 的 layers 中省略 show 的叠加图层默认隐藏，显式 show 保留。
        * 底图选择不由地图 JSON 表达：没有任何底图 show=true 时默认选中第一个可用底图，调用方仍可通过 map.basemap 切换。
        * @param {any | string} json Mars3D Map#toJSON 结果或 JSON 字符串
        * @returns {any | null} Mars2D 地图配置对象
@@ -13188,17 +13235,24 @@ declare const LayerUtil:
        * 创建图层工厂方法
        * @param {any} options 图层参数，包括：
        * @param {LayerType} options.type 图层类型
+       * @param {string} [options.identifyGeometryFormat] ArcGIS 动态图层的点选坐标格式，设为 "xy" 时使用经度,纬度。
        * @param {any} options.其他 具体见各{@link LayerType}对应的图层类的构造方法参数
-       * @param {any} [templateValues] url模版
+       * @param {any} [templateValues] 图层配置的默认模板值，options.templateValues 优先
        * @returns {L.Layer | any | undefined} 创建完成的图层对象；type 未注册时返回 undefined
        */
       create: (
-        options: {
+        options?: {
           type: LayerType
+          identifyGeometryFormat?: string
           其他: any
         },
         templateValues?: any
       ) => L.Layer | any | undefined
+      options: any
+      templateValues: any
+      configureArcGisIdentify: () => void
+      geometryType: any
+      geometry: any
       isString: () => void
       /**
        * 克隆图层
@@ -13742,6 +13796,19 @@ declare const Util:
        * @returns {boolean} 是否为简单类型（包括：String\Boolean\Number\Array）
        */
       isSimpleType: (value: any) => boolean
+      /**
+       * 注册插件能力到命名空间，替代直接写 `mars2d.xxx = xxx`。
+       *
+       * 插件包与主包是两次独立构建：直接对导入的命名空间赋值会被 Rollup 判为
+       * Illegal reassignment of import，ESM 产物下命名空间不可扩展还会直接抛错。
+       * 二级命名空间（layer/graphic/thing 等）是普通对象，可以直接写入；
+       * 顶层命名空间（mars2d）在 ESM 下是模块命名空间、不可扩展，不能通过本方法注册，
+       * 请改用插件包自身的导出。
+       * @param {any} namespace 目标命名空间对象，如 mars2d.layer
+       * @param {any} members 成员表，如 { EchartsLayer }
+       * @returns {any} 传入的 namespace
+       */
+      registerModule: (namespace: any, members: any) => any
       /**
        * 格式化数字，返回指定小数位的数字
        * @param {number} num 数字

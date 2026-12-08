@@ -20,7 +20,7 @@ export function onMounted(mapInstance) {
 
   // 加载数据
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/geojson/tianzhushan.json",
+    url: "data/demo/geojson/tianzhushan.json",
   })
     .then((geojson) => {
       // 请求返回时示例可能已经切换/卸载，此时 map 已置空，直接丢弃本次数据

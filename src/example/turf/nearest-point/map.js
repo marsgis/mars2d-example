@@ -2,7 +2,7 @@
  * 示例：最近点分析
  * 演示：单击地图生成查询点，用 turf.nearestPoint 从机场数据中找出最近机场，并用虚线连线和 Popup 标注
  * API：mars2d.layer.GeoJsonLayer、graphic.toGeoJSON、turf.nearestPoint、map.on(mars2d.EventType.click)
- * 要点：机场数据异步加载，加载完成前单击地图只提示“正在加载”；单击监听用具名函数注册，卸载时用 map.off 解绑；机场数据来自 data.mars2d.cn 在线接口
+ * 要点：机场数据异步加载，加载完成前单击地图只提示“正在加载”；单击监听用具名函数注册，卸载时用 map.off 解绑；机场数据来自 Mars2D 兼容数据服务 在线接口
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -25,7 +25,7 @@ export function onMounted(mapInstance) {
   // 机场点位图层：内嵌 poi 图标，数据由在线 geojson 异步加载
   pointLayer = new mars2d.layer.GeoJsonLayer({
     name: "机场",
-    url: "//data.mars2d.cn/file/geojson/airport.json",
+    url: "data/demo/geojson/airport.json",
     symbol: {
       styleOptions: {
         image: "./img/marker/airportBlue.png",

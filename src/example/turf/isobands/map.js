@@ -2,7 +2,7 @@
  * 示例：等值线面(离散点生成)
  * 演示：取在线风场离散点数据（windpoint.json），用 turf.isobands 生成等值面、turf.isolines 生成等值线，按 speed 值分段配色后叠加到地图
  * API：turf.isobands、turf.isolines、mars2d.layer.GeoJsonLayer
- * 要点：breaks 是等值面分级数组，需与 colors 一一对应；GeoJsonLayer 的 symbol.callback 里按要素属性返回 fillColor 实现分段配色；数据依赖 data.mars2d.cn 在线接口，不可用时用 globalMsg 提示
+ * 要点：breaks 是等值面分级数组，需与 colors 一一对应；GeoJsonLayer 的 symbol.callback 里按要素属性返回 fillColor 实现分段配色；数据依赖 Mars3D Server 在线接口，不可用时用 globalMsg 提示
  */
 import * as mars2d from "mars2d"
 let map
@@ -21,7 +21,7 @@ export function onMounted(mapInstance) {
 
   // 加载气象
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/apidemo/windpoint.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/apidata/windpoint.json`,
   })
     .then((res) => {
       // 示例切换后异步请求可能才返回，此时地图已销毁，直接丢弃

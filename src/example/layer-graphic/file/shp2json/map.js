@@ -60,7 +60,7 @@ export function shoXZM() {
 
   graphicLayer = new mars2d.layer.Shp2JsonLayer({
     // zip 包内需包含 hefei_xz.shp / .dbf / .prj 等同名文件
-    url: "https://data.mars3d.cn/file/shp/hefei_xz.zip",
+    url: `${window.server_origin}/mars3d-server/file/archive/shp/hefei_xz.zip`,
     // 属性表编码；服务端数据是 utf-8，默认 gbk 会乱码，所以这里显式指定
     encoding: "utf-8",
     // 原始示例的坐标简化配置；当前二维解析链路未消费该参数，保留不影响加载
@@ -98,7 +98,7 @@ export function shoGCD() {
   removeLayer()
 
   graphicLayer = new mars2d.layer.Shp2JsonLayer({
-    url: "https://data.mars3d.cn/file/shp/yuexi_point.zip",
+    url: `${window.server_origin}/mars3d-server/file/archive/shp/yuexi_point.zip`,
     symbol: {
       type: "point",
       // merge:true 表示与要素数据自带的 style 合并（数据自带样式优先），不是性能开关；本数据无自带样式，等价于只用 styleOptions

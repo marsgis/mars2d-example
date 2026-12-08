@@ -30,7 +30,7 @@ export function onMounted(mapInstance) {
   // 合肥市边界墙：mask:true 生成反选遮罩，压暗合肥市以外的区域
   const borderWall = new mars2d.layer.GeoJsonLayer({
     name: "合肥市边界墙",
-    url: "//data.mars2d.cn/file/geojson/areas/340100.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340100.json`,
     mask: true, // 标识为遮罩层【重点参数】
     symbol: {
       styleOptions: {
@@ -51,7 +51,7 @@ export function onMounted(mapInstance) {
   map.addLayer(graphicLayer)
 
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/geojson/areas/340100_full.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340100_full.json`,
   })
     .then((geojson) => {
       // 示例切换后异步请求可能才返回，此时地图已销毁，直接丢弃数据

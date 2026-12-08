@@ -34,7 +34,7 @@ export async function addTileLayer() {
 
   let result
   try {
-    result = await tif2img2("https://data.mars3d.cn/img/map/rjy.tif")
+    result = await tif2img2(`${window.server_origin}/mars3d-server/file/image/map/rjy.tif`)
   } catch (error) {
     console.log("加载TIF数据失败", error)
     globalNotify("数据加载失败", "TIF文件请求或解析失败，请检查网络后重试")

@@ -34,7 +34,7 @@ export function onMounted(mapInstance) {
     id: 21987,
     type: "GeoJsonLayer",
     name: "淮海经济区11市",
-    url: "//data.mars2d.cn/file/geojson/huaihai.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/huaihai.json`,
     symbol: {
       styleOptions: {
         color: "#3388cc",
@@ -67,7 +67,7 @@ export function onMounted(mapInstance) {
   map.addLayer(graphicLayer)
 
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/apidemo/huaihai-jj.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/apidata/huaihai-jj.json`,
   })
     .then((res) => {
       // 示例切换后异步请求可能才返回，此时地图已销毁，直接丢弃数据，避免操作已释放的图层

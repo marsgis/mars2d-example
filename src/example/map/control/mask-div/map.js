@@ -24,7 +24,7 @@ export function onMounted(mapInstance) {
 
   // geojson 合肥边界线：mask:true 时图层会绘制成遮罩，边界内被抠空、边界外压暗
   const geoJsonLayer = new mars2d.layer.GeoJsonLayer({
-    url: "//data.mars2d.cn/file/geojson/areas/340100.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340100.json`,
     mask: true, // 标识为遮罩层【重点参数】
     symbol: {
       styleOptions: {

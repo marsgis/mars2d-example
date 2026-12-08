@@ -86,7 +86,7 @@ export function bindLayerDemo() {
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "标绘示例数据",
-    url: "//data.mars2d.cn/file/geojson/mars2d-draw.json",
+    url: "data/demo/geojson/mars2d-draw.json",
   })
   map.addLayer(geoJsonLayer)
 
@@ -112,7 +112,7 @@ export function bindLayerDemo2() {
 
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "标绘示例数据",
-    url: "//data.mars2d.cn/file/geojson/mars2d-draw.json",
+    url: "data/demo/geojson/mars2d-draw.json",
     // popup按属性字段配置，可以是字符串模板或数组
     // popup: 'all', //显示所有属性，常用于测试
     // popup: '{name} {type}',
@@ -122,7 +122,7 @@ export function bindLayerDemo2() {
       { field: "type", name: "类型:" },
       {
         type: "html",
-        html: `<label>视频:</label><video src='//data.mars2d.cn/file/video/lukou.mp4' controls autoplay style="width: 300px;" ></video>`,
+        html: `<label>视频:</label><video src='${window.server_origin}/mars3d-server/file/video/lukou.mp4' controls autoplay style="width: 300px;" ></video>`,
       },
     ],
     popupOptions: {

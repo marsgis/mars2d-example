@@ -2,7 +2,7 @@
  * 示例：高德
  * 演示：用 type:"gaode" 加载高德电子、卫星（底图 + 注记）、大字体底图与实时路况（经代理），并在状态栏动态展示高德版权信息
  * API：mars2d.layer.GaodeLayer、mapOptions.basemaps、map.controls
- * 要点：maxZoom 21 但高德瓦片最高到 18 级（GaodeLayer 内置 maxNativeZoom:18），19 级起由客户端放大显示；实时路况走 //server.mars2d.cn/proxy/ 代理转发；版权栏由示例插入状态栏并在底图切换时手动同步
+ * 要点：maxZoom 21 但高德瓦片最高到 18 级（GaodeLayer 内置 maxNativeZoom:18），19 级起由客户端放大显示；实时路况走 https://server.mars3d.cn/mars3d-server/proxy/ 代理转发；版权栏由示例插入状态栏并在底图切换时手动同步
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -60,7 +60,7 @@ export const mapOptions = {
       name: "实时交通信息",
       type: "gaode",
       layer: "time", // layer:"time" 为高德实时路况图层
-      proxy: "//server.mars2d.cn/proxy/", // 路况瓦片经代理转发，避免高德路况服务的跨域/来源限制
+      proxy: `${window.server_origin}/mars3d-server/proxy/`, // 路况瓦片经代理转发，避免高德路况服务的跨域/来源限制
     },
   ],
 }

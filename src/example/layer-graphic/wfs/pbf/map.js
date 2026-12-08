@@ -38,8 +38,7 @@ export function onUnmounted() {
 // ========== 3. 图层与交互 ==========
 function addTileLayer() {
   pbfLayer = new mars2d.layer.PbfLayer({
-    // {z}/{x}/{-y} 是 TMS 行列号规则，GeoServer GWC 的 tms 服务即此规则
-    url: "http://server.mars2d.cn/geoserver/gwc/service/tms/1.0.0/mars%3Ahfgh3857@EPSG%3A3857@pbf/{z}/{x}/{-y}.pbf",
+    url: `${window.server_origin}/mars3d-server/mvt/hefei/guihua/{z}/{x}/{y}.pbf?key=${window.server_token}`,
     interactive: true, // 是否允许鼠标交互，比如触发单击事件
     // style: { // 固定的样式
     //   color: "#ffffff", // 线颜色

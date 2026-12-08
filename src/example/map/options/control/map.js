@@ -9,10 +9,11 @@ import * as mars2d from "mars2d"
 let map // initMap 创建的地图对象
 
 // ========== 1. 地图初始化（创建地图并添加控件）==========
-function initMap() {
+function initMap(options) {
   // 添加控件有2种方式:
   // 方式1：在创建地球前的传参中配置control参数
   map = new mars2d.Map("mars2dContainer", {
+    templateValues: options.templateValues,
     zoom: 7,
     center: { lng: 110.522461, lat: 37.509726 },
     control: {
@@ -44,7 +45,7 @@ function initMap() {
       {
         name: "全国省界",
         type: "geojson",
-        url: "http://data.mars2d.cn/file/geojson/areas/100000_full.json",
+        url: "{server_origin}/mars3d-server/file/vector/geojson/areas/100000_full.json",
         symbol: {
           type: "polyline",
           styleOptions: {

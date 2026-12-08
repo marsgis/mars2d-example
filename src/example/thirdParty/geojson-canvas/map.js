@@ -26,7 +26,7 @@ export function onMounted(mapInstance) {
 
   // L.CanvasGeojsonLayer 由 lib（example.json 的 libs: CanvasGeojsonLayer）提供，不是 mars2d 内置类
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/geojson/urban.json",
+    url: "data/demo/geojson/urban.json",
   })
     .then((geojson) => {
       // 请求返回时示例可能已被切走、map 已经置空，直接丢弃结果

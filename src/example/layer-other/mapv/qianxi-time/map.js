@@ -41,7 +41,7 @@ export function onUnmounted() {
 
 // ========== 3. 数据加载 ==========
 function getJsonData() {
-  return mars2d.Util.sendAjax({ url: "http://data.mars2d.cn/file/apidemo/qianxi-time.txt" })
+  return mars2d.Util.sendAjax({ url: "data/demo/apidemo/qianxi-time.txt" })
     .then(function (rs) {
       if (!map) {
         return // 示例已卸载，丢弃晚到的请求结果

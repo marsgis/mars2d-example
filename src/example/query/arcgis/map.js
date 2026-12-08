@@ -83,7 +83,8 @@ export function query(text) {
 // 查询服务与结果图层（onMounted 时创建）
 function showGeoJsonLayer() {
   queryMapserver = new mars2d.query.QueryArcServer({
-    url: "http://server.mars3d.cn/arcgis/rest/services/mars/hfghss/MapServer/1",
+    url: `${window.server_origin}/mars3d-server/arcgis/hefei/xiangmu/FeatureServer/0`,
+    token: window.server_token,
     popup: "all", // 单击查询结果要素时自动弹出全部属性
   })
 

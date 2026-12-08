@@ -159,15 +159,15 @@ export const mapOptions = {
       crs: "baidu",
       attribution: attributionHtml,
     },
-    {
-      name: "离线百度瓦片",
-      type: "tile",
-      url: "http://data.mars2d.cn/tile/baiduVec/{z}/{x}/{y}.jpg",
-      tms: true, // 百度切片 Y 轴是 TMS 方向（自下而上），自建/离线瓦片必须打开
-      crs: "baidu",
-      icon: "img/basemaps/bd-c-googlelite.png",
-      attribution: attributionHtml,
-    },
+    // {
+    //   name: "离线百度瓦片",
+    //   type: "tile",
+    //   url: "http://localhost/tile/baiduVec/{z}/{x}/{y}.jpg",
+    //   tms: true, // 百度切片 Y 轴是 TMS 方向（自下而上），自建/离线瓦片必须打开
+    //   crs: "baidu",
+    //   icon: "img/basemaps/bd-c-googlelite.png",
+    //   attribution: attributionHtml,
+    // },
   ],
   operationallayers: [
     { name: "实时路况", type: "baidu", layer: "time" }, // layer:"time" 为百度实时路况，需联网

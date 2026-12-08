@@ -2,7 +2,7 @@
  * 示例：建筑物3D立体
  * 演示：用 OSM Buildings 第三方插件（lib: OSMBuildings）在二维底图上按建筑轮廓与高度渲染带光影的立体建筑，单击建筑读取属性弹 popup
  * API：OSMBuildings（插件全局类，date/load/set/click）、L.popup、mars2d.Util.fetchJson
- * 要点：插件通过全局 OSMBuildings 使用，不是 mars2d 内置图层；date() 决定光照/阴影方向；数据在 data.mars2d.cn 在线服务上，异步返回时要判空 map/osmb；OSMBuildings 本身是 Leaflet 图层，onUnmounted 用 map.removeLayer 释放
+ * 要点：插件通过全局 OSMBuildings 使用，不是 mars2d 内置图层；date() 决定光照/阴影方向；数据在 Mars2D 兼容数据服务 在线服务上，异步返回时要判空 map/osmb；OSMBuildings 本身是 Leaflet 图层，onUnmounted 用 map.removeLayer 释放
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -39,7 +39,7 @@ export function onMounted(mapInstance) {
     })
 
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/geojson/buildings-bj.json",
+    url: "data/demo/geojson/buildings-bj.json",
   })
     .then((data) => {
       // 请求返回时示例可能已被切走（map/osmb 已置空），直接丢弃结果

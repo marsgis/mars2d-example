@@ -1,436 +1,296 @@
 /**
  * Mars2D平台插件,结合mapv可视化功能插件  mars2d-mapv 免费公开版
- * 版本信息：v3.5.2
- * 编译日期：2026-11-29 08:45:35
+ * 版本信息：v3.5.4
+ * 编译日期：2026-12-08 01:33:36
  * 版权所有：Copyright by http://mars2d.cn
  *
  * Apache-2.0 WITH Mars2D Additional Terms | https://mars2d.cn
  * Runtime logo and F12 console notice must be retained.
  * Commercial license: http://mars2d.cn/buy.html
  */
-function _0x3b72() {
-  const t = [
-    "mdi2lteXlti",
-    "zgvMAw5Luhi",
-    "y3jLyxrL",
-    "Dg9W",
-    "y2XPy2S",
-    "Bgf5zxjqB2K",
-    "C2L6zq",
-    "tgf5zxi",
-    "D2LKDgG",
-    "BMfTzq",
-    "EwvY",
-    "C3r5Bgu",
-    "tgf5zxjqB2K",
-    "nMX0qvfvAG",
-    "Bgf0tg5Nvg8",
-    "tg9N",
-    "z2v0",
-    "C2f2zq",
-    "v2vZDa",
-    "zMLSBfn0EwW",
-    "mZmXnNz6shbACW",
-    "BgvMDa",
-    "CgvYyxrPB24",
-    "C3rLCa",
-    "EgvSuMf0Aw8",
-    "Bwf4wM9VBq",
-    "BwfYCZjK",
-    "CLbVAw50",
-    "BwfYCZjKlw0",
-    "AgvPz2H0",
-    "zxHWB3j0CW",
-    "DgvK",
-    "C2v0wKLUzgu",
-    "ngnOzLjhCG",
-    "zhjHDW",
-    "Bw92zvn0yxi",
-    "CMvTB3zLqwW",
-    "zgv2AwnLugK",
-    "zxH0",
-    "zgLZCgXHEq",
-    "mhb4",
-    "BwfW",
-    "yxb2",
-    "Aw5PDgLHBgK",
-    "mtK2nZe2mvr2r1zNzG",
-    "x3nOB3C",
-    "x3jLBMrLCG",
-    "yMfPzhvnyxa",
-    "z2v0vg9Wtgu",
-    "BgXIywnR",
-    "DxbKyxrLrge",
-    "zgf0yq",
-    "zNvUy3rPB24",
-    "C3rVCa",
-    "Aw5PDa",
-    "y29UDgfPBMu",
-    "B25szw1VDMu",
-    "B3bLCNr5",
-    "EM9VBvn0yxi",
-    "Dev2zw50",
-    "ywzSzxqTEM8",
-    "77YAmY41lJiGia",
-    "x2rHDge",
-    "DxbKyxrL",
-    "CMvZDg9Yzq",
-    "zw1LBNq",
-    "Cg9ZAxrPB24",
-    "EM9VBxn0yxi",
-    "Bw91C2vTB3y",
-    "jf9YDMnZAZu",
-    "BwLUwM9VBq",
-    "z2v0rgf0yq",
-    "z2v0qM91BMq",
-    "ntyYodaWse9cv1fW",
-    "BwfWDG",
-    "z2v0rwfZDa",
-    "mJeZmdbLCNrzvLK",
-    "yw5L",
-    "x21HCa",
-    "Aw5LCG",
-    "x2HPzgu",
-    "mtK0zwrjv2Pu",
-    "EKLUzgv4",
-    "twfWvKXHEwu",
-    "Bwv0Ag9KCW",
-    "yw5PBwf0B3i",
-    "CMvTB3zL",
-    "z2v0q29UDgu",
-    "qwnJDxjHDgu",
-    "BxbVC2L0zu8",
-    "zuv2zw50",
-    "y29UDgv4Da",
-    "y2XPy2TfDMu",
-    "zgf0yvnLDa",
-    "icdNVjBOR5hML6xMNj/VVjOY",
-    "x2rHDgfdywm",
-    "z2v0wM9VBq",
-    "x3nPEMu",
-    "DgLTzq",
-    "x3jLC2L6zq",
-    "zgvZDhjVEq",
-    "BwfWDUA4SUAFK+w8GUw4Ua",
-    "BgvHzMXLDc0",
-    "Bw92zxn0yxi",
-    "5yQFicaGicdNIyJMNkW",
-    "y29Uy2f0",
-    "DMvUDa",
-    "y2XLyxi",
-    "y2XLyxjeyxq",
-    "yxjNq2HLy2S",
-    "CLbVAw50vg8",
-    "Aw9U",
-    "mJqYnJa1nMruwvnpDG",
-    "z2v0tM9YDgG",
-    "BgvUz3rO",
-    "rg9TvxrPBa",
-    "z2XVyMfSq28",
-    "otaZmZK1Avn0tvrm",
-    "mZq1mZK2n1vRyxftrW",
-    "y3jLyxrLrwW",
-    "y2fUDMfZ",
-    "zgvZDgLUyxq",
-    "yMXVy2S",
-    "x19LC01Vzhu",
-    "CMvUzgvY",
-    "CgLK",
-    "uMfUz2u",
-    "mZuXyvnjsLj1",
-    "Dw5KzwzPBMu",
-    "BerHDge",
-    "y2fUDMfZtge",
-    "Bgf0tg5N",
-    "B3b0Aw9UCW",
-  ]
-  _0x3b72 = function () {
-    return t
-  }
-  return _0x3b72()
-}
-function _0xfb93(t, s) {
-  t = t - 371
-  const e = _0x3b72()
-  let n = e[t]
-  if (_0xfb93["ZqBylo"] === undefined) {
-    var i = function (t) {
-      const s = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/="
-      let e = "",
-        n = ""
+function _0x4792(t, e) {
+  t = t - 243
+  const s = _0x398d()
+  let i = s[t]
+  if (_0x4792["xJLSxf"] === undefined) {
+    var n = function (t) {
+      const e = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/="
+      let s = "",
+        i = ""
       for (
-        let n = 0, i, o, a = 0;
+        let i = 0, n, o, a = 0;
         (o = t["charAt"](a++));
-        ~o && ((i = n % 4 ? i * 64 + o : o), n++ % 4) ? (e += String["fromCharCode"](255 & (i >> ((-2 * n) & 6)))) : 0
+        ~o && ((n = i % 4 ? n * 64 + o : o), i++ % 4) ? (s += String["fromCharCode"](255 & (n >> ((-2 * i) & 6)))) : 0
       ) {
-        o = s["indexOf"](o)
+        o = e["indexOf"](o)
       }
-      for (let t = 0, s = e["length"]; t < s; t++) {
-        n += "%" + ("00" + e["charCodeAt"](t)["toString"](16))["slice"](-2)
+      for (let t = 0, e = s["length"]; t < e; t++) {
+        i += "%" + ("00" + s["charCodeAt"](t)["toString"](16))["slice"](-2)
       }
-      return decodeURIComponent(n)
+      return decodeURIComponent(i)
     }
-    ;((_0xfb93["jwOAJk"] = i), (_0xfb93["ixlmUY"] = {}), (_0xfb93["ZqBylo"] = !![]))
+    ;((_0x4792["RyNJGU"] = n), (_0x4792["XlMrfN"] = {}), (_0x4792["xJLSxf"] = !![]))
   }
-  const o = e[0]
-  _0xfb93["gXCZIK"] !== o && ((_0xfb93["ixlmUY"] = {}), (_0xfb93["gXCZIK"] = o))
-  const a = _0xfb93["ixlmUY"][t]
-  return (a === undefined ? ((n = _0xfb93["jwOAJk"](n)), (_0xfb93["ixlmUY"][t] = n)) : (n = a), n)
+  const o = s[0]
+  _0x4792["EuphCH"] !== o && ((_0x4792["XlMrfN"] = {}), (_0x4792["EuphCH"] = o))
+  const a = _0x4792["XlMrfN"][t]
+  return (a === undefined ? ((i = _0x4792["RyNJGU"](i)), (_0x4792["XlMrfN"][t] = i)) : (i = a), i)
 }
-;((function (t, s) {
-  const e = _0xfb93,
-    n = t()
+;((function (t, e) {
+  const s = _0x4792,
+    i = t()
   while (!![]) {
     try {
       const t =
-        (-parseInt(e(417)) / 1) * (-parseInt(e(489)) / 2) +
-        -parseInt(e(409)) / 3 +
-        (-parseInt(e(502)) / 4) * (parseInt(e(453)) / 5) +
-        (-parseInt(e(482)) / 6) * (-parseInt(e(380)) / 7) +
-        -parseInt(e(448)) / 8 +
-        (parseInt(e(463)) / 9) * (-parseInt(e(412)) / 10) +
-        parseInt(e(454)) / 11
-      if (t === s) break
-      else n["push"](n["shift"]())
+        (parseInt(s(308)) / 1) * (parseInt(s(353)) / 2) +
+        (parseInt(s(248)) / 3) * (-parseInt(s(329)) / 4) +
+        (-parseInt(s(261)) / 5) * (-parseInt(s(292)) / 6) +
+        parseInt(s(279)) / 7 +
+        (-parseInt(s(252)) / 8) * (parseInt(s(354)) / 9) +
+        -parseInt(s(301)) / 10 +
+        parseInt(s(295)) / 11
+      if (t === e) break
+      else i["push"](i["shift"]())
     } catch (t) {
-      n["push"](n["shift"]())
+      i["push"](i["shift"]())
     }
   }
-})(_0x3b72, 162066),
-  !(function (t, s) {
-    const e = _0xfb93
+})(_0x398d, 983033),
+  !(function (t, e) {
+    const s = _0x4792
     "object" == typeof exports && "undefine" + "d" != typeof module
-      ? s(exports, window[e(495)] || require("mars2d"), window["mapv"] || require("mapv"))
+      ? e(exports, window[s(321)] || require("mars2d"), window[s(341)] || require("mapv"))
       : "function" == typeof define && define["amd"]
-        ? define([e(499), "mars2d", "mapv"], s)
-        : s(((t = e(464) + "d" != typeof globalThis ? globalThis : t || self)[e(497) + e(378)] = {}), t["mars2d"], t[e(410)])
-  })(this, function (t, s, e) {
+        ? define(["exports", "mars2d", "mapv"], e)
+        : e(((t = s(347) + "d" != typeof globalThis ? globalThis : t || self)["mars2d-m" + s(318)] = {}), t[s(321)], t["mapv"])
+  })(this, function (t, e, s) {
     "use strict"
-    const n = _0xfb93
-    function i(t) {
-      const s = _0xfb93
-      if (t && t["__esModu" + "le"]) return t
-      var e = Object[s(471)](null)
+    const i = _0x4792
+    function n(t) {
+      const e = _0x4792
+      if (t && t[e(251) + "le"]) return t
+      var s = Object[e(254)](null)
       return (
         t &&
-          Object["keys"](t)["forEach"](function (s) {
-            if ("default" !== s) {
-              var n = Object["getOwnPr" + "opertyDe" + "scriptor"](t, s)
+          Object["keys"](t)["forEach"](function (i) {
+            const n = e
+            if (n(357) !== i) {
+              var o = Object["getOwnPr" + n(319) + "scriptor"](t, i)
               Object["definePr" + "operty"](
-                e,
                 s,
-                n["get"]
-                  ? n
+                i,
+                o[n(365)]
+                  ? o
                   : {
                       enumerable: !0,
                       get: function () {
-                        return t[s]
+                        return t[i]
                       },
                     }
               )
             }
           }),
-        (e["default"] = t),
-        e
+        (s["default"] = t),
+        s
       )
     }
-    var o = i(s),
-      a = i(e)
+    var o = n(e),
+      a = n(s)
     const r = o["L"]
     if (!a["DataSet"]) throw new Error("请引入 mapv" + " 库")
-    const h = a ? a[n(383) + "Layer"] : null,
-      c = h ? h["__proto_" + "_"] : Function
+    const h = a ? a[i(259) + i(280)] : null,
+      c = h ? h[i(343) + "_"] : Function
     class d extends c {
-      constructor(t, s, e, i) {
-        const o = n
-        ;(super(t, e, (i = i || {})), c && ((this[o(466) + o(479)] = s), this["init"](i), this[o(445)](i), this["bindEven" + "t"]()))
+      constructor(t, e, s, n) {
+        const o = i
+        ;(super(t, s, (n = n || {})), c && ((this["canvasLa" + "yer"] = e), this["init"](n), this[o(327)](n), this["bindEven" + "t"]()))
       }
-      [n(428) + "nt"](t) {
-        const s = n,
-          e = this[s(377)][s(391) + s(446) + s(481) + "nt"]([0, 0]),
-          i = (this["devicePi" + "xelRatio"] = this["canvasLa" + "yer"][s(373) + "xelRatio"] = window["devicePi" + "xelRatio"]),
-          o = t[s(474) + "nt"]
-        super["clickEve" + "nt"](r["point"]((o["x"] - e["x"]) / i, (o["y"] - e["y"]) / i), t)
+      ["clickEve" + "nt"](t) {
+        const e = i,
+          s = this[e(324)]["containe" + e(289) + "LayerPoi" + "nt"]([0, 0]),
+          n = (this[e(325) + "xelRatio"] = this["canvasLa" + "yer"]["devicePi" + e(344)] = window[e(325) + "xelRatio"]),
+          o = t[e(264) + "nt"]
+        super[e(249) + "nt"](r["point"]((o["x"] - s["x"]) / n, (o["y"] - s["y"]) / n), t)
       }
-      [n(404) + n(426)](t) {
-        const s = t["layerPoi" + "nt"]
-        super["mousemov" + "eEvent"](s, t)
+      [i(314) + "eEvent"](t) {
+        const e = t["layerPoi" + "nt"]
+        super["mousemov" + "eEvent"](e, t)
       }
-      ["bindEven" + "t"]() {
-        const t = n,
-          s = this[t(377)]
-        ;(this[t(468)]["methods"] &&
-          (this[t(468)][t(420)][t(473)] && s["on"](t(473), this["clickEve" + "nt"], this),
-          this["options"]["methods"][t(404) + "e"] && s["on"]("mousemov" + "e", this[t(404) + t(426)], this)),
-          this["map"]["on"](t(439) + "t", this["moveStar" + t(395)], this),
-          this["map"]["on"]("moveend", this["moveEndE" + t(442)], this),
-          this[t(377)]["on"](t(403) + "t", this[t(394) + "tEvent"], this))
+      [i(277) + "t"]() {
+        const t = i,
+          e = this[t(324)]
+        ;(this[t(307)]["methods"] &&
+          (this["options"][t(247)][t(346)] && e["on"]("click", this["clickEve" + "nt"], this),
+          this["options"]["methods"][t(314) + "e"] && e["on"](t(314) + "e", this[t(314) + "eEvent"], this)),
+          this["map"]["on"]("movestar" + "t", this["moveStar" + t(335)], this),
+          this[t(324)]["on"]("moveend", this["moveEndE" + "vent"], this),
+          this[t(324)]["on"](t(304) + "t", this[t(371) + t(335)], this))
       }
-      [n(436)]() {
-        const t = n
+      [i(342)]() {
+        const t = i
         ;(this["unbindEv" + "ent"](),
-          this["clearDat" + "a"](),
-          this["animator"] && (this["animator"][t(389)](), (this[t(421)] = null)),
+          this[t(288) + "a"](),
+          this["animator"] && (this["animator"]["stop"](), (this["animator"] = null)),
           (this["canvasLa" + "yer"] = null),
-          (this["map"] = null))
+          (this[t(324)] = null))
         for (const t in this) delete this[t]
       }
-      ["unbindEv" + "ent"]() {
-        const t = n,
-          s = this["map"]
-        ;(this["options"][t(420)] &&
-          (this["options"][t(420)][t(473)] && s["off"]("click", this["clickEve" + "nt"], this),
-          this["options"][t(420)]["mousemov" + "e"] && s["off"]("mousemov" + "e", this["mousemov" + "eEvent"], this)),
-          this["map"]["off"](t(439) + "t", this[t(371) + "tEvent"], this),
-          this["map"]["off"]("moveend", this["moveEndE" + "vent"], this),
-          this["map"]["off"](t(403) + "t", this[t(394) + t(395)], this))
+      [i(244) + i(351)]() {
+        const t = i,
+          e = this["map"]
+        ;(this["options"][t(247)] &&
+          (this[t(307)]["methods"][t(346)] && e["off"]("click", this["clickEve" + "nt"], this),
+          this["options"]["methods"]["mousemov" + "e"] && e[t(302)]("mousemov" + "e", this["mousemov" + t(358)], this)),
+          this["map"][t(302)]("movestar" + "t", this[t(243) + "tEvent"], this),
+          this[t(324)][t(302)]("moveend", this[t(316) + "vent"], this),
+          this["map"][t(302)]("zoomstar" + "t", this[t(371) + t(335)], this))
       }
       ["getConte" + "xt"]() {
-        const t = n
-        return this[t(466) + "yer"]["getCanva" + "s"]()[t(423) + "xt"](this["context"])
+        const t = i
+        return this["canvasLa" + "yer"]["getCanva" + "s"]()[t(320) + "xt"](this["context"])
       }
-      ["addData"](t, s) {
-        const e = n
-        let i = t
-        ;(t && t["get"] && (i = t[e(485)]()), this[e(429)]["add"](i), this[e(399)]({ options: s }))
+      ["addData"](t, e) {
+        const s = i
+        let n = t
+        ;(t && t[s(365)] && (n = t[s(365)]()), this["dataSet"]["add"](n), this["update"]({ options: e }))
       }
       ["update"](t) {
-        const s = n,
-          e = t || {}
-        let i = e[s(387)]
-        ;(i && i["get"] && (i = i[s(485)]()), void 0 !== i && this[s(429)]["set"](i), super["update"]({ options: e["options"] }))
+        const e = i,
+          s = t || {}
+        let n = s[e(269)]
+        ;(n && n[e(365)] && (n = n["get"]()), void 0 !== n && this["dataSet"]["set"](n), super["update"]({ options: s[e(307)] }))
       }
       ["getData"]() {
-        const t = n
-        return this[t(429)]
+        const t = i
+        return this[t(271)]
       }
-      ["removeDa" + "ta"](t) {
+      [i(275) + "ta"](t) {
         if (!this["dataSet"]) return
-        const s = this["dataSet"]["get"]({
-          filter: function (s) {
-            const e = _0xfb93
-            return null == t || e(388) != typeof t || !t(s)
+        const e = this["dataSet"]["get"]({
+          filter: function (e) {
+            return null == t || "function" != typeof t || !t(e)
           },
         })
-        ;(this["dataSet"]["set"](s), this["update"]({ options: null }))
+        ;(this["dataSet"]["set"](e), this["update"]({ options: null }))
       }
       ["clearDat" + "a"]() {
-        const t = n
-        ;(this[t(429)] && this["dataSet"][t(443)](), this["update"]({ options: null }))
+        const t = i
+        ;(this["dataSet"] && this["dataSet"][t(285)](), this[t(370)]({ options: null }))
       }
       ["_canvasU" + "pdate"](t) {
-        const s = n
-        if (!this["canvasLa" + "yer"]) return
-        const e = this
+        const e = i
+        if (!this["canvasLa" + e(367)]) return
+        const s = this
         try {
-          const n = e[s(468)]["animatio" + "n"],
-            i = this["getConte" + "xt"](),
+          const i = s["options"]["animatio" + "n"],
+            n = this[e(320) + "xt"](),
             o = this["map"]
-          if (e["isEnable" + "dTime"]()) {
-            if (void 0 === t) return void this["clear"](i)
-            "2d" === this[s(427)] &&
-              (i[s(486)](),
-              (i[s(452) + s(425) + s(491)] = s(457) + "ion-out"),
-              (i[s(488) + "e"] = "rgba(0, " + "0, 0, .1" + ")"),
-              i["fillRect"](0, 0, i["canvas"][s(477)], i["canvas"]["height"]),
-              i[s(400)]())
-          } else this["clear"](i)
-          if ("2d" === this[s(427)]) {
-            for (const t in e["options"]) i[t] = e[s(468)][t]
-          } else i["clear"](i["COLOR_BU" + "FFER_BIT"])
-          if ((e[s(468)][s(406)] && o["getZoom"]() < e["options"]["minZoom"]) || (e[s(468)][s(494)] && o[s(432)]() > e["options"][s(494)])) return
-          const a = o[s(408) + "s"](),
-            h = a[s(411)]() - a["getWest"](),
-            c = a["getNorth"]() - a["getSouth"](),
-            d = o["getSize"](),
+          if (s["isEnable" + "dTime"]()) {
+            if (void 0 === t) return void this["clear"](n)
+            "2d" === this[e(253)] &&
+              (n["save"](),
+              (n["globalCo" + e(287) + "peration"] = "destinat" + e(326)),
+              (n["fillStyl" + "e"] = "rgba(0, " + "0, 0, .1" + ")"),
+              n[e(349)](0, 0, n["canvas"][e(282)], n["canvas"]["height"]),
+              n["restore"]())
+          } else this["clear"](n)
+          if ("2d" === this["context"]) {
+            for (const t in s[e(307)]) n[t] = s[e(307)][t]
+          } else n[e(285)](n["COLOR_BU" + e(274)])
+          if ((s["options"][e(345)] && o["getZoom"]() < s["options"][e(345)]) || (s["options"]["maxZoom"] && o[e(294)]() > s[e(307)]["maxZoom"]))
+            return
+          const a = o[e(306) + "s"](),
+            h = a["getEast"]() - a[e(298)](),
+            c = a["getNorth"]() - a[e(352)](),
+            d = o[e(303)](),
             v = h / d["x"],
-            f = c / d["y"],
-            l = this["canvasLa" + "yer"][s(384) + "ft"](),
-            u = o[s(483) + s(424) + "Containe" + "rPoint"](l),
-            p = {
+            u = c / d["y"],
+            l = this[e(246) + "yer"]["getTopLe" + "ft"](),
+            p = o["latLngTo" + "Accurate" + "Containe" + e(369)](l),
+            x = {
               transferCoordinate: function (t) {
-                const n = s
-                let i
-                i =
-                  "2d" === e[n(427)]
-                    ? o["latLngTo" + "Accurate" + "Containe" + "rPoint"](r[n(467)](t[1], t[0]))
-                    : { x: (t[0] - l["lng"]) / v, y: (l["lat"] - t[1]) / f }
-                const a = { x: i["x"] - u["x"], y: i["y"] - u["x"] }
+                const i = e
+                let n
+                n =
+                  "2d" === s["context"]
+                    ? o["latLngTo" + i(313) + i(293) + i(369)](r[i(323)](t[1], t[0]))
+                    : { x: (t[0] - l[i(281)]) / v, y: (l["lat"] - t[1]) / u }
+                const a = { x: n["x"] - p["x"], y: n["y"] - p["x"] }
                 return [a["x"], a["y"]]
               },
             }
           void 0 !== t &&
-            (p["filter"] = function (e) {
-              const i = s,
-                o = n["trails"] || 10
-              return t && e[i(434)] > t - o && e["time"] < t
+            (x["filter"] = function (e) {
+              const s = i["trails"] || 10
+              return t && e["time"] > t - s && e["time"] < t
             })
-          const x = e[s(429)][s(485)](p)
-          ;(this["processD" + "ata"](x), (e["options"][s(433)] = e[s(468)][s(475)]))
-          const y = o["latLngTo" + "Containe" + s(496)](r["latLng"](0, 0)),
-            g = { x: y["x"] - u["x"], y: y["y"] - u["y"] }
-          ;(x && x["length"] > 0 && this["drawCont" + s(374)](i, x, e["options"], g),
-            e[s(468)]["updateCa" + "llback"] && e[s(468)]["updateCa" + s(385)](t))
+          const f = s[e(271)]["get"](x)
+          ;(this["processD" + "ata"](f), (s[e(307)][e(270)] = s[e(307)]["size"]))
+          const y = o[e(366) + "Containe" + "rPoint"](r[e(323)](0, 0)),
+            g = { x: y["x"] - p["x"], y: y["y"] - p["y"] }
+          ;(f && f[e(284)] > 0 && this[e(255) + e(334)](n, f, s["options"], g),
+            s["options"]["updateCa" + "llback"] && s["options"]["updateCa" + e(339)](t))
         } catch (t) {
-          console["log"](s(437), t)
+          console["log"]("mapv渲染异常", t)
         }
       }
-      [n(390)](t) {
-        const s = n
+      ["init"](t) {
+        const e = i
         ;((this["options"] = t),
-          this["initData" + s(462)](t),
-          (this[s(427)] = this["options"]["context"] || "2d"),
-          this["options"]["zIndex"] && this[s(466) + "yer"] && this[s(466) + "yer"]["setZInde" + "x"](this[s(468)]["zIndex"]),
+          this["initData" + "Range"](t),
+          (this["context"] = this[e(307)]["context"] || "2d"),
+          this["options"]["zIndex"] && this[e(246) + e(367)] && this["canvasLa" + "yer"]["setZInde" + "x"](this["options"]["zIndex"]),
           this["initAnim" + "ator"]())
       }
-      ["addAnima" + "torEvent"]() {}
-      ["moveStar" + "tEvent"]() {
-        const t = n,
-          s = this[t(468)]["animatio" + "n"]
-        this["isEnable" + "dTime"]() && this["animator"] && ((this["steps"][t(492)] = s["stepsRan" + "ge"]["start"]), this[t(416)]())
+      [i(290) + "torEvent"]() {}
+      ["moveStar" + i(335)]() {
+        const t = i,
+          e = this[t(307)]["animatio" + "n"]
+        this["isEnable" + "dTime"]() && this["animator"] && ((this[t(372)][t(331)] = e["stepsRan" + "ge"]["start"]), this[t(364)]())
       }
-      ["moveEndE" + "vent"]() {
-        const t = n
-        ;(this[t(466) + "yer"]["draw"](), this["_show"]())
+      [i(316) + "vent"]() {
+        const t = i
+        ;(this[t(246) + "yer"][t(283)](), this[t(273)]())
       }
-      [n(394) + "tEvent"]() {
-        this["_hide"]()
+      ["zoomStar" + "tEvent"]() {
+        const t = i
+        this[t(364)]()
       }
-      [n(443)](t) {
-        const s = n
-        t && t["clearRec" + "t"] && t["clearRec" + "t"](0, 0, t["canvas"][s(477)], t["canvas"]["height"])
+      ["clear"](t) {
+        const e = i
+        t && t["clearRec" + "t"] && t["clearRec" + "t"](0, 0, t[e(258)]["width"], t["canvas"]["height"])
       }
-      [n(416)]() {
-        this["canvasLa" + "yer"]["canvas"]["style"]["display"] = "none"
+      [i(364)]() {
+        const t = i
+        this["canvasLa" + t(367)][t(258)]["style"]["display"] = t(315)
       }
-      [n(381)]() {
-        const t = n
-        this["canvasLa" + "yer"]["canvas"]["style"][t(375)] = t(458)
+      ["_show"]() {
+        const t = i
+        this[t(246) + t(367)]["canvas"]["style"]["display"] = "block"
       }
       ["draw"]() {
-        const t = n
-        this["canvasLa" + t(479)]["draw"]()
+        const t = i
+        this["canvasLa" + "yer"][t(283)]()
       }
     }
     const v = o["L"]
-    class f extends v[n(476)] {
-      [n(379) + "ze"](t = {}, s) {
-        const e = n
-        ;((this[e(468)] = t),
-          (this["dataSet"] = s || new a["DataSet"](t["data"])),
+    class u extends v["Layer"] {
+      ["initiali" + "ze"](t = {}, e) {
+        const s = i
+        ;((this["options"] = t),
+          (this["dataSet"] = e || new a["DataSet"](t["data"])),
           (this["options"]["id"] = this["options"]["id"] ?? o["Util"]["createGu" + "id"]()),
-          (this["options"][e(461)] = this["options"]["pid"] ?? -1))
+          (this["options"]["pid"] = this[s(307)][s(272)] ?? -1))
       }
       get ["isAdded"]() {
-        const t = n
-        return this[t(414)] && this["_map"]["hasLayer"](this)
+        return this["_map"] && this["_map"]["hasLayer"](this)
       }
       get ["pid"]() {
-        return this["options"]["pid"]
+        const t = i
+        return this[t(307)][t(272)]
       }
       set ["pid"](t) {
-        const s = n
-        this[s(468)][s(461)] = t
+        this["options"]["pid"] = t
       }
       get ["id"]() {
         return this["options"]["id"]
@@ -439,138 +299,275 @@ function _0xfb93(t, s) {
         this["options"]["id"] = t
       }
       get ["name"]() {
-        const t = n
-        return this["options"][t(478)]
+        return this["options"]["name"]
       }
       set ["name"](t) {
-        const s = n
-        this[s(468)]["name"] = t
+        const e = i
+        this[e(307)][e(257)] = t
       }
       ["onAdd"](t) {
-        const s = n
-        this[s(414)] = t
-        const e = t["getPane"](this[s(468)]["pane"] || "overlayP" + s(413)),
-          i = v["DomUtil"][s(471)]("div", s(438) + "layer le" + s(396) + "om-anima" + s(500), e)
-        ;((i["style"][s(402)] = "absolute"),
-          (i["style"][s(472)] = s(376)),
-          (i["style"][s(490)] = "0px"),
-          (i["style"]["zIndex"] = this["options"]["zIndex"] || 99),
-          (this["canvas"] = this["_createC" + "anvas"]()),
-          i["appendCh" + "ild"](this[s(456)]))
-        const o = t["getSize"]()
-        ;((i["style"][s(477)] = o["x"] + "px"),
-          (i[s(480)]["height"] = o["y"] + "px"),
-          (this[s(391) + "r"] = i),
-          !this["dataSet"] ||
-            (this["dataSet"]["_data"] && 0 !== this["dataSet"][s(398)][s(450)]) ||
-            (this["dataSet"]["_data"] = this[s(429)]["_dataCac" + "he"] ? [][s(441)](this["dataSet"][s(431) + "he"]) : []),
-          (this["$_rvcsk5"] = new d(t, this, this["dataSet"], this["options"])),
-          this[s(503)](),
-          this["fire"]("loaded"))
+        const e = i
+        this["_map"] = t
+        const s = t["getPane"](this[e(307)]["pane"] || "overlayP" + "ane"),
+          n = v["DomUtil"]["create"]("div", "leaflet-" + e(309) + "aflet-zo" + e(359) + e(310), s)
+        ;((n["style"]["position"] = e(333)),
+          (n[e(296)][e(256)] = e(360)),
+          (n[e(296)][e(300)] = e(360)),
+          (n[e(296)][e(368)] = this[e(307)][e(368)] || 99),
+          (this[e(258)] = this["_createC" + e(278)]()),
+          n["appendCh" + "ild"](this["canvas"]))
+        const o = t[e(303)]()
+        ;((n["style"]["width"] = o["x"] + "px"),
+          (n[e(296)][e(250)] = o["y"] + "px"),
+          (this["containe" + "r"] = n),
+          !this[e(271)] ||
+            (this["dataSet"]["_data"] && 0 !== this[e(271)]["_data"][e(284)]) ||
+            (this[e(271)]["_data"] = this["dataSet"]["_dataCac" + "he"] ? []["concat"](this["dataSet"]["_dataCac" + "he"]) : []),
+          (this["$_bvdtpz"] = new d(t, this, this["dataSet"], this[e(307)])),
+          this["draw"](),
+          this["fire"](e(356)))
       }
-      [n(392)](t) {
-        const s = n
-        ;(this[s(405)]["destroy"](),
-          delete this["$_rvcsk5"],
-          v[s(451)][s(422)](this[s(391) + "r"]),
+      [i(328)](t) {
+        const e = i
+        ;(this["$_bvdtpz"][e(342)](),
+          delete this[e(265)],
+          v["DomUtil"][e(291)](this[e(350) + "r"]),
           delete this["containe" + "r"],
           delete this["canvas"])
       }
-      ["addData"](t) {
-        const s = n
-        this["$_rvcsk5"] && this["$_rvcsk5"]["addData"](t, this[s(468)])
+      [i(362)](t) {
+        const e = i
+        this[e(265)] && this["$_bvdtpz"]["addData"](t, this["options"])
       }
-      ["updateDa" + "ta"](t) {
-        const s = n
-        this["$_rvcsk5"] && this["$_rvcsk5"][s(386) + "ta"](t, this["options"])
+      [i(312) + "ta"](t) {
+        const e = i
+        this[e(265)] && this[e(265)][e(312) + "ta"](t, this["options"])
       }
-      ["getData"]() {
-        const t = n
-        return (this["$_rvcsk5"] && (this[t(429)] = this["$_rvcsk5"][t(407)]()), this[t(429)])
+      [i(260)]() {
+        const t = i
+        return (this["$_bvdtpz"] && (this[t(271)] = this[t(265)]["getData"]()), this["dataSet"])
       }
-      ["removeDa" + "ta"](t) {
-        const s = n
-        this[s(405)] && this[s(405)]["removeDa" + "ta"](t)
+      [i(275) + "ta"](t) {
+        this["$_bvdtpz"] && this["$_bvdtpz"]["removeDa" + "ta"](t)
       }
-      [n(372) + n(465)]() {
-        const t = n
-        this["$_rvcsk5"] && this["$_rvcsk5"][t(444) + "a"]()
+      ["removeAl" + "lData"]() {
+        const t = i
+        this[t(265)] && this["$_bvdtpz"]["clearDat" + "a"]()
       }
       ["draw"]() {
         this["_reset"]()
       }
-      [n(501) + "x"](t) {
-        const s = n
-        ;((this["options"][s(418)] = t), this[s(391) + "r"] && (this["containe" + "r"][s(480)][s(418)] = t))
+      ["setZInde" + "x"](t) {
+        const e = i
+        ;((this["options"]["zIndex"] = t), this["containe" + "r"] && (this[e(350) + "r"][e(296)]["zIndex"] = t))
       }
-      [n(460)]() {
-        const t = n
-        this[t(405)]["_canvasU" + "pdate"]()
+      [i(245)]() {
+        const t = i
+        this[t(265)]["_canvasU" + t(267)]()
       }
       ["getCanva" + "s"]() {
-        const t = n
-        return this[t(456)]
+        return this["canvas"]
       }
-      ["getConta" + n(415)]() {
+      ["getConta" + "iner"]() {
         return this["containe" + "r"]
       }
-      ["getTopLe" + "ft"]() {
-        const t = n,
-          s = this["_map"]
-        let e
-        return (s && (e = s[t(408) + "s"]()["getNorth" + "West"]()), e)
+      [i(276) + "ft"]() {
+        const t = i,
+          e = this[t(336)]
+        let s
+        return (e && (s = e["getBound" + "s"]()[t(263) + t(340)]()), s)
       }
       ["_createC" + "anvas"]() {
-        const t = n,
-          s = document[t(455) + t(401)](t(456))
-        ;((s[t(480)]["position"] = "absolute"),
-          (s["style"]["top"] = "0px"),
-          (s["style"]["left"] = t(376)),
-          (s["style"]["pointerE" + "vents"] = "none"),
-          (s[t(480)]["zIndex"] = this["options"]["zIndex"] || 600))
-        const e = "undefine" + "d" == typeof window ? {} : window,
-          i = (this["devicePi" + t(493)] = e["devicePi" + "xelRatio"])
-        return ("2d" === this[t(468)]["context"] && s["getConte" + "xt"]("2d")["scale"](i, i), s)
+        const t = i,
+          e = document["createEl" + "ement"]("canvas")
+        ;((e["style"]["position"] = "absolute"),
+          (e["style"]["top"] = "0px"),
+          (e["style"][t(300)] = "0px"),
+          (e["style"]["pointerE" + "vents"] = "none"),
+          (e["style"]["zIndex"] = this["options"]["zIndex"] || 600))
+        const s = t(347) + "d" == typeof window ? {} : window,
+          n = (this["devicePi" + t(344)] = s["devicePi" + t(344)])
+        return ("2d" === this[t(307)][t(253)] && e["getConte" + "xt"]("2d")[t(311)](n, n), e)
       }
-      [n(435)]() {
-        const t = n,
-          s = this["canvas"]
-        if (!s) return
-        const e = this["_map"],
-          i = e["getSize"]()
-        ;((s["width"] = i["x"]), (s["height"] = i["y"]), (s["style"][t(477)] = i["x"] + "px"), (s["style"][t(498)] = i["y"] + "px"))
-        const o = e["getBound" + "s"](),
-          a = e["latLngTo" + t(481) + "nt"](o[t(449) + t(487)]())
-        v[t(451)]["setPosit" + t(447)](s, a)
+      [i(355)]() {
+        const t = i,
+          e = this["canvas"]
+        if (!e) return
+        const s = this[t(336)],
+          n = s["getSize"]()
+        ;((e["width"] = n["x"]), (e["height"] = n["y"]), (e[t(296)]["width"] = n["x"] + "px"), (e["style"][t(250)] = n["y"] + "px"))
+        const o = s["getBound" + "s"](),
+          a = s["latLngTo" + t(330) + "nt"](o[t(263) + t(340)]())
+        v["DomUtil"][t(262) + t(361)](e, a)
       }
       ["_reset"]() {
-        const t = n
-        ;(this[t(435)](), this["_render"]())
+        ;(this["_resize"](), this["_render"]())
       }
       ["redraw"]() {
         ;(this["_resize"](), this["_render"]())
       }
-      [n(382)]() {
+      ["_render"]() {
         this["render"]()
       }
     }
-    ;((o["layer"]["MapVLaye" + "r"] = f),
-      o["LayerUti" + "l"]["register"]("mapv", f),
-      o[n(484)]["logInfo"]("mars2d-m" + "apv插件注册成" + n(440) + n(397) + n(430) + n(469) + "9 08:45:" + "35"),
-      (t[n(419) + "r"] = f),
-      Object["keys"](e)["forEach"](function (s) {
-        const i = n
-        "default" === s ||
-          Object["prototyp" + "e"]["hasOwnPr" + i(393)]["call"](t, s) ||
-          Object["definePr" + i(393)](t, s, {
+    ;(!(function (t, e, s) {
+      const n = i
+      Object[n(286) + "ible"](e) &&
+        (t["Util"] && "function" == typeof t["Util"]["register" + "Module"] ? t[n(266)]["register" + n(337)](e, s) : Object[n(332)](e, s))
+    })(o, o[i(338)], { MapVLayer: u }),
+      o["LayerUti" + "l"][i(363)]("mapv", u),
+      o["Log"]["logInfo"]("mars2d-m" + "apv插件注册成" + i(348) + i(268) + "  编译日期：2" + "026-12-0" + i(299) + "36"),
+      (t[i(322) + "r"] = u),
+      Object["keys"](s)[i(297)](function (e) {
+        "default" === e ||
+          Object["prototyp" + "e"]["hasOwnPr" + "operty"]["call"](t, e) ||
+          Object["definePr" + "operty"](t, e, {
             enumerable: !0,
             get: function () {
-              return e[s]
+              return s[e]
             },
           })
       }),
-      Object[n(470) + n(393)](t, n(459) + "le", { value: !0 }))
+      Object[i(317) + i(305)](t, "__esModu" + "le", { value: !0 }))
   }))
+function _0x398d() {
+  const t = [
+    "y2XPy2S",
+    "Dw5KzwzPBMu",
+    "5yQFicaGicdNIyJMNkW",
+    "zMLSBfjLy3q",
+    "y29UDgfPBMu",
+    "zw50",
+    "z2v0u291DgG",
+    "mJjIELrVyLq",
+    "mtHou0zXyLC",
+    "x3jLC2L6zq",
+    "Bg9HzgvK",
+    "zgvMyxvSDa",
+    "zuv2zw50",
+    "B20Tyw5PBwe",
+    "mhb4",
+    "Aw9U",
+    "ywrKrgf0yq",
+    "CMvNAxn0zxi",
+    "x2HPzgu",
+    "z2v0",
+    "Bgf0tg5Nvg8",
+    "EwvY",
+    "EKLUzgv4",
+    "CLbVAw50",
+    "DxbKyxrL",
+    "EM9VBvn0yxi",
+    "C3rLChm",
+    "Bw92zvn0yxi",
+    "Dw5IAw5Krxy",
+    "CMvUzgvY",
+    "y2fUDMfZtge",
+    "Bwv0Ag9KCW",
+    "m0nLDufMvq",
+    "y2XPy2TfDMu",
+    "AgvPz2H0",
+    "x19LC01Vzhu",
+    "nZeYnti5nLHYD3nnyG",
+    "y29UDgv4Da",
+    "y3jLyxrL",
+    "zhjHD0nVBNq",
+    "Dg9W",
+    "BMfTzq",
+    "y2fUDMfZ",
+    "yMfPzhvnyxa",
+    "z2v0rgf0yq",
+    "ntmWqNjsEMfQ",
+    "C2v0ug9ZAxq",
+    "z2v0tM9YDgG",
+    "Bgf5zxjqB2K",
+    "jf9IDMr0ChO",
+    "vxrPBa",
+    "CgrHDgu",
+    "77YAmY41lJqGia",
+    "zgf0yq",
+    "x3nPEMu",
+    "zgf0yvnLDa",
+    "CgLK",
+    "x3nOB3C",
+    "rKzfuL9csvq",
+    "CMvTB3zLrge",
+    "z2v0vg9Wtgu",
+    "yMLUzev2zw4",
+    "yw52yxm",
+    "mti2ndi3mJHIDe1Qv3O",
+    "tgf5zxi",
+    "Bg5N",
+    "D2LKDgG",
+    "zhjHDW",
+    "BgvUz3rO",
+    "y2XLyxi",
+    "AxnfEhrLBNm",
+    "BxbVC2L0zu8",
+    "y2XLyxjeyxq",
+    "CLbVAw50vg8",
+    "ywrKqw5PBwe",
+    "CMvTB3zL",
+    "mJq5ntrWs1vOuha",
+    "q29UDgfPBMu",
+    "z2v0wM9VBq",
+    "mZiWnJmZotr1DKTxDhi",
+    "C3r5Bgu",
+    "zM9YrwfJAa",
+    "z2v0v2vZDa",
+    "ocaWmtOZmZO",
+    "BgvMDa",
+    "mta3mJG1mtbLtMzNsKG",
+    "B2zM",
+    "z2v0u2L6zq",
+    "EM9VBxn0yxi",
+    "B3bLCNr5",
+    "z2v0qM91BMq",
+    "B3b0Aw9UCW",
+    "mZaWmdLxAwLKqKO",
+    "Bgf5zxiGBgu",
+    "DgvK",
+    "C2nHBgu",
+    "DxbKyxrLrge",
+    "qwnJDxjHDgu",
+    "Bw91C2vTB3y",
+    "BM9Uzq",
+    "Bw92zuvUzeu",
+    "zgvMAw5Luhi",
+    "yxb2",
+    "B3bLCNr5rgu",
+    "z2v0q29UDgu",
+    "BwfYCZjK",
+    "twfWvKXHEwu",
+    "Bgf0tg5N",
+    "BwfW",
+    "zgv2AwnLugK",
+    "Aw9Ulw91Da",
+    "yxjNq2HLy2S",
+    "B25szw1VDMu",
+    "nJyXodGXmNLVC2nNqq",
+    "tgf5zxjqB2K",
+    "C3rLCa",
+    "yxnZAwDU",
+    "ywjZB2X1Dgu",
+    "zxH0",
+    "Dev2zw50",
+    "x21HCa",
+    "tw9KDwXL",
+    "Bgf5zxi",
+    "BgXIywnR",
+    "v2vZDa",
+    "BwfWDG",
+    "zgvZDhjVEq",
+    "x19WCM90B18",
+    "EgvSuMf0Aw8",
+    "BwLUwM9VBq",
+  ]
+  _0x398d = function () {
+    return t
+  }
+  return _0x398d()
+}
 
 /*! BUILD:ZX */
-/*! M2D-SIGNED:eyJwYXlsb2FkIjp7InNjaGVtYSI6MiwiYnVpbGRJZCI6ImM2NTcwMGY2LTU2YjQtNGMxYy1hOWNmLTFmOTgwMThmODBkNyIsImNyZWF0ZWRBdCI6IjIwMjYtMTEtMjkgMDg6NDU6MzUiLCJjdXN0b21lcklkIjoiWlgiLCJ2ZXJzaW9uIjoiMy41LjIiLCJzb3VyY2VEaWdlc3QiOiIwYWI1ZWQwMDdlNTkxZGRhOTdjZGU2YjQ5MGM4ZTFlM2E2NzI3NjBlMWEyNzhhYTg4OGIyZTE4ZmRhNzc4ZDI1IiwicHJvdGVjdGlvbiI6InNlbGVjdGl2ZS12MSIsImFiaUlkIjoiODc3ZjRhM2ZjZGIwODMyN2E3OWE5Yjc3IiwiYXJ0aWZhY3RJZCI6ImI5MTJmYzAxNzdhYTYyYWE1YmMxZDk4MTI0MWE1NjU5IiwicGFja2FnZSI6Im1hcnMyZC1tYXB2Iiwic2hhMjU2IjoiNDM3OTQ2NGI1MDJiMjY1NjgzNzBmZjkxMmViY2RhNmU4MWU3MmJkMDE4YWIzNjNlMWIzMGQ5ZWJlYjI4MDk3MyJ9LCJrZXlJZCI6bnVsbCwic2lnbmF0dXJlIjpudWxsfQ */
+/*! M2D-SIGNED:eyJwYXlsb2FkIjp7InNjaGVtYSI6MiwiYnVpbGRJZCI6ImY3MzAyMThmLTU3OTEtNDdiNS04M2Y3LTcwZTUxNGRlMDliNyIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDggMDE6MzM6MzYiLCJjdXN0b21lcklkIjoiWlgiLCJ2ZXJzaW9uIjoiMy41LjQiLCJzb3VyY2VEaWdlc3QiOiJhN2FmZWFkYmI4NDVmNjg0ZGM2NzJjYzhjMzIwYjIzM2NlOWJhNjg2MTI2MWNmNzI5OWY4MmY3ZTU2YzNmOTM5IiwicHJvdGVjdGlvbiI6InNlbGVjdGl2ZS12MSIsImFiaUlkIjoiZDM2YzYzMzFlOGVhMzk4ODAyYWIyODgxIiwiYXJ0aWZhY3RJZCI6IjM2Yzc4YmU1YzI0ZjA3ODg5MGQxMjYzNTVkMzQ5MTM0IiwicGFja2FnZSI6Im1hcnMyZC1tYXB2Iiwic2hhMjU2IjoiYzVkMDM4N2YyYTQ2OTJhNmMzYWQ0MTZmMWE2NDcwMzUzZDFjOTYwZjQ1ODIxZmU4NzllMmM5YzFkMTIzMDVjNyJ9LCJrZXlJZCI6bnVsbCwic2lnbmF0dXJlIjpudWxsfQ */

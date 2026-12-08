@@ -1,8 +1,8 @@
 /**
  * 示例：KML/KMZ文件的加载(转GeoJson)
- * 演示：用同目录 Kml2JsonLayer（继承 GeoJsonLayer，内部用 kml-geojson 把 KML/KMZ 转成 GeoJSON）加载铁路、高速公路、气象等值面、全球 GDP、海上安全通告 5 份数据，并按要素类型自定义 symbol
+ * 演示：用同目录 Kml2JsonLayer（继承 GeoJsonLayer，内部用 kml-geojson 把 KML/KMZ 转成 GeoJSON）加载铁路、高速公路、气象等值面和全球 GDP 四份数据，并按要素类型自定义 symbol
  * API：mars2d.layer.Kml2JsonLayer（自注册图层）、event.list、map.addLayer
- * 要点：KML/KMZ 由浏览器端第三方库转换（example.json 的 libs: kmlGeojson），数据文件需服务端允许跨域；symbol 回调参数是 (attr, style, feature)，返回对象即单个要素样式；图层 type 为 "kml2json" 才能在 mapOptions.operationallayers 里按类型创建
+ * 要点：KML/KMZ 由浏览器端第三方库转换（example.json 的 libs: kmlGeojson），数据文件需服务端允许跨域；symbol 回调参数是 (attr, style, feature)，返回对象即单个要素样式
  */
 import * as mars2d from "mars2d"
 
@@ -13,36 +13,7 @@ export let graphicLayer // 矢量图层对象
 export const mapOptions = {
   zoom: 11,
   center: { lng: 117.287917, lat: 31.904563 },
-  // 叠加图层用 operationallayers 配置：type 走 LayerUtil 按注册的类型名创建本示例自注册的 Kml2JsonLayer（见同目录 Kml2JsonLayer.js）
-  operationallayers: [
-    {
-      name: "国境线",
-      type: "kml2json",
-      url: "https://data.mars2d.cn/file/kml/countryboundary.kml",
-      symbol: {
-        styleOptions: {
-          color: "#FED976",
-          width: 2,
-        },
-      },
-      // popup:"all" 表示用要素全部属性生成弹窗
-      popup: "all",
-      show: true,
-    },
-    {
-      name: "省界线",
-      type: "kml2json",
-      url: "https://data.mars2d.cn/file/kml/province.kml",
-      symbol: {
-        styleOptions: {
-          color: "#00FF00",
-          width: 2,
-        },
-      },
-      popup: "all",
-      show: true,
-    },
-  ],
+  operationallayers: [],
 }
 
 // 事件对象，用于把数据加载后的要素列表推送给面板（面板树当前为注释停用状态）
@@ -89,7 +60,7 @@ export function shoRailway() {
   removeLayer()
 
   graphicLayer = new mars2d.layer.Kml2JsonLayer({
-    url: "https://data.mars2d.cn/file/kml/hftl.kml",
+    url: `${window.server_origin}/mars3d-server/file/vector/kml/hftl.kml`,
     symbol: {
       styleOptions: {
         color: "#00ffff",
@@ -127,7 +98,7 @@ export function showExpressway() {
 
   graphicLayer = new mars2d.layer.Kml2JsonLayer({
     name: "路线",
-    url: "https://data.mars2d.cn/file/kml/bslx.kmz",
+    url: `${window.server_origin}/mars3d-server/file/vector/kml/bslx.kmz`,
     popup: "all",
     flyTo: true,
   })
@@ -143,56 +114,13 @@ export function showExpressway() {
   })
 }
 
-// 示例：海上安全通告
-export function showSafetyNotice() {
-  removeLayer()
-
-  graphicLayer = new mars2d.layer.Kml2JsonLayer({
-    name: "海上安全警告",
-    url: "https://data.mars2d.cn/file/kml/NAVWARN.kmz",
-    // symbol 传函数时按要素逐条返回样式：参数依次为 (要素属性, 默认样式, 原始 feature)
-    symbol: function (attr, style, featue) {
-      const geoType = featue.geometry?.type
-      if (geoType === "Point") {
-        return {
-          image: "img/marker/point-red.png",
-          verticalOrigin: mars2d.VerticalOrigin.BOTTOM,
-          label: {
-            text: attr.name,
-            font_size: 18,
-            color: "#ffffff",
-            outline: true,
-            outlineColor: "#0000ff",
-            offsetY: -50,
-          },
-        }
-      }
-      return style
-    },
-    popup: "{description}",
-    center: { lat: 4.112702, lng: 110.383709, alt: 3269095, heading: 7, pitch: -74 },
-    flyTo: true,
-  })
-  map.addLayer(graphicLayer)
-
-  // 绑定事件
-  graphicLayer.on(mars2d.EventType.load, function (event) {
-    console.log("数据加载完成", event)
-    const data = event.list
-    treeEvent.fire("tree", { treeData: data })
-  })
-  graphicLayer.on(mars2d.EventType.click, function (event) {
-    console.log("单击了图层", event)
-  })
-}
-
 // 示例：气象等值面
 export function showMeteorological() {
   removeLayer()
 
   graphicLayer = new mars2d.layer.Kml2JsonLayer({
     name: "气象数据",
-    url: "https://data.mars2d.cn/file/kml/dg8.kml",
+    url: `${window.server_origin}/mars3d-server/file/vector/kml/dg8.kml`,
     // 等值面半透明叠加，避免完全盖住底图
     opacity: 0.7,
     popup: "all",
@@ -217,7 +145,7 @@ export function showGDP() {
 
   graphicLayer = new mars2d.layer.Kml2JsonLayer({
     name: "全球各国GDP",
-    url: "https://data.mars2d.cn/file/kml/gdpPerCapita2008.kmz",
+    url: `${window.server_origin}/mars3d-server/file/vector/kml/gdpPerCapita2008.kmz`,
     symbol: function (attr, style, featue) {
       const geoType = featue.geometry?.type
       if (geoType === "Point") {

@@ -77,23 +77,21 @@ onBeforeUnmount(() => {
 })
 
 // 服务
-const selectService = ref("hfjy")
+const selectService = ref("xiangmu")
 const serviceOptions = ref([
   {
-    value: "hfjy",
-    label: "点",
+    value: "xiangmu",
+    label: "项目设施点",
   },
   {
-    value: "hfdl",
-    label: "线",
-  },
-  {
-    value: "hfgh",
-    label: "面",
+    value: "jianzhuwu",
+    label: "建筑物面",
   },
 ])
 const changeService = () => {
   mapWork.changeService(selectService.value)
+  dataSource.value = []
+  show.value = false
 }
 
 const customRow = (record: DataItem) => {
@@ -143,7 +141,7 @@ const removeAll = () => {
 
 function getServeColumnsAndData(list) {
   switch (selectService.value) {
-    case "hfjy": {
+    case "xiangmu": {
       columns.value = [
         { title: "名称", dataIndex: "name", key: "name" },
         { title: "类型", dataIndex: "type", key: "type" },
@@ -155,27 +153,15 @@ function getServeColumnsAndData(list) {
       })
       break
     }
-    case "hfdl": {
+    case "jianzhuwu": {
       columns.value = [
-        { title: "名称", dataIndex: "name", key: "name" },
-        { title: "标识", dataIndex: "address", key: "address" },
+        { title: "要素标识", dataIndex: "id", key: "id" },
+        { title: "高度", dataIndex: "height", key: "height" },
+        { title: "面积", dataIndex: "area", key: "area" },
       ]
 
       dataSource.value = list.map((item: any, index: number) => {
-        return { key: index, name: item["项目名称"], address: item["具体位置"], graphic: item.graphic }
-      })
-      break
-    }
-    case "hfgh": {
-      columns.value = [
-        { title: "名称", dataIndex: "name", key: "name" },
-        { title: "规划", dataIndex: "guihua", key: "guihua" },
-        { title: "用地编号", dataIndex: "order", key: "order" },
-        { title: "用地面积", dataIndex: "area", key: "area" },
-      ]
-
-      dataSource.value = list.map((item: any, index: number) => {
-        return { key: index, name: item["项目名称"], guihua: item.OBJECTID, order: item.OBJECTID, area: item["用地面积"], graphic: item.graphic }
+        return { key: index, id: item.gml_id, height: item.height, area: item.shape_area, graphic: item.graphic }
       })
       break
     }

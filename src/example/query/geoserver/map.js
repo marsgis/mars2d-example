@@ -1,8 +1,8 @@
 /**
  * 示例：GeoServer矢量服务查询(OGC WFS)
- * 演示：用 mars2d.query.QueryGeoServer 以 OGC WFS 服务按属性+绘制范围查询 GeoServer 图层，并按点/线/面服务切换结果样式
+ * 演示：用 mars2d.query.QueryGeoServer 查询项目设施点和建筑物面，支持属性与绘制范围。
  * API：mars2d.query.QueryGeoServer、mars2d.layer.GeoJsonLayer、mars2d.layer.GraphicLayer
- * 要点：依赖外网 GeoServer 服务（server.mars3d.cn/geoserver）；切换「服务」只是改查询图层的 layer 名（mars:hfjy / mars:hfgh / mars:hfdl）；查询前必须先绘制范围，范围通过 graphic 传入
+ * 要点：每个 Mars3D Server WFS 数据集对应独立地址。查询范围通过 graphic 传入。
  */
 import * as mars2d from "mars2d"
 
@@ -51,10 +51,7 @@ export function onUnmounted() {
 
 // ========== 3. 查询服务与结果图层 ==========
 function showGeoJsonLayer() {
-  queryMapserver = new mars2d.query.QueryGeoServer({
-    url: "//server.mars3d.cn/geoserver/mars/wfs",
-    layer: "mars:hfjy",
-  })
+  changeService("xiangmu")
 
   // 用于显示查询结果（geojson）的图层
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
@@ -72,7 +69,11 @@ function showGeoJsonLayer() {
 // ========== 4. 面板交互方法：切换服务与查询 ==========
 // 切换服务
 export function changeService(name) {
-  queryMapserver.layer = `mars:${name}`
+  queryMapserver = new mars2d.query.QueryGeoServer({
+    url: `${window.server_origin}/mars3d-server/wfs/hefei/${name}?key=${window.server_token}`,
+    layer: name,
+  })
+  geoJsonLayer?.clear()
 }
 
 export function query(text, name) {
@@ -80,11 +81,17 @@ export function query(text, name) {
     globalMsg("请绘制区域")
     return
   }
-  queryMapserver.query({
-    column: "项目名称",
+  const service = queryMapserver
+  service.query({
+    column: name === "xiangmu" ? "项目名称" : "gml_id",
     text,
     graphic: drawGraphic,
+    version: "2.0.0",
+    geometryName: "geom",
     success: (result) => {
+      if (service !== queryMapserver || !geoJsonLayer) {
+        return
+      }
       if (result.count === 0) {
         globalMsg("未查询到相关记录！")
         return
@@ -92,11 +99,14 @@ export function query(text, name) {
         globalMsg("共查询到 " + result.count + " 条记录！")
       }
 
-      // 点/线/面服务的字段不同，结果样式按服务名从 getGraphicStyle 取
+      // 按设施点和建筑物面的字段设置结果样式。
       const style = getGraphicStyle(name)
       geoJsonLayer.load({ data: result.geojson, symbol: { styleOptions: style } })
     },
     error: (error, msg) => {
+      if (service !== queryMapserver) {
+        return
+      }
       console.log("服务访问错误", error)
       globalAlert(msg, "服务访问错误")
     },
@@ -192,10 +202,10 @@ export function clearAll(noClearDraw) {
 }
 
 // ========== 7. 查询结果样式 ==========
-// 按 GeoServer 的 layer 名返回点/线/面对应的上图样式
+// 按数据集返回点、面的显示样式
 function getGraphicStyle(layerName) {
   switch (layerName) {
-    case "hfjy":
+    case "xiangmu":
       return {
         image: "img/marker/mark3.png",
         highlight: { type: "click", image: "img/marker/mark1.png" },
@@ -206,7 +216,7 @@ function getGraphicStyle(layerName) {
           offsetY: 30,
         },
       }
-    case "hfgh":
+    case "jianzhuwu":
       return {
         fill: true,
         fillColor: "#051453",
@@ -218,25 +228,12 @@ function getGraphicStyle(layerName) {
         dashArray: "5, 10",
         dashSpeed: -30, // 可以定义运动速度，注释后是静态的
         label: {
-          text: "{用地名称}",
+          text: "{gml_id}",
           font_size: 16,
           color: "#0600ff",
           offsetY: 30,
         },
       }
-
-    case "hfdl": {
-      return {
-        width: 4,
-        color: "rgb(20, 200, 100)",
-        label: {
-          text: "{NAME}",
-          font_size: 16,
-          color: "#0000ff",
-          offsetY: 30,
-        },
-      }
-    }
 
     default:
       break

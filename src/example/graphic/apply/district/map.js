@@ -60,7 +60,7 @@ export function onUnmounted() {
 function addAnhui(graphicLayer) {
   // 安徽省卫星底图（只覆盖省内范围，比全省影像瓦片更省流量）
   const tileLayer = new mars2d.layer.TileLayer({
-    url: "https://data.mars3d.cn/tile/anhui/{z}/{x}/{y}.png",
+    url: `${window.server_origin}/mars3d-server/xyz/img/{z}/{x}/{y}?key=${window.server_token}`,
     minZoom: 1,
     maxZoom: 12,
     rectangle: { xmin: 114.811691, xmax: 119.703609, ymin: 29.35597, ymax: 34.698585 },
@@ -70,7 +70,7 @@ function addAnhui(graphicLayer) {
   // 安徽省边界墙：mask:true 生成反选遮罩，遮罩外的默认底图会被压暗，从而突出省界内区域
   const anhuiWall = new mars2d.layer.GeoJsonLayer({
     name: "安徽省边界墙",
-    url: "//data.mars2d.cn/file/geojson/areas/340000.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340000.json`,
     mask: true, // 标识为遮罩层【重点参数】
     symbol: {
       styleOptions: {
@@ -89,7 +89,7 @@ function addAnhui(graphicLayer) {
   // 安徽各市边界线和名称（type:polyline 表示只渲染边界线，不填充）
   const shiLayer = new mars2d.layer.GeoJsonLayer({
     name: "安徽各市边界线",
-    url: "//data.mars2d.cn/file/geojson/areas/340000_full.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/340000_full.json`,
     symbol: {
       type: "polyline",
       styleOptions: {

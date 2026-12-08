@@ -30,7 +30,7 @@ export function onMounted(mapInstance) {
   // 显示边界
   geoJsonLayer = new mars2d.layer.GeoJsonLayer({
     name: "南京市",
-    url: "//data.mars2d.cn/file/geojson/areas/320100_full.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/geojson/areas/320100_full.json`,
     symbol: {
       type: "polyline",
       styleOptions: {
@@ -45,7 +45,7 @@ export function onMounted(mapInstance) {
 
   // 显示高校点
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/apidemo/gaoxiao.json",
+    url: `${window.server_origin}/mars3d-server/file/vector/apidata/gaoxiao.json`,
   })
     .then((data) => {
       // 请求返回时示例可能已经切换/卸载，此时 map 与图层都已置空，直接丢弃本次数据

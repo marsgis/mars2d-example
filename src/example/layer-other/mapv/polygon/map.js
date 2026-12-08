@@ -2,7 +2,7 @@
  * 示例：北京
  * 演示：加载北京村庄的 GeoJSON，直接交给 MapV 的 DataSet 绘制面带渐变填充
  * API：mars2d.layer.MapVLayer、mars2d.Util.fetchJson、map.addLayer
- * 要点：MapV 的 DataSet 可直接吃 GeoJSON FeatureCollection，按 geometry 类型渲染；strokeStyle 是面边界线颜色，size 是面线宽相关参数；数据来自在线接口 data.mars2d.cn
+ * 要点：MapV 的 DataSet 可直接吃 GeoJSON FeatureCollection，按 geometry 类型渲染；strokeStyle 是面边界线颜色，size 是面线宽相关参数；数据来自在线接口 Mars2D 兼容数据服务
  */
 import * as mars2d from "mars2d"
 
@@ -39,7 +39,7 @@ export function onUnmounted() {
 // ========== 3. 数据加载 ==========
 function getJsonData() {
   mars2d.Util.fetchJson({
-    url: "http://data.mars2d.cn/file/geojson/beijing-village.json",
+    url: "data/demo/geojson/beijing-village.json",
   })
     .then((data) => {
       if (!map) {

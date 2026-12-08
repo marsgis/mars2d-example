@@ -1,8 +1,8 @@
 /**
  * 示例：OGC WMTS服务
- * 演示：用 WmtsLayer 加载 GeoServer 的 WMTS 瓦片图层，并开启单击查询（GetFeatureInfo）与要素高亮
- * API：mars2d.layer.WmtsLayer、pickFeaturesUrl、popup、highlight
- * 要点：tileMatrixSetID 与 tilematrixBefore 必须与服务端 WMTS 的 TileMatrix 命名一致（本示例为 "EPSG:4326" 与 "EPSG:4326:"），否则请求 404 不出图；WMTS 自身不能查要素，pickFeaturesUrl 要填同一数据服务的 WMS 地址；crs 与地图保持一致（L.CRS.EPSG4326）可避免瓦片重投影
+ * 演示：用 WmtsLayer 加载合肥影像，并用同一数据集的 WMS 查询单击位置的像素值。
+ * API：mars2d.layer.WmtsLayer、pickFeaturesUrl、popup
+ * 要点：GoogleMapsCompatible 瓦片矩阵使用 EPSG:3857，矩阵标识为缩放级别。
  */
 import * as mars2d from "mars2d"
 const L = mars2d.L
@@ -14,7 +14,7 @@ let wmtsLayer // 叠加的WMTS图层
 // 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
 export const mapOptions = function (option) {
   option = {
-    crs: L.CRS.EPSG4326,
+    crs: L.CRS.EPSG3857,
     zoom: 10,
     center: { lng: 117.217028, lat: 31.861805 },
     control: option.control,
@@ -25,27 +25,28 @@ export const mapOptions = function (option) {
         name: "国家天地图",
         type: "group",
         layers: [
-          { type: "tdt", layer: "vec_d", crs: "EPSG:4326", key: mars2d.Token.tiandituArr },
-          { type: "tdt", layer: "vec_z", crs: "EPSG:4326", key: mars2d.Token.tiandituArr },
+          { type: "tdt", layer: "vec_d", key: mars2d.Token.tiandituArr },
+          { type: "tdt", layer: "vec_z", key: mars2d.Token.tiandituArr },
         ],
         show: true,
       },
       {
-        name: "山西天地图",
+        name: "中国地质图",
         icon: "img/basemaps/blackMarble.png",
         type: "wmts",
-        url: "http://shanxi.tianditu.gov.cn/service/SX_DOM/wmts",
-        layer: "WD_DOM",
-        format: "image/tile",
-        tileMatrixSetID: "Matrix_WD_DOM_1",
-        crs: "EPSG:4490",
+        url: "{server_origin}/mars3d-server/wmts/china/dizhi?key={server_token}",
+        layer: "dizhi",
+        style: "default",
+        format: "image/png",
+        tileMatrixSetID: "GoogleMapsCompatible",
+        maxNativeZoom: 10,
         show: false,
       },
       {
         name: "单张图片",
         icon: "img/basemaps/offline.png",
         type: "image",
-        url: "https://data.mars3d.cn/file/img/world/world.jpg",
+        url: "{server_origin}/mars3d-server/file/image/map/world/world.jpg",
         show: false,
       },
     ],
@@ -63,25 +64,17 @@ export function onMounted(mapInstance) {
 
   // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
   wmtsLayer = new mars2d.layer.WmtsLayer({
-    url: "//server.mars3d.cn/geoserver/gwc/service/wmts",
-    layer: "mars:hfgh",
+    url: `${window.server_origin}/mars3d-server/wmts/hefei/img?key=${window.server_token}`,
+    layer: "img",
+    style: "default",
     format: "image/png",
-    tileMatrixSetID: "EPSG:4326", // 对应wmts请求的 tilematrixSet
-    tilematrixBefore: "EPSG:4326:", // 对应wmts请求的 tilematrix
-    crs: "EPSG:4326",
+    tileMatrixSetID: "GoogleMapsCompatible",
+    maxNativeZoom: 12,
     alpha: 0.8,
 
     // 单击交互的参数
-    pickFeaturesUrl: "//server.mars3d.cn/geoserver/mars/wms", // WMTS 不能查要素，用同数据的 WMS 地址查 GetFeatureInfo
+    pickFeaturesUrl: `${window.server_origin}/mars3d-server/wms/hefei/img?key=${window.server_token}`,
     popup: "all",
-    highlight: {
-      fill: true,
-      fillColor: "#ffff00",
-      fillOpacity: 0.3,
-      outline: true,
-      outlineWidth: 2,
-      outlineColor: "#ffffff",
-    },
   })
   map.addLayer(wmtsLayer)
 }

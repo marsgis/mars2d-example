@@ -2,7 +2,7 @@
  * 示例：离线数据
  * 演示：用 xyz 瓦片配置一份 0-12 级影像底图，展示交付离线数据包的浏览效果
  * API：mars2d.Map、mapOptions.basemaps、globalNotify
- * 要点：示例仓库的 url 指向 data.mars3d.cn 上的同结构瓦片（需联网），交付离线包时替换为本地瓦片目录；minZoom/maxZoom 必须与离线瓦片层级一致，否则超出层级会空白
+ * 要点：示例仓库的 url 指向 Mars3D Server 上的同结构瓦片（需联网），交付离线包时替换为本地瓦片目录；minZoom/maxZoom 必须与离线瓦片层级一致，否则超出层级会空白
  */
 import * as mars2d from "mars2d"
 
@@ -18,7 +18,7 @@ export const mapOptions = {
       name: "卫星地图",
       type: "xyz",
       icon: "img/basemaps/mapboxSatellite.png",
-      url: "https://data.mars3d.cn/tile/img/{z}/{x}/{y}.jpg",
+      url: "{server_origin}/mars3d-server/xyz/img/{z}/{x}/{y}?key={server_token}",
       minZoom: 0,
       maxZoom: 12,
       show: true, // 默认显示的底图

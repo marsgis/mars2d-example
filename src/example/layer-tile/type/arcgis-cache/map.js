@@ -39,7 +39,7 @@ export function onMounted(mapInstance) {
   // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
   tileLayer = new mars2d.layer.ArcGisCacheLayer({
     name: "合肥规划",
-    url: "http://data.mars2d.cn/arcgis_cache/googleVec/_alllayers/{z}/{y}/{x}.jpg",
+    url: `${window.server_origin}/mars3d-server/file/image/arcgis-cache/vec/_alllayers/{z}/{y}/{x}.jpg`,
     upperCase: true,
   })
   map.addLayer(tileLayer)

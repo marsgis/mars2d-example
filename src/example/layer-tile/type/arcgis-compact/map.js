@@ -38,8 +38,11 @@ export function onMounted(mapInstance) {
   // 该方式不适合大数据的瓦片，仅适合小数据，因为一个文件*.bundle太大 浏览器支撑不了
   // 方式2：在创建地图后调用addLayer添加图层(直接new对应type类型的图层类)
   const layer = new mars2d.layer.ArcGisCompactLayer({
-    name: "合肥市",
-    url: "http://data.mars2d.cn/arcgis_cache/hfghBundle/_alllayers",
+    name: "合肥市本地缓存样本",
+    url: "data/demo/arcgis-cache/hfghBundle/_alllayers",
+    minNativeZoom: 11,
+    maxNativeZoom: 11,
+    rectangle: { xmin: 116.719629, ymin: 31.504379, xmax: 117.772559, ymax: 32.249231 },
   })
   map.addLayer(layer)
   tileLayer = layer

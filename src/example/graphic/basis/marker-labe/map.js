@@ -31,7 +31,7 @@ export function onMounted(mapInstance) {
   })
   map.addLayer(clusterLayer)
   mars2d.Util.fetchJson({
-    url: "//data.mars2d.cn/file/apidemo/mudi.json",
+    url: "data/demo/apidemo/mudi.json",
   })
     .then((res) => {
       // 请求返回时示例可能已经切换/卸载，此时 map 与图层都已置空，直接丢弃本次数据
@@ -123,7 +123,7 @@ function addFeature(graphicLayer, arr) {
       </tr>
       <tr>
         <td>视频：</td>
-        <td><video src='//data.mars2d.cn/file/video/lukou.mp4' controls autoplay style="width: 300px;" ></video></td>
+        <td><video src='${window.server_origin}/mars3d-server/file/video/lukou.mp4' controls autoplay style="width: 300px;" ></video></td>
       </tr>
     </table>`
         return inthtml
