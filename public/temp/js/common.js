@@ -46,8 +46,15 @@ function globalMsg(content) {
 }
 
 // 调用项目的弹窗提示（手动单击确定关闭窗口）
+// 取消（Esc/遮罩）时 $alert 会 reject("用户取消")；这里统一归一化取消，
+// 避免调用方未 catch 时产生未处理的 Promise 拒绝。其他异常继续抛出。
 function globalAlert(content, title) {
-  return parentGlobal.$alert(content, title)
+  return parentGlobal.$alert(content, title).catch((error) => {
+    if (error && error.message === "用户取消") {
+      return false
+    }
+    throw error
+  })
 }
 
 // 调用项目的右上角信息提示（可关闭）

@@ -1,8 +1,8 @@
 
 /**
  * Mars2D地理信息平台  mars2d 免费公开版
- * 版本信息：v3.5.4
- * 编译日期：2026-12-08 18:10:53
+ * 版本信息：v3.5.6
+ * 编译日期：2027-01-01 12:37:43
  * 版权所有：Copyright by http://mars2d.cn
  *
  * Apache-2.0 WITH Mars2D Additional Terms | https://mars2d.cn
@@ -222,7 +222,7 @@ declare namespace Globe {
     type?: string;
     callback?: string;
     html?: string;
-    format?: string | ((...params: any[]) => any);
+    format?: string | ((...params: any[]) => unknown);
     unit?: string;
     className?: string;
   };
@@ -315,19 +315,19 @@ declare class MapSwich extends L.Control {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {BaseClass} 事件对象（支持链式调用）
      */
-    on(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): BaseClass | any;
+    on(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): BaseClass | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {BaseClass} 事件对象（支持链式调用）
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): BaseClass | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): BaseClass | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -340,11 +340,11 @@ declare class MapSwich extends L.Control {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {BaseClass} 事件对象（支持链式调用）
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): BaseClass | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): BaseClass | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -437,24 +437,24 @@ declare class BaseClass {
      * @param {boolean} [noDel] false:会自动delete释放所有属性，true：不delete绑定的变量
      * @returns {void} 无
      */
-    destroy(noDel?: boolean): void | any;
+    destroy(noDel?: boolean): void;
     /**
      * 绑定指定类型事件监听器,
      * 支持在监听中调用 event.stopPropagation(); 组织事件冒泡
      * @param {EventType | string | EventType[]} types 事件类型
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    on(types: EventType | string | EventType[], fn?: ((...params: any[]) => any), context?: any): BaseClass | any;
+    on(types: EventType | string | EventType[], fn?: ((...params: any[]) => unknown), context?: any): BaseClass;
     /**
      * 解除绑定指定类型事件监听器
      * @param {EventType | string | EventType[]} [types] 事件类型,未传值时解绑所有事件
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法,未传值时解绑所有指定类型对应事件
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法,未传值时解绑所有指定类型对应事件
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    off(types?: EventType | string | EventType[], fn?: ((...params: any[]) => any), context?: any): BaseClass | any;
+    off(types?: EventType | string | EventType[], fn?: ((...params: any[]) => unknown), context?: any): BaseClass;
     /**
      * 触发指定类型的事件。
      * @param {EventType | string} type 事件类型
@@ -462,41 +462,41 @@ declare class BaseClass {
      * @param {BaseClass | any} [propagate] 将事件传播给父类 (用addEventParent设置)
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    fire(type: EventType | string, data?: any, propagate?: BaseClass | any): BaseClass | any;
+    fire(type: EventType | string, data?: any, propagate?: BaseClass | any): BaseClass;
     /**
      * 是否有绑定指定的事件
      * @param {EventType | string} type 事件类型
      * @param {any} [propagate] 是否判断指定的父类 (用addEventParent设置的)
      * @returns {boolean} 是否存在
      */
-    listens(type: EventType | string, propagate?: any): boolean | any;
+    listens(type: EventType | string, propagate?: any): boolean;
     /**
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {EventType | string | EventType[]} types 事件类型
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    once(types: EventType | string | EventType[], fn?: ((...params: any[]) => any), context?: any): BaseClass | any;
+    once(types: EventType | string | EventType[], fn?: ((...params: any[]) => unknown), context?: any): BaseClass;
     /**
      * 添加抛出事件到父类，它将接收传播的事件
      * @param {any} obj 父类对象
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    addEventParent(obj: any): BaseClass | any;
+    addEventParent(obj: any): BaseClass;
     /**
      * 移除抛出事件到父类
      * @param {any} obj 父类对象
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    removeEventParent(obj: any): BaseClass | any;
+    removeEventParent(obj: any): BaseClass;
     /**
      * 是否绑定了抛出事件到指定父类
      * @param {any} obj 父类对象
      * @returns {BaseClass} 当前对象本身,可以链式调用
      */
-    hasEventParent(obj: any): BaseClass | any;
+    hasEventParent(obj: any): BaseClass;
 }
 
 /**
@@ -523,35 +523,35 @@ declare class SmallTooltip extends BaseClass {
     updateContent(labelText?: {
         text: string;
         subtext?: string;
-      }): SmallTooltip | any;
+      }): SmallTooltip;
     /**
      * 更新信息窗口的位置
      * @param {L.Point | L.LatLng} pos 位置
      * @returns {SmallTooltip} 当前对象本身,可以链式调用
      */
-    updatePosition(pos: L.Point | L.LatLng): SmallTooltip | any;
+    updatePosition(pos: L.Point | L.LatLng): SmallTooltip;
     /**
      * 增加错误样式
      * @returns {SmallTooltip} 当前对象本身,可以链式调用
      */
-    showAsError(): SmallTooltip | any;
+    showAsError(): SmallTooltip;
     /**
      * 移除错误样式
      * @returns {SmallTooltip} 当前对象本身,可以链式调用
      */
-    removeError(): SmallTooltip | any;
+    removeError(): SmallTooltip;
     /**
      * 打开弹窗
      * @param {L.Point | L.LatLng} latLng 弹窗位置
      * @param {string} message 提示消息
      * @returns {void} 无
      */
-    open(latLng: L.Point | L.LatLng, message: string): void | any;
+    open(latLng: L.Point | L.LatLng, message: string): void;
     /**
      * 关闭弹窗
      * @returns {void} 无
      */
-    close(): void | any;
+    close(): void;
 }
 
 /**
@@ -561,21 +561,21 @@ declare class SmallTooltip extends BaseClass {
  * @param {string[]} [options.item] 显示的按钮配置,支持配置的值："home", "location", "fullscreen","clear"
  * @param {L.LatLng} [options.center] 自定义home默认区域的中心点
  * @param {number} [options.zoom] 自定义home默认区域的层级
- * @param {((...params: any[]) => any)} [options.onGoLocate] 自定义“定位至当前所在位置”按钮回调方法
+ * @param {((...params: any[]) => unknown)} [options.onGoLocate] 自定义“定位至当前所在位置”按钮回调方法
  * @param {number} [options.showPointTime] 显示定位后的原点的时长,0时不显示,999时一直显示
- * @param {((...params: any[]) => any)} [options.onFullscreen] 自定义“进入全屏”按钮回调方法
- * @param {((...params: any[]) => any)} [options.onClear] “清除所有操作”按钮回调方法
+ * @param {((...params: any[]) => unknown)} [options.onFullscreen] 自定义“进入全屏”按钮回调方法
+ * @param {((...params: any[]) => unknown)} [options.onClear] “清除所有操作”按钮回调方法
  */
 declare class ToolBar extends L.Control {
     constructor(options?: {
         position?: string;
         item?: string[];
-        center?: L.LatLng | any;
+        center?: L.LatLng & Record<string, any>;
         zoom?: number;
-        onGoLocate?: ((...params: any[]) => any);
+        onGoLocate?: ((...params: any[]) => unknown);
         showPointTime?: number;
-        onFullscreen?: ((...params: any[]) => any);
-        onClear?: ((...params: any[]) => any);
+        onFullscreen?: ((...params: any[]) => unknown);
+        onClear?: ((...params: any[]) => unknown);
       });
     /**
      * 获取控件对应的DOM容器
@@ -599,7 +599,7 @@ declare class ToolBar extends L.Control {
  * @param {any} options 参数对象，包括以下：
  * @param {string} [options.title] 按钮标题
  * @param {string} [options.icon] 按钮字体图标  图片url路径 或 字体图标class名
- * @param {((...params: any[]) => any)} [options.click] 按钮单击后的回调方法
+ * @param {((...params: any[]) => unknown)} [options.click] 按钮单击后的回调方法
  * @param {string} [options.position] 控件的位置
  * @param {number} [options.insertIndex] 可以自定义插入到父容器中的index顺序，默认是插入到最后面。
  * @param {HTMLElement} [options.insertBefore] 可以自定义插入到指定兄弟容器的前面，与insertIndex二选一。
@@ -608,7 +608,7 @@ declare class ToolButton extends L.Control {
     constructor(options?: {
         title?: string;
         icon?: string;
-        click?: ((...params: any[]) => any);
+        click?: ((...params: any[]) => unknown);
         position?: string;
         insertIndex?: number;
         insertBefore?: HTMLElement;
@@ -674,13 +674,13 @@ declare class BaseThing extends BaseClass {
      * @param {Map} map 地图对象
      * @returns {BaseThing} 当前对象本身，可以链式调用
      */
-    addTo(map: Map): BaseThing | any;
+    addTo(map: Map): BaseThing;
     /**
      * 从地图上移除，同map.removeThing
      * @param {boolean} [destroy] 是否调用destroy释放
      * @returns {void} 无
      */
-    remove(destroy?: boolean): void | any;
+    remove(destroy?: boolean): void;
 }
 declare namespace BaseThing {
   /**
@@ -714,7 +714,7 @@ declare class MarsArray {
      * @param {string | number} key 主键
      * @returns {boolean} 是否在数组中
      */
-    contains(key: string | number): boolean | any;
+    contains(key: string | number): boolean;
     /**
      * 将提供的键与提供的值关联起来。如果密钥已经存在, 存在时，它将被新值覆盖。
      * 
@@ -723,7 +723,7 @@ declare class MarsArray {
      * @param {any} value 与提供的键相关联的值
      * @returns {void}
      */
-    set(key: string | number, value: any): void | any;
+    set(key: string | number, value: any): void;
     /**
      * 检索与提供的键关联的值
      * @param {string | number} key 主键
@@ -745,7 +745,7 @@ declare class MarsArray {
      * @param {string} [exObj] 查找的二级对象属性键
      * @returns {any[]} 数组
      */
-    getListByAttr(attrValue: string | number, attrName?: string, exObj?: string): any[] | any;
+    getListByAttr(attrValue: string | number, attrName?: string, exObj?: string): any[];
     /**
      * 从集合中移除键值对
      * 
@@ -753,7 +753,7 @@ declare class MarsArray {
      * @param {string | number} key 主键
      * @returns {boolean} 是否移除
      */
-    remove(key: string | number): boolean | any;
+    remove(key: string | number): boolean;
     /**
      * 批量从集合中移除键值对。
      * 
@@ -761,24 +761,24 @@ declare class MarsArray {
      * @param {(string | number)[]} keys 主键数组
      * @returns {number} 实际移除的数量
      */
-    removeMany(keys: (string | number)[]): number | any;
+    removeMany(keys: (string | number)[]): number;
     /**
      * 遍历每一个对象并将其作为参数传递给回调函数
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void}
      */
-    forEach(method: ((...params: any[]) => any), context?: any): void | any;
+    forEach(method: ((...params: any[]) => unknown), context?: any): void;
     /**
      * 清空集合
      * @returns {void}
      */
-    removeAll(): void | any;
+    removeAll(): void;
     /**
      * 销毁对象
      * @returns {void}
      */
-    destroy(): void | any;
+    destroy(): void;
 }
 
 /**
@@ -788,9 +788,9 @@ declare class MarsArray {
  * @param {L.LatLng | any} [options.latlng] 坐标(use: L.circle 时)
  * @param {AntPath.StyleOptions} [options.style] 样式参数
  * @param {any} [options.attr] 属性信息
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
@@ -798,11 +798,11 @@ declare class AntPath extends L.FeatureGroup {
     constructor(options?: {
         latlngs?: L.LatLng[] | any;
         latlng?: L.LatLng | any;
-        style?: AntPath.StyleOptions | any;
+        style?: AntPath.StyleOptions & Record<string, any>;
         attr?: any;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -837,7 +837,7 @@ declare namespace AntPath {
   /**
    * 动画铁路线 矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = ({
     delay?: number;
     pulseColor?: string;
     hardwareAccelerated?: boolean;
@@ -858,7 +858,7 @@ declare namespace AntPath {
     renderer?: L.Renderer;
     highlight?: Polyline.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  }) & Record<string, unknown>;
 }
 
 /**
@@ -869,22 +869,22 @@ declare namespace AntPath {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Marker extends L.Marker {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: Marker.StyleOptions | any;
+        style?: Marker.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -923,11 +923,11 @@ declare class Marker extends L.Marker {
     remove(): Marker | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Marker} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Marker | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Marker | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Marker} 当前对象本身，可以链式调用
@@ -962,11 +962,11 @@ declare class Marker extends L.Marker {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Marker} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Marker | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Marker | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Marker} 当前对象本身，可以链式调用
@@ -1004,7 +1004,7 @@ declare class Marker extends L.Marker {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -1018,19 +1018,19 @@ declare class Marker extends L.Marker {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -1043,11 +1043,11 @@ declare class Marker extends L.Marker {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -1158,7 +1158,7 @@ declare namespace Marker {
   /**
    * 图标点Marker 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = ({
     image: string;
     iconUrl?: string;
     iconRetinaUrl?: string;
@@ -1196,7 +1196,7 @@ declare namespace Marker {
     pulseDuration?: number;
     highlight?: Marker.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  }) & Record<string, unknown>;
   /**
    * 当前类支持的{@link EventType}事件类型（包括自定义字符串事件名）
    * @example //绑定监听事件
@@ -1233,22 +1233,22 @@ marker.on('move', function (event) {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class BouncingMarker extends Marker {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: BouncingMarker.StyleOptions | any;
+        style?: BouncingMarker.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -1263,13 +1263,13 @@ declare class BouncingMarker extends Marker {
      * @param {number} times 弹跳的次数，如果不传值，表示一直跳
      * @returns {BouncingMarker} bouncingMarker
      */
-    bounce(times: number): BouncingMarker | any;
+    bounce(times: number | any): BouncingMarker | any;
     /**
      * 关闭弹跳
      * @param {boolean} immediate 是否立即停止，默认为false
      * @returns {BouncingMarker} bouncingMarker
      */
-    stopBouncing(immediate: boolean): BouncingMarker | any;
+    stopBouncing(immediate: boolean | any): BouncingMarker | any;
     /**
      * 开始或停止标记的弹跳
      * @returns {BouncingMarker} bouncingMarker
@@ -1282,7 +1282,7 @@ declare namespace BouncingMarker {
   /**
    * 弹跳动态点 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = ({
     bounceTimes?: number;
     bounceHeight?: number;
     contractHeight?: number;
@@ -1310,7 +1310,7 @@ declare namespace BouncingMarker {
     interactive?: boolean;
     highlight?: BouncingMarker.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  }) & Record<string, unknown>;
   /**
    * 当前类支持的{@link Marker.EventType}事件类型
    */
@@ -1328,23 +1328,23 @@ declare namespace BouncingMarker {
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
  * @param {boolean} [options.hasMoveEdit] 编辑时，是否可以整体平移
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Polyline extends L.Polyline {
     constructor(options?: {
         latlngs: L.LatLng[] | any;
-        style?: Polyline.StyleOptions | any;
+        style?: Polyline.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
         hasMoveEdit?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -1392,11 +1392,11 @@ declare class Polyline extends L.Polyline {
     remove(): Polyline | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Polyline} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Polyline | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Polyline | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Polyline} 当前对象本身，可以链式调用
@@ -1431,11 +1431,11 @@ declare class Polyline extends L.Polyline {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Polyline} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Polyline | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Polyline | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Polyline} 当前对象本身，可以链式调用
@@ -1473,7 +1473,7 @@ declare class Polyline extends L.Polyline {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -1487,19 +1487,19 @@ declare class Polyline extends L.Polyline {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -1512,11 +1512,11 @@ declare class Polyline extends L.Polyline {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -1623,7 +1623,7 @@ declare namespace Polyline {
   /**
    * 线矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = ({
     color?: string;
     opacity?: number;
     width?: number;
@@ -1646,12 +1646,12 @@ declare namespace Polyline {
       gap?: number;
       offset?: number;
       below?: boolean;
-      center?: boolean | any;
+      center?: boolean;
       attributes?: any;
     };
     highlight?: Polyline.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  }) & Record<string, unknown>;
   /**
    * 当前类支持的{@link EventType}事件类型（包括自定义字符串事件名）
    * @example //绑定监听事件
@@ -1682,22 +1682,22 @@ graphic.on('click', function (event) {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class BrushLine extends Polyline {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polyline.StyleOptions | any;
+        style?: Polyline.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -1709,20 +1709,20 @@ declare class BrushLine extends Polyline {
  * @param {L.LatLng[]} options.latlngs 坐标数组
  * @param {Image.StyleOptions} [options.style] 样式参数
  * @param {any} [options.attr] 属性信息
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class CanvasImage extends L.Path {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Image.StyleOptions | any;
+        style?: Image.StyleOptions & Record<string, any>;
         attr?: any;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -1759,11 +1759,11 @@ declare class CanvasImage extends L.Path {
     remove(): CanvasImage | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {CanvasImage} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): CanvasImage | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): CanvasImage | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {CanvasImage} 当前对象本身，可以链式调用
@@ -1798,11 +1798,11 @@ declare class CanvasImage extends L.Path {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {CanvasImage} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): CanvasImage | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): CanvasImage | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {CanvasImage} 当前对象本身，可以链式调用
@@ -1840,7 +1840,7 @@ declare class CanvasImage extends L.Path {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -1854,19 +1854,19 @@ declare class CanvasImage extends L.Path {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -1879,11 +1879,11 @@ declare class CanvasImage extends L.Path {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -1991,22 +1991,22 @@ declare class CanvasImage extends L.Path {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Circle extends L.Circle {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: Circle.StyleOptions | any;
+        style?: Circle.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -2064,11 +2064,11 @@ declare class Circle extends L.Circle {
     remove(): Circle | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Circle} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Circle | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Circle | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Circle} 当前对象本身，可以链式调用
@@ -2103,11 +2103,11 @@ declare class Circle extends L.Circle {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Circle} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Circle | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Circle | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Circle} 当前对象本身，可以链式调用
@@ -2145,7 +2145,7 @@ declare class Circle extends L.Circle {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -2159,19 +2159,19 @@ declare class Circle extends L.Circle {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -2184,11 +2184,11 @@ declare class Circle extends L.Circle {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -2326,7 +2326,7 @@ declare namespace Circle {
   /**
    * 圆矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     radius: number;
     rotation?: number;
     startAngle?: number;
@@ -2353,7 +2353,7 @@ declare namespace Circle {
     renderer?: L.Renderer;
     highlight?: Circle.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  } & Record<string, unknown>;
   /**
    * 当前类支持的{@link EventType}事件类型（包括自定义字符串事件名）
    * * @property {String} add 在矢量数据添加到图层(或地图)上之后触发
@@ -2384,22 +2384,22 @@ graphic.on('click', function (event) {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class DivGraphic extends Marker {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: DivGraphic.StyleOptions | any;
+        style?: DivGraphic.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -2408,7 +2408,7 @@ declare namespace DivGraphic {
   /**
    * DIV点 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = ({
     html: string;
     opacity?: number;
     horizontalOrigin?: HorizontalOrigin;
@@ -2428,7 +2428,7 @@ declare namespace DivGraphic {
     interactive?: boolean;
     highlight?: DivGraphic.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  }) & Record<string, unknown>;
 }
 
 /**
@@ -2439,22 +2439,22 @@ declare namespace DivGraphic {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class DivBoderLabel extends DivGraphic {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: DivBoderLabel.StyleOptions | any;
+        style?: DivBoderLabel.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -2463,7 +2463,7 @@ declare namespace DivBoderLabel {
   /**
    * 动态边框文本 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     text: string;
     font_size?: number;
     font_family?: string;
@@ -2479,7 +2479,7 @@ declare namespace DivBoderLabel {
     riseOnHover?: boolean;
     riseOffset?: number;
     interactive?: boolean;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -2490,22 +2490,22 @@ declare namespace DivBoderLabel {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class DivLightPoint extends DivGraphic {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: DivLightPoint.StyleOptions | any;
+        style?: DivLightPoint.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -2514,7 +2514,7 @@ declare namespace DivLightPoint {
   /**
    * 动画扩散点 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     color?: string;
     opacity?: number;
     draggable?: boolean;
@@ -2523,7 +2523,7 @@ declare namespace DivLightPoint {
     riseOnHover?: boolean;
     riseOffset?: number;
     interactive?: boolean;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -2534,22 +2534,22 @@ declare namespace DivLightPoint {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class DivUpLabel extends DivGraphic {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: DivUpLabel.StyleOptions | any;
+        style?: DivUpLabel.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -2558,7 +2558,7 @@ declare namespace DivUpLabel {
   /**
    * 竖直文字 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     text: string;
     color?: string;
     font_size?: number;
@@ -2572,7 +2572,7 @@ declare namespace DivUpLabel {
     riseOnHover?: boolean;
     riseOffset?: number;
     interactive?: boolean;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -3024,22 +3024,22 @@ declare class EditRectangle extends BaseEditSimpleShape {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Ellipse extends L.Path {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: Ellipse.StyleOptions | any;
+        style?: Ellipse.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -3076,11 +3076,11 @@ declare class Ellipse extends L.Path {
     remove(): Ellipse | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Ellipse} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Ellipse | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Ellipse | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Ellipse} 当前对象本身，可以链式调用
@@ -3115,11 +3115,11 @@ declare class Ellipse extends L.Path {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Ellipse} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Ellipse | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Ellipse | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Ellipse} 当前对象本身，可以链式调用
@@ -3157,7 +3157,7 @@ declare class Ellipse extends L.Path {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -3171,19 +3171,19 @@ declare class Ellipse extends L.Path {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -3196,11 +3196,11 @@ declare class Ellipse extends L.Path {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -3306,7 +3306,7 @@ declare namespace Ellipse {
   /**
    * 椭圆矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     semiMinorAxis: number;
     semiMajorAxis: number;
     rotation?: number;
@@ -3331,7 +3331,7 @@ declare namespace Ellipse {
     renderer?: L.Renderer;
     highlight?: Ellipse.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -3415,20 +3415,20 @@ declare class FeatureGroup extends L.FeatureGroup {
  * @param {L.LatLng | number[]} options.latlng 坐标位置
  * @param {FontGraphic.StyleOptions} [options.style] 样式参数
  * @param {any} [options.attr] 属性信息
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class FontGraphic extends DivGraphic {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: FontGraphic.StyleOptions | any;
+        style?: FontGraphic.StyleOptions & Record<string, any>;
         attr?: any;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -3437,7 +3437,7 @@ declare namespace FontGraphic {
   /**
    * font文字点 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     iconClass: string;
     color?: string;
     size?: number;
@@ -3448,7 +3448,7 @@ declare namespace FontGraphic {
     riseOnHover?: boolean;
     riseOffset?: number;
     interactive?: boolean;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -3459,22 +3459,22 @@ declare namespace FontGraphic {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Rectangle extends L.Rectangle {
     constructor(options?: {
         latlngs: L.LatLng[] | L.LatLngBounds;
-        style?: Rectangle.StyleOptions | any;
+        style?: Rectangle.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -3488,12 +3488,6 @@ declare class Rectangle extends L.Rectangle {
      * @returns {L.LatLng[]} 经纬度数组
      */
     getLatLngs(): L.LatLng[] | any;
-    /**
-     * 用给定的地理位置数组代替更新矢量对象中的所有点。
-     * @param {L.LatLng[]} latlngs 经纬度数组
-     * @returns {Rectangle} 当前对象本身，可以链式调用
-     */
-    setLatLngs(latlngs: L.LatLng[] | any): Rectangle | any;
     /**
      * 向矢量对象添加一个给定点。
      * @param {L.LatLng} latlng 经纬度对象
@@ -3533,11 +3527,11 @@ declare class Rectangle extends L.Rectangle {
     remove(): Rectangle | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Rectangle} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Rectangle | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Rectangle | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Rectangle} 当前对象本身，可以链式调用
@@ -3572,11 +3566,11 @@ declare class Rectangle extends L.Rectangle {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Rectangle} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Rectangle | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Rectangle | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Rectangle} 当前对象本身，可以链式调用
@@ -3614,7 +3608,7 @@ declare class Rectangle extends L.Rectangle {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -3628,19 +3622,19 @@ declare class Rectangle extends L.Rectangle {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -3653,11 +3647,11 @@ declare class Rectangle extends L.Rectangle {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -3690,6 +3684,13 @@ declare class Rectangle extends L.Rectangle {
      * 坐标位置数组
      */
     latlngs: L.LatLng[] | any;
+    /**
+     * 用给定的地理位置数组替换更新矩形坐标
+     * @param {L.LatLng[]} latlngs 经纬度数组
+     * @param {boolean} [updateEditeMarkers] 是否同步更新编辑点
+     * @returns {Rectangle} 当前对象本身，可以链式调用
+     */
+    setLatLngs(latlngs: L.LatLng[] | any, updateEditeMarkers?: boolean | any): Rectangle | any;
     /**
      * 设置矩形边界
      * @param {L.LatLngBounds} latLngBounds 矩形边界
@@ -3762,7 +3763,7 @@ declare namespace Rectangle {
   /**
    * 矩形矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     fill?: boolean;
     fillColor?: string;
     fillOpacity?: number;
@@ -3783,7 +3784,7 @@ declare namespace Rectangle {
     renderer?: L.Renderer;
     highlight?: Rectangle.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  } & Record<string, unknown>;
   /**
    * 当前类支持的{@link EventType}事件类型（包括自定义字符串事件名）
    * * @property {String} add 在矢量数据添加到图层(或地图)上之后触发
@@ -3814,22 +3815,22 @@ graphic.on('click', function (event) {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Image extends Rectangle {
     constructor(options?: {
         latlngs: L.LatLng[] | L.LatLngBounds;
-        style?: Image.StyleOptions | any;
+        style?: Image.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -3840,13 +3841,13 @@ declare class Image extends Rectangle {
      * @param {number} opacity 透明度
      * @returns {Image} 当前对象本身，可以链式调用
      */
-    setOpacity(opacity: number): Image | any;
+    setOpacity(opacity: number | any): Image | any;
 }
 declare namespace Image {
   /**
    * 图片矩形 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     url: string;
     opacity?: number;
     interactive?: boolean;
@@ -3854,7 +3855,7 @@ declare namespace Image {
     zIndex?: number;
     highlight?: Image.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -3865,35 +3866,35 @@ declare namespace Image {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Label extends DivGraphic {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: Label.StyleOptions | any;
+        style?: Label.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
     /**
      * 文本内容
      */
-    text: string;
+    text: string | any;
 }
 declare namespace Label {
   /**
    * 文本点 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = ({
     text?: string;
     horizontalOrigin?: HorizontalOrigin;
     verticalOrigin?: VerticalOrigin;
@@ -3924,7 +3925,7 @@ declare namespace Label {
     interactive?: boolean;
     merge?: boolean;
     highlight?: Label.StyleOptions;
-  };
+  }) & Record<string, unknown>;
 }
 
 /**
@@ -3936,23 +3937,23 @@ declare namespace Label {
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.hasMoveEdit] 编辑时，是否可以整体平移
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Polygon extends L.Polygon {
     constructor(options?: {
         latlngs: L.LatLng[] | any;
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         hasMoveEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4005,11 +4006,11 @@ declare class Polygon extends L.Polygon {
     remove(): Polygon | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Polygon} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Polygon | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Polygon | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Polygon} 当前对象本身，可以链式调用
@@ -4044,11 +4045,11 @@ declare class Polygon extends L.Polygon {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Polygon} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Polygon | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Polygon | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Polygon} 当前对象本身，可以链式调用
@@ -4086,7 +4087,7 @@ declare class Polygon extends L.Polygon {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -4100,19 +4101,19 @@ declare class Polygon extends L.Polygon {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -4125,11 +4126,11 @@ declare class Polygon extends L.Polygon {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -4228,7 +4229,7 @@ declare namespace Polygon {
   /**
    * 面矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     fill?: boolean;
     fillColor?: string;
     fillOpacity?: number;
@@ -4250,7 +4251,7 @@ declare namespace Polygon {
     renderer?: L.Renderer;
     highlight?: Polygon.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  } & Record<string, unknown>;
   /**
    * 当前类支持的{@link EventType}事件类型（包括自定义字符串事件名）
    * @example //绑定监听事件
@@ -4284,7 +4285,7 @@ graphic.on('click', function (event) {
  */
 declare class AreaMeasure extends Polygon {
     constructor(options?: {
-        style: Polygon.StyleOptions | any;
+        style: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         label?: Label.StyleOptions;
         id?: string | number;
@@ -4300,7 +4301,7 @@ declare class AreaMeasure extends Polygon {
      * @param {string} [unit] 计量单位,{@link MeasureUtil#formatArea} 可选值：auto、m、km、mu、ha 。不传时沿用当前 marsOptions.unit
      * @returns {void} 无
      */
-    updateText(unit?: string): void | any;
+    updateText(unit?: string | any): void | any;
 }
 
 /**
@@ -4314,7 +4315,7 @@ declare class AreaMeasure extends Polygon {
  */
 declare class DistanceMeasure extends Polyline {
     constructor(options?: {
-        style: Polyline.StyleOptions | any;
+        style: Polyline.StyleOptions & Record<string, any>;
         attr?: any;
         label?: Label.StyleOptions;
         id?: string | number;
@@ -4328,7 +4329,7 @@ declare class DistanceMeasure extends Polyline {
      * @param {string} [unit] 计量单位,{@link MeasureUtil#formatDistance} 可选值：auto、m、km、mile、zhang 等。不传时沿用当前 marsOptions.unit
      * @returns {void} 无
      */
-    updateText(unit?: string): void | any;
+    updateText(unit?: string | any): void | any;
 }
 
 /**
@@ -4340,9 +4341,9 @@ declare class DistanceMeasure extends Polyline {
 //  * @param {Boolean} [options.style.autostart] 是否添加后就开始运动
 //  * @param {Boolean} [options.style.loop] 是否重复运动
  * @param {any} [options.attr] 属性信息
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
@@ -4352,28 +4353,28 @@ declare class MovingMarker extends Marker {
         durations: number[] | number;
         style?: Marker.StyleOptions | any;
         attr?: any;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
     /**
      * 是否在运动中
      */
-    readonly isRunning: boolean;
+    readonly isRunning: boolean | any;
     /**
      * 是否已停止
      */
-    readonly isEnded: boolean;
+    readonly isEnded: boolean | any;
     /**
      * 是否启动了
      */
-    readonly isStarted: boolean;
+    readonly isStarted: boolean | any;
     /**
      * 是否暂停了
      */
-    readonly isPaused: boolean;
+    readonly isPaused: boolean | any;
     /**
      * 开始运动
      * @returns {MovingMarker} 当前对象本身，可以链式调用
@@ -4394,28 +4395,28 @@ declare class MovingMarker extends Marker {
      * @param {number} [elapsedTime] 延迟时间
      * @returns {MovingMarker} 当前对象本身，可以链式调用
      */
-    stop(elapsedTime?: number): MovingMarker | any;
+    stop(elapsedTime?: number | any): MovingMarker | any;
     /**
      * 在轨迹尾部，添加新的坐标点
      * @param {L.LatLng} latlng 坐标点
      * @param {number} duration 时长，单位 毫秒
      * @returns {MovingMarker} 当前对象本身，可以链式调用
      */
-    addLatLng(latlng: L.LatLng, duration: number): MovingMarker | any;
+    addLatLng(latlng: L.LatLng | any, duration: number | any): MovingMarker | any;
     /**
      * 移动到新的位置
      * @param {L.LatLng} latlng 坐标点
      * @param {number} duration 时长，单位 毫秒
      * @returns {MovingMarker} 当前对象本身，可以链式调用
      */
-    moveTo(latlng: L.LatLng, duration: number): MovingMarker | any;
+    moveTo(latlng: L.LatLng | any, duration: number | any): MovingMarker | any;
     /**
      * 按index设置各点位时长
      * @param {number} pointIndex 顺序Index
      * @param {number} duration 时长，单位 毫秒
      * @returns {void}
      */
-    addStation(pointIndex: number, duration: number): void | any;
+    addStation(pointIndex: number | any, duration: number | any): void | any;
 }
 
 /**
@@ -4427,23 +4428,23 @@ declare class MovingMarker extends Marker {
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
  * @param {boolean} [options.hasMoveEdit] 编辑时，是否可以整体平移
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class BasePlot extends Polygon {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
         hasMoveEdit?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4453,7 +4454,7 @@ declare class BasePlot extends Polygon {
      * @param {L.LatLng[]} [latlngs] 多环时的目标环数组
      * @returns {BasePlot} 当前对象本身，可以链式调用
      */
-    addLatLng(latlng: L.LatLng, latlngs?: L.LatLng[]): BasePlot | any;
+    addLatLng(latlng: L.LatLng | any, latlngs?: L.LatLng[] | any): BasePlot | any;
 }
 
 /**
@@ -4464,22 +4465,22 @@ declare class BasePlot extends Polygon {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class AttackArrow extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4493,22 +4494,22 @@ declare class AttackArrow extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class AttackArrowPW extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4522,22 +4523,22 @@ declare class AttackArrowPW extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class AttackArrowYW extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4551,22 +4552,22 @@ declare class AttackArrowYW extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class CloseVurve extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4580,22 +4581,22 @@ declare class CloseVurve extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class DoubleArrow extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4609,22 +4610,22 @@ declare class DoubleArrow extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class FineArrow extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4638,22 +4639,22 @@ declare class FineArrow extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class FineArrowYW extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4667,22 +4668,22 @@ declare class FineArrowYW extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class GatheringPlace extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4696,22 +4697,22 @@ declare class GatheringPlace extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class StraightArrow extends BasePlot {
     constructor(options?: {
         latlngs: L.LatLng[];
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4725,22 +4726,22 @@ declare class StraightArrow extends BasePlot {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class Point extends L.CircleMarker {
     constructor(options?: {
         latlng: L.LatLng | number[];
-        style?: Point.StyleOptions | any;
+        style?: Point.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -4798,11 +4799,11 @@ declare class Point extends L.CircleMarker {
     remove(): Point | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {Point} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): Point | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): Point | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {Point} 当前对象本身，可以链式调用
@@ -4837,11 +4838,11 @@ declare class Point extends L.CircleMarker {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {Point} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): Point | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): Point | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {Point} 当前对象本身，可以链式调用
@@ -4879,7 +4880,7 @@ declare class Point extends L.CircleMarker {
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -4893,19 +4894,19 @@ declare class Point extends L.CircleMarker {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -4918,11 +4919,11 @@ declare class Point extends L.CircleMarker {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -5015,7 +5016,7 @@ declare namespace Point {
   /**
    * 像素圆点 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     pixelSize?: number;
     radius?: number;
     color?: string;
@@ -5028,7 +5029,7 @@ declare namespace Point {
     renderer?: L.Renderer;
     highlight?: Point.StyleOptions;
     label?: Label.StyleOptions;
-  };
+  } & Record<string, unknown>;
   /**
    * 当前类支持的{@link EventType}事件类型（包括自定义字符串事件名）
    * * @property {String} add 在矢量数据添加到图层(或地图)上之后触发
@@ -5059,22 +5060,22 @@ graphic.on('click', function (event) {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {boolean} [options.isAutoEditing] 是否构造后就自动启动编辑(需要hasEdit:true时)
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数
  * @param {string | number} [options.id] 矢量数据id标识
  */
 declare class PolyDecorator extends FeatureGroup {
     constructor(options?: {
         latlngs?: L.LatLng[] | any;
-        style?: PolyDecorator.StyleOptions | any;
+        style?: PolyDecorator.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         isAutoEditing?: boolean;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
         id?: string | number;
       });
@@ -5092,21 +5093,21 @@ declare namespace PolyDecorator {
   /**
    * 图案样式参数
    */
-  type SymbolOptions = any | {
+  type SymbolOptions = {
     type: string;
     pixelSize?: number;
     pathOptions?: any;
     markerOptions?: any;
-  };
+  } & Record<string, unknown>;
   /**
    * 对线面进行装饰的箭头等点状样式的 矢量对象 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     offset?: number;
     endOffset?: number;
     repeat?: number;
-    symbol: PolyDecorator.SymbolOptions | any;
-  };
+    symbol: PolyDecorator.SymbolOptions;
+  } & Record<string, unknown>;
 }
 
 /**
@@ -5139,21 +5140,21 @@ declare namespace PolyDecorator {
  * @param {any} [options.attr] 属性信息
  * @param {boolean} [options.hasEdit] 是否可以编辑
  * @param {string | number} [options.id] 矢量数据id标识
- * @param {string | HTMLElement | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值
+ * @param {string | HTMLElement | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗配置
- * @param {string | any[] | ((...params: any[]) => any)} [options.tooltip] 绑定的tooltip弹窗值
+ * @param {string | any[] | ((...params: any[]) => unknown)} [options.tooltip] 绑定的tooltip弹窗值
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗配置
  */
 declare class ArcPolyline extends Polyline {
     constructor(options?: {
         latlngs: L.LatLng[] | any[][];
-        style?: ArcPolyline.StyleOptions | any;
+        style?: ArcPolyline.StyleOptions & Record<string, any>;
         attr?: any;
         hasEdit?: boolean;
         id?: string | number;
-        popup?: string | HTMLElement | ((...params: any[]) => any);
+        popup?: string | HTMLElement | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
-        tooltip?: string | any[] | ((...params: any[]) => any);
+        tooltip?: string | any[] | ((...params: any[]) => unknown);
         tooltipOptions?: Map.TooltipOptions;
       });
     /**
@@ -5170,7 +5171,7 @@ declare namespace ArcPolyline {
    * 圆弧 factor=1.5、全弧描边、宽发光、50 段渐隐拖尾、白色流动箭头、终点箭头、
    * 扩散脉冲、起终点文字。
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     color?: string;
     arcWidth?: number;
     arrowSize?: number;
@@ -5190,7 +5191,7 @@ declare namespace ArcPolyline {
     showBaseLine?: boolean;
     stroke?: boolean;
     pane?: string;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -5203,7 +5204,7 @@ declare namespace ArcPolyline {
 declare class Rain extends Polygon {
     constructor(options?: {
         latlngs: L.LatLng[] | any[][];
-        style?: Rain.StyleOptions | any;
+        style?: Rain.StyleOptions & Record<string, any>;
         id?: string | number;
       });
     superInitialize(): void | any;
@@ -5219,7 +5220,7 @@ declare class Rain extends Polygon {
      * @param {L.Point} p 图层像素坐标
      * @returns {L.Point | null} 最近点，未挂图时返回 null
      */
-    closestLayerPoint(p: L.Point): L.Point | null | any;
+    closestLayerPoint(p: L.Point | any): L.Point | null | any;
     drawScene(): void | any;
     render(): void | any;
     superSetStyle(): void | any;
@@ -5229,7 +5230,7 @@ declare namespace Rain {
   /**
    * 雨 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     color?: string;
     angle?: number;
     width?: number;
@@ -5237,7 +5238,7 @@ declare namespace Rain {
     spacing?: number;
     interval?: number;
     speed?: number;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -5250,7 +5251,7 @@ declare namespace Rain {
 declare class Snow extends Rain {
     constructor(options?: {
         latlngs: L.LatLng[] | any[][];
-        style?: Snow.StyleOptions | any;
+        style?: Snow.StyleOptions & Record<string, any>;
         id?: string | number;
       });
 }
@@ -5258,14 +5259,14 @@ declare namespace Snow {
   /**
    * 雪 支持的样式信息
    */
-  type StyleOptions = any | {
+  type StyleOptions = {
     speed?: number;
     layersCount?: number;
     density?: number;
     size?: number;
     color?: string;
     opacity?: number;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -5279,18 +5280,18 @@ declare namespace Snow {
  * @param {boolean} [options.isAutoEditing] 完成标绘时是否自动启动编辑(需要hasEdit:true时)
  * @param {boolean} [options.isContinued] 是否连续标绘
  * @param {boolean} [options.isDblclickForDrawEnd] 是否双击自动结束标绘
- * @param {any | ((...params: any[]) => any)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)，GraphicLayer图层仅loadGeoJSON方法中有效
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)，GraphicLayer图层仅loadGeoJSON方法中有效
  * @param {GraphicType | string} [options.symbol.type] 标识数据类型，默认是根据数据生成 point、polyline、polygon
  * @param {any} options.symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各{@link GraphicType}矢量数据的style参数。
  * @param {string} [options.symbol.styleField] 按 styleField 属性设置不同样式。
  * @param {any} [options.symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
- * @param {((...params: any[]) => any)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {((...params: any[]) => unknown)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数,还包括：
  * @param {string} [options.popupOptions.title] 固定的标题名称
  * @param {string} [options.popupOptions.titleField] 标题对应的属性字段名称
  * @param {string} [options.popupOptions.noTitle] 不显示标题
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数,还包括：
  * @param {string} [options.tooltipOptions.title] 固定的标题名称
  * @param {string} [options.tooltipOptions.titleField] 标题对应的属性字段名称
@@ -5318,25 +5319,25 @@ declare class GraphicLayer extends L.FeatureGroup {
         isAutoEditing?: boolean;
         isContinued?: boolean;
         isDblclickForDrawEnd?: boolean;
-        symbol?: {
+        symbol?: ({
           type?: GraphicType | string;
           styleOptions: any;
           styleField?: string;
           styleFieldOptions?: any;
-          callback?: ((...params: any[]) => any);
-        } | any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+          callback?: ((...params: any[]) => unknown);
+        } | ((...params: any[]) => unknown)) & Record<string, any>;
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
-        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        } | Map.PopupOptions;
+        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
         tooltipOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
+        } | Map.TooltipOptions;
         contextmenuItems?: any;
         id?: string | number;
         pid?: string | number;
@@ -5370,11 +5371,11 @@ declare class GraphicLayer extends L.FeatureGroup {
     remove(): GraphicLayer | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {GraphicLayer} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): GraphicLayer | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): GraphicLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {GraphicLayer} 当前对象本身，可以链式调用
@@ -5403,11 +5404,11 @@ declare class GraphicLayer extends L.FeatureGroup {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {GraphicLayer} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): GraphicLayer | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): GraphicLayer | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {GraphicLayer} 当前对象本身，可以链式调用
@@ -5443,19 +5444,19 @@ declare class GraphicLayer extends L.FeatureGroup {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -5468,11 +5469,11 @@ declare class GraphicLayer extends L.FeatureGroup {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -5556,10 +5557,10 @@ declare class GraphicLayer extends L.FeatureGroup {
     removeLayer(): void | any;
     /**
      * 移除Graphic矢量数据
-     * @param {L.Layer} graphic 矢量数据
+     * @param {L.Layer | string | number} graphic 矢量数据对象，或矢量数据的业务 id（id/attr.id，支持字符串、数字及 0）
      * @returns {GraphicLayer} 当前对象本身，可以链式调用
      */
-    removeGraphic(graphic: L.Layer | any): GraphicLayer | any;
+    removeGraphic(graphic: L.Layer | string | number | any): GraphicLayer | any;
     /**
      * 是否包含Graphic矢量数据
      * @param {any} graphic 矢量数据
@@ -5568,11 +5569,11 @@ declare class GraphicLayer extends L.FeatureGroup {
     hasGraphic(graphic: any): boolean | any;
     /**
      * 遍历所有矢量数据并将其作为参数传递给回调函数
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {GraphicLayer} 当前对象本身,可以链式调用
      */
-    eachGraphic(method: ((...params: any[]) => any) | any, context?: any): GraphicLayer | any;
+    eachGraphic(method: ((...params: any[]) => unknown) | any, context?: any): GraphicLayer | any;
     /**
      * 获取图层内 所有矢量数据
      * @param {boolean} [hasPrivate] 是否取私有的graphic
@@ -5613,8 +5614,8 @@ declare class GraphicLayer extends L.FeatureGroup {
      * @param {any[]} content 右键菜单配置数组，数组中每一项包括：
      * @param {string} [content.text] 菜单文字
      * @param {string} [content.iconCls] 小图标css
-     * @param {((...params: any[]) => any) | boolean} [content.show] 菜单项是否显示的回调方法
-     * @param {((...params: any[]) => any)} [content.callback] 菜单项单击后的回调方法
+     * @param {((...params: any[]) => unknown) | boolean} [content.show] 菜单项是否显示的回调方法
+     * @param {((...params: any[]) => unknown)} [content.callback] 菜单项单击后的回调方法
      * @returns {GraphicLayer} 当前对象本身，可以链式调用
      * @example //在layer上绑定右键菜单
   graphicLayer.bindContextMenu([
@@ -5676,8 +5677,8 @@ declare class GraphicLayer extends L.FeatureGroup {
     bindContextMenu(content?: {
         text?: string;
         iconCls?: string;
-        show?: ((...params: any[]) => any) | boolean;
-        callback?: ((...params: any[]) => any);
+        show?: ((...params: any[]) => unknown) | boolean;
+        callback?: ((...params: any[]) => unknown);
       }[] | any): GraphicLayer | any;
     /**
      * 解除绑定的右键菜单
@@ -5700,13 +5701,13 @@ declare class GraphicLayer extends L.FeatureGroup {
      * @param {any} [options] 加载控制参数,包含：
      * @param {boolean} [options.clear] 是否清除图层已有数据
      * @param {boolean} [options.flyTo] 是否加载完成后进行飞行到数据区域
-     * @param {((...params: any[]) => any)} [options.onEachFeature] 创建每个Graphic前的回调
+     * @param {((...params: any[]) => unknown)} [options.onEachFeature] 创建每个Graphic前的回调
      * @returns {Promise<(any[] | undefined)>} 添加后的 Graphic 对象；输入格式错误时返回 undefined
      */
     loadJSON(json: any | any[] | string, options?: {
         clear?: boolean;
         flyTo?: boolean;
-        onEachFeature?: ((...params: any[]) => any);
+        onEachFeature?: ((...params: any[]) => unknown);
       } | any): Promise<(any[] | undefined)> | any;
     /**
      * 将图层转为Json简单对象，用于存储后再传参加载
@@ -5728,8 +5729,8 @@ declare class GraphicLayer extends L.FeatureGroup {
      * @param {GraphicType | string} [options.type] 转为指定的类型
      * @param {any} [options.style] 可以设置指定style样式,每种不同类型数据都有不同的样式，具体见各矢量数据的style参数。{@link GraphicType}
      * @param {string} [options.crs] 原始数据的坐标系，如'EPSG:3857' （可以从 {@link http://epsg.io }查询）
-     * @param {((...params: any[]) => any)} [options.onEachFeature] 创建每个Graphic前的回调
-     * @param {((...params: any[]) => any)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+     * @param {((...params: any[]) => unknown)} [options.onEachFeature] 创建每个Graphic前的回调
+     * @param {((...params: any[]) => unknown)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
      * @returns {Marker[] | Polyline[] | Polygon[] | Circle[] | Rectangle[] | any} 转换后的Graphic对象数组
      */
     loadGeoJSON(geojson: string | any, options?: {
@@ -5738,8 +5739,8 @@ declare class GraphicLayer extends L.FeatureGroup {
         type?: GraphicType | string;
         style?: any;
         crs?: string;
-        onEachFeature?: ((...params: any[]) => any);
-        filter?: ((...params: any[]) => any);
+        onEachFeature?: ((...params: any[]) => unknown);
+        filter?: ((...params: any[]) => unknown);
       } | any): Marker[] | Polyline[] | Polygon[] | Circle[] | Rectangle[] | any;
     /**
      * 将图层置于所有图层之下
@@ -5798,7 +5799,8 @@ declare class GraphicLayer extends L.FeatureGroup {
      * @param {any} [options.style] 按type支持 {@link GraphicType} 类的构造方法参数
      * @param {any} [options.attr] 附带的属性信息
      * @param {number} [options.maxPointNum] 绘制时，最多允许点的个数, 仅部分线面对象支持。
-     * @param {((...params: any[]) => any)} [options.success] 绘制创建完成的回调方法，同drawCreated事件，例如： success: function (graphic){  }
+     * @param {((...params: any[]) => unknown)} [options.success] 绘制创建完成的回调方法，同drawCreated事件，例如： success: function (graphic){  }
+     * @param {boolean} [options.repeatMode] 是否连续重复绘制：每轮完成后保留绘制状态并创建新的矢量对象，可通过 stopDraw/clearDrawing/endDraw 结束
      * @returns {Promise<(any | null)>} 创建完成的矢量数据对象，取消绘制或类型未注册时返回 null
      */
     startDraw(options?: {
@@ -5806,7 +5808,8 @@ declare class GraphicLayer extends L.FeatureGroup {
         style?: any;
         attr?: any;
         maxPointNum?: number;
-        success?: ((...params: any[]) => any);
+        success?: ((...params: any[]) => unknown);
+        repeatMode?: boolean;
       } | any): Promise<(any | null)> | any;
     /**
      * 完成绘制和编辑，如有未完成的绘制会自动完成。
@@ -5901,29 +5904,29 @@ graphicLayer.on('popupopen', function (event) {
  * @param {string} [options.url] geojson文件或服务url地址
  * @param {any} [options.data] geojson格式规范数据对象，与url二选一即可。
  * @param {string} [options.dataColumn] 接口返回数据中，对应的业务数据数组所在的读取字段名称，支持多级(用.分割)；如果数据直接返回数组时可以不配置。
- * @param {((...params: any[]) => any)} [options.formatData] 可以对加载的数据进行格式化或转换操作
- * @param {((...params: any[]) => any)} [options.formatLatlng] 可以对加载的坐标进行格式化或转换操作 (优先级：formatLatlng方法>latlng字段>latColumn和lngColumn字段)
+ * @param {((...params: any[]) => unknown)} [options.formatData] 可以对加载的数据进行格式化或转换操作
+ * @param {((...params: any[]) => unknown)} [options.formatLatlng] 可以对加载的坐标进行格式化或转换操作 (优先级：formatLatlng方法>latlng字段>latColumn和lngColumn字段)
  * @param {string} [options.lngColumn] 点坐标时，经度值对应的字段名称, 如果数据内有latlng字段，latlng的优先级高于lngColumn (优先级：formatLatlng>latlng>lngColumn)
  * @param {string} [options.latColumn] 点坐标时，纬度值对应的字段名称
- * @param {((...params: any[]) => any)} [options.onCreateGraphic] 解析geojson后，外部自定义方法来创建Graphic对象
- * @param {((...params: any[]) => any)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
- * @param {any | ((...params: any[]) => any)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
+ * @param {((...params: any[]) => unknown)} [options.onCreateGraphic] 解析geojson后，外部自定义方法来创建Graphic对象
+ * @param {((...params: any[]) => unknown)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
  * @param {GraphicType | string} [options.symbol.type] 标识数据类型，默认是根据数据生成 point、polyline、polygon
  * @param {any} options.symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各{@link GraphicType}矢量数据的style参数。
  * @param {string} [options.symbol.styleField] 按 styleField 属性设置不同样式。
  * @param {any} [options.symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
  * @param {boolean} [options.symbol.merge] 是否与数据自带的style合并，默认不合并。合并时数据自带的style优先（symbol样式不会覆盖数据自带样式）。
- * @param {((...params: any[]) => any)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+ * @param {((...params: any[]) => unknown)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
  * @param {any} [options.graphicOptions] 默认的graphic的构造参数，每种不同类型数据都有不同的属性，具体见各{@link GraphicType}矢量数据的构造参数。
  * @param {string} [options.proxy] 加载资源时要使用的代理服务url。
  * @param {any} [options.queryParameters] 一个对象，其中包含在检索资源时将发送的查询参数。比如：queryParameters: {'access_token': '123-435-456-000'}
  * @param {any} [options.headers] 一个对象，将发送的其他HTTP标头。比如：headers: { 'X-My-Header': 'valueOfHeader' }
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数,还包括：
  * @param {string} [options.popupOptions.title] 固定的标题名称
  * @param {string} [options.popupOptions.titleField] 标题对应的属性字段名称
  * @param {string} [options.popupOptions.noTitle] 不显示标题
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数,还包括：
  * @param {string} [options.tooltipOptions.title] 固定的标题名称
  * @param {string} [options.tooltipOptions.titleField] 标题对应的属性字段名称
@@ -5941,36 +5944,36 @@ declare class BusineDataLayer extends GraphicLayer {
         url?: string;
         data?: any;
         dataColumn?: string;
-        formatData?: ((...params: any[]) => any);
-        formatLatlng?: ((...params: any[]) => any);
+        formatData?: ((...params: any[]) => unknown);
+        formatLatlng?: ((...params: any[]) => unknown);
         lngColumn?: string;
         latColumn?: string;
-        onCreateGraphic?: ((...params: any[]) => any);
-        filter?: ((...params: any[]) => any);
-        symbol?: {
+        onCreateGraphic?: ((...params: any[]) => unknown);
+        filter?: ((...params: any[]) => unknown);
+        symbol?: ({
           type?: GraphicType | string;
           styleOptions: any;
           styleField?: string;
           styleFieldOptions?: any;
           merge?: boolean;
-          callback?: ((...params: any[]) => any);
-        } | any;
+          callback?: ((...params: any[]) => unknown);
+        } | ((...params: any[]) => unknown)) & Record<string, any>;
         graphicOptions?: any;
         proxy?: string;
         queryParameters?: any;
         headers?: any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
-        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        } | Map.PopupOptions;
+        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
         tooltipOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
+        } | Map.TooltipOptions;
         contextmenuItems?: any;
         id?: string | number;
         pid?: string | number;
@@ -5995,7 +5998,7 @@ declare class BusineDataLayer extends GraphicLayer {
         clear?: any;
         类参数?: any;
         通用参数?: any;
-      }): BusineDataLayer | any;
+      } | any): BusineDataLayer | any;
 }
 declare namespace BusineDataLayer {
   /**
@@ -6032,7 +6035,7 @@ BusineDataLayer.on('load', function (event) {
  * @param {boolean} [options.collision] 是否对重叠点做屏幕碰撞
  * @param {number} [options.collisionPadding] 碰撞判定的额外间距（像素）
  * @param {string} [options.collisionMode] 重叠处理：`hide` 隐藏、`dim` 降低透明度
- * @param {((...params: any[]) => any) | string | number} [options.priority] 碰撞优先级：函数 `(marker)=>number`、属性名或固定数字；大者优先。缺省用 `attr.priority`/`zIndexOffset`
+ * @param {((...params: any[]) => unknown) | string | number} [options.priority] 碰撞优先级：函数 `(marker)=>number`、属性名或固定数字；大者优先。缺省用 `attr.priority`/`zIndexOffset`
  * @param {number[]} [options.collisionSize] 自定义碰撞尺寸 `[width,height]`；`customDraw` 点建议显式指定
  */
 declare class CanvasMarkerLayer extends L.Layer {
@@ -6044,7 +6047,7 @@ declare class CanvasMarkerLayer extends L.Layer {
         collision?: boolean;
         collisionPadding?: number;
         collisionMode?: string;
-        priority?: ((...params: any[]) => any) | string | number;
+        priority?: ((...params: any[]) => unknown) | string | number;
         collisionSize?: number[];
       });
     /**
@@ -6116,16 +6119,16 @@ declare class CanvasMarkerLayer extends L.Layer {
     clear(): void | any;
     /**
      * 增加绑定鼠标单击事件
-     * @param {((...params: any[]) => any)} listener 事件方法
+     * @param {((...params: any[]) => unknown)} listener 事件方法
      * @returns {CanvasMarkerLayer} 当前对象本身，可以链式调用
      */
-    addOnClickListener(listener: ((...params: any[]) => any) | any): CanvasMarkerLayer | any;
+    addOnClickListener(listener: ((...params: any[]) => unknown) | any): CanvasMarkerLayer | any;
     /**
      * 增加绑定鼠标移入事件
-     * @param {((...params: any[]) => any)} listener 事件方法
+     * @param {((...params: any[]) => unknown)} listener 事件方法
      * @returns {CanvasMarkerLayer} 当前对象本身，可以链式调用
      */
-    addOnHoverListener(listener: ((...params: any[]) => any) | any): CanvasMarkerLayer | any;
+    addOnHoverListener(listener: ((...params: any[]) => unknown) | any): CanvasMarkerLayer | any;
 }
 
 /**
@@ -6146,7 +6149,7 @@ declare class CanvasMarkerLayer extends L.Layer {
  * - 面（Polygon/Rectangle）：取 `graphic.center`，没有时取外环包围盒中心。
  * 图形 `style.labelStyle.anchor` 可显式指定锚点坐标。
  * 
- * 样式从 `defaultLabelStyle` 与每条的 `style` 合并；支持字段见 {@link LabelLayout}：
+ * 样式从 `defaultLabelStyle` 与每条的 `style` 合并；支持字段如下：
  * `text/font/fontSize/fontFamily/color/stroke/strokeColor/strokeWidth/offsetX/offsetY/
  * align/baseline/lineHeight/padding/background/border/collisionFlg/zIndex/priority/minZoom/maxZoom/rotate/anchor`。
  * 
@@ -6163,8 +6166,8 @@ declare class CanvasMarkerLayer extends L.Layer {
  * @param {number} [options.maxZoom] 图层级最大显示缩放
  * @param {number} [options.pixelRatio] 画布像素比；默认取 `min(2, devicePixelRatio)`
  * @param {boolean} [options.interactive] 是否响应标签点击/悬停（不影响地图交互）
- * @param {((...params: any[]) => any)} [options.onClick] 标签单击回调，参数 `{ label, data, text, latlng, originalEvent }`
- * @param {((...params: any[]) => any)} [options.onHover] 标签悬停回调，命中时传标签参数、离开时传 `null`
+ * @param {((...params: any[]) => unknown)} [options.onClick] 标签单击回调，参数 `{ label, data, text, latlng, originalEvent }`
+ * @param {((...params: any[]) => unknown)} [options.onHover] 标签悬停回调，命中时传标签参数、离开时传 `null`
  * @param {string} [options.pane] 标签画布所在 pane
  * @param {boolean} [options.show] 是否显示
  * @param {string | number} [options.id] 图层id标识
@@ -6182,8 +6185,8 @@ declare class LabelLayer extends L.Layer {
         maxZoom?: number;
         pixelRatio?: number;
         interactive?: boolean;
-        onClick?: ((...params: any[]) => any);
-        onHover?: ((...params: any[]) => any);
+        onClick?: ((...params: any[]) => unknown);
+        onHover?: ((...params: any[]) => unknown);
         pane?: string;
         show?: boolean;
         id?: string | number;
@@ -6273,16 +6276,16 @@ declare class LabelLayer extends L.Layer {
     redraw(): LabelLayer | any;
     /**
      * 绑定标签单击事件（等价于 `on("labelclick")`）
-     * @param {((...params: any[]) => any)} listener 回调，参数 `{ label, data, text, latlng, originalEvent }`
+     * @param {((...params: any[]) => unknown)} listener 回调，参数 `{ label, data, text, latlng, originalEvent }`
      * @returns {LabelLayer} 当前对象本身，可以链式调用
      */
-    addOnClickListener(listener: ((...params: any[]) => any) | any): LabelLayer | any;
+    addOnClickListener(listener: ((...params: any[]) => unknown) | any): LabelLayer | any;
     /**
      * 绑定标签悬停事件（等价于 `on("labelmouseover")`）
-     * @param {((...params: any[]) => any)} listener 回调，参数同 `labelclick`
+     * @param {((...params: any[]) => unknown)} listener 回调，参数同 `labelclick`
      * @returns {LabelLayer} 当前对象本身，可以链式调用
      */
-    addOnHoverListener(listener: ((...params: any[]) => any) | any): LabelLayer | any;
+    addOnHoverListener(listener: ((...params: any[]) => unknown) | any): LabelLayer | any;
     /**
      * 销毁图层并释放数据/缓存
      * @returns {LabelLayer} 当前对象本身，可以链式调用
@@ -6297,7 +6300,7 @@ declare class LabelLayer extends L.Layer {
  * @param {boolean} [options.showCoverageOnHover] 将鼠标悬停在集群上时，是否显示其标记的边界
  * @param {Polyline.StyleOptions | any} [options.spiderLegPolylineOptions] 允许你指定聚群单击散开的连接线样式。
  * @param {Polygon.StyleOptions | any} [options.polygonOptions] 集群的Polygon边界的样式
- * @param {number | ((...params: any[]) => any)} [options.maxClusterRadius] 集群将从中央标记覆盖的最大半径（以像素为单位）。减少会使更多，更小的群集。 您也可以使用接受当前地图缩放的函数，并以像素为单位返回最大群集半径。
+ * @param {number | ((...params: any[]) => unknown)} [options.maxClusterRadius] 集群将从中央标记覆盖的最大半径（以像素为单位）。减少会使更多，更小的群集。 您也可以使用接受当前地图缩放的函数，并以像素为单位返回最大群集半径。
  * @param {boolean} [options.singleMarkerMode] 如果设置为true，则覆盖所有添加标记的图标，使其显示为1尺寸的群集。注意：标记不会被集群对象替换，只会替换它们的图标。因此，他们仍然对正常事件作出反应，选项disableClusteringAtZoom不会恢复其以前的图标
  * @param {boolean} [options.removeOutsideVisibleBounds] 当离开视图太远的集群和标记，是否将其从地图中移除以获得性能。
  * @param {boolean} [options.spiderfyOnMaxZoom] 当在最底层级别时，点击一个集群时，如果他们重叠着，我们是否可以通过spiderLeg连接线散开方式看到它的所有标记。
@@ -6306,8 +6309,8 @@ declare class LabelLayer extends L.Layer {
  * @param {boolean} [options.chunkedLoading] 在执行addLayer方法时，将处理分成很小的时间间隔，这样页面就不会冻结。
  * @param {number} [options.chunkInterval] 在执行addLayer方法时， 暂停之前让页面的其他部分处理的时间间隔（以毫秒为单位）。 特别是，这样可以防止页面在添加大量标记时被冻结。
  * @param {number} [options.chunkDelay] 在执行addLayer方法时， 连续处理周期之间的时间延迟（以毫秒为单位）
- * @param {((...params: any[]) => any)} [options.chunkProgress] 在每个chunkInterval结尾调用的回调函数（是函数不是布尔值，默认不设置）。通常用于实现进度指示器。
- * @param {((...params: any[]) => any)} [options.iconCreateFunction] 自定义创建集群图标的功能
+ * @param {((...params: any[]) => unknown)} [options.chunkProgress] 在每个chunkInterval结尾调用的回调函数（是函数不是布尔值，默认不设置）。通常用于实现进度指示器。
+ * @param {((...params: any[]) => unknown)} [options.iconCreateFunction] 自定义创建集群图标的功能
  * @param {number} [options.disableClusteringAtZoom] 如果设置，在此缩放级别及以下，标记将不会聚集,注意：在使用disableClusteringAtZoom时，您可能有兴趣禁用spiderfyOnMaxZoom选项。
  * @param {string | number} [options.id] 图层id标识
  * @param {string | number} [options.pid] 图层父级的id，一般图层管理中使用
@@ -6320,7 +6323,7 @@ declare class ClusterLayer extends L.Layer {
         showCoverageOnHover?: boolean;
         spiderLegPolylineOptions?: Polyline.StyleOptions | any;
         polygonOptions?: Polygon.StyleOptions | any;
-        maxClusterRadius?: number | ((...params: any[]) => any);
+        maxClusterRadius?: number | ((...params: any[]) => unknown);
         singleMarkerMode?: boolean;
         removeOutsideVisibleBounds?: boolean;
         spiderfyOnMaxZoom?: boolean;
@@ -6329,8 +6332,8 @@ declare class ClusterLayer extends L.Layer {
         chunkedLoading?: boolean;
         chunkInterval?: number;
         chunkDelay?: number;
-        chunkProgress?: ((...params: any[]) => any);
-        iconCreateFunction?: ((...params: any[]) => any);
+        chunkProgress?: ((...params: any[]) => unknown);
+        iconCreateFunction?: ((...params: any[]) => unknown);
         disableClusteringAtZoom?: number;
         id?: string | number;
         pid?: string | number;
@@ -6359,10 +6362,10 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
     /**
      * 缩放以显示给定的标记（如果需要的话，spiderfying），当标记在地图上可见时调用回调。
      * @param {Marker} marker 标记
-     * @param {((...params: any[]) => any)} callback 标记
+     * @param {((...params: any[]) => unknown)} callback 标记
      * @returns {ClusterLayer} 当前对象本身，可以链式调用
      */
-    zoomToShowLayer(marker: Marker | any, callback: ((...params: any[]) => any) | any): ClusterLayer | any;
+    zoomToShowLayer(marker: Marker | any, callback: ((...params: any[]) => unknown) | any): ClusterLayer | any;
     /**
      * 将图层置于所有图层之上
      * @returns {ClusterLayer} 当前对象本身,可以链式调用
@@ -6429,11 +6432,11 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {ClusterLayer} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): ClusterLayer | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): ClusterLayer | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {ClusterLayer} 当前对象本身，可以链式调用
@@ -6471,7 +6474,7 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
      * @param {any[]} contextmenuItems 右键菜单数组
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    bindContextMenu(contextmenuItems: any[] | any): Map | any;
+    bindContextMenu(contextmenuItems: any[] & Record<string, any> | any): Map | any;
     /**
      * 获取绑定的右键菜单
      * @returns {any[]} 右键菜单数组
@@ -6485,19 +6488,19 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -6510,11 +6513,11 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -6559,6 +6562,8 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
     name: string | any;
     /**
      * 显示隐藏状态
+     * 隐藏时保留地图登记关系但不渲染内容，重新显示时恢复到原地图；
+     * 隐藏期间真正从地图移除后会清理恢复记录，不会幽灵恢复到旧地图。
      */
     show: boolean | any;
     addLayer(): void | any;
@@ -6583,11 +6588,11 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
     hasGraphic(graphic: any): boolean | any;
     /**
      * 遍历所有矢量数据并将其作为参数传递给回调函数
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ClusterLayer} 当前对象本身,可以链式调用
      */
-    eachGraphic(method: ((...params: any[]) => any) | any, context?: any): ClusterLayer | any;
+    eachGraphic(method: ((...params: any[]) => unknown) | any, context?: any): ClusterLayer | any;
     /**
      * 清除图层内所有矢量数据
      * @returns {void} 无
@@ -6618,11 +6623,11 @@ markers.refreshClusters({id_0: myMarker0, id_any: myMarker33});
       } | any): ClusterLayer | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {ClusterLayer} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): ClusterLayer | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): ClusterLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {ClusterLayer} 当前对象本身，可以链式调用
@@ -6715,25 +6720,25 @@ declare class DayNightLayer extends L.Polygon {
  * @param {any} [options.data] geojson格式规范数据对象，与url二选一即可。
  * @param {string} [options.crs] 原始数据的坐标系，如'EPSG:3857'
  * @param {ChinaCRS} [options.chinaCRS] 标识数据的国内坐标系（用于自动纠偏或加偏）
- * @param {((...params: any[]) => any)} [options.format] 可以对加载的geojson数据进行格式化或转换操作
- * @param {((...params: any[]) => any)} [options.onCreateGraphic] 解析geojson后，外部自定义方法来创建Graphic对象
- * @param {((...params: any[]) => any)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+ * @param {((...params: any[]) => unknown)} [options.format] 可以对加载的geojson数据进行格式化或转换操作
+ * @param {((...params: any[]) => unknown)} [options.onCreateGraphic] 解析geojson后，外部自定义方法来创建Graphic对象
+ * @param {((...params: any[]) => unknown)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
  * @param {boolean | any} [options.mask] 标识是否绘制区域边界的反选遮罩层
  * @param {any} [options.graphicOptions] 默认的graphic的构造参数，每种不同类型数据都有不同的属性，具体见各{@link GraphicType}矢量数据的构造参数。
  * @param {any} [options.queryParameters] 一个对象，其中包含在检索URL资源时将发送的查询参数。比如：queryParameters: {'access_token': '123-435-456-000'}
  * @param {any} [options.headers] 一个对象，将发送URL的其他HTTP标头。比如：headers: { 'X-My-Header': 'valueOfHeader' }
- * @param {any | ((...params: any[]) => any)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
  * @param {GraphicType | string} [options.symbol.type] 标识数据类型，默认是根据数据生成 point、polyline、polygon
  * @param {any} options.symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各{@link GraphicType}矢量数据的style参数。
  * @param {string} [options.symbol.styleField] 按 styleField 属性设置不同样式。
  * @param {any} [options.symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
- * @param {((...params: any[]) => any)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {((...params: any[]) => unknown)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数,还包括：
  * @param {string} [options.popupOptions.title] 固定的标题名称
  * @param {string} [options.popupOptions.titleField] 标题对应的属性字段名称
  * @param {string} [options.popupOptions.noTitle] 不显示标题
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数,还包括：
  * @param {string} [options.tooltipOptions.title] 固定的标题名称
  * @param {string} [options.tooltipOptions.titleField] 标题对应的属性字段名称
@@ -6752,32 +6757,32 @@ declare class GeoJsonLayer extends GraphicLayer {
         data?: any;
         crs?: string;
         chinaCRS?: ChinaCRS;
-        format?: ((...params: any[]) => any);
-        onCreateGraphic?: ((...params: any[]) => any);
-        filter?: ((...params: any[]) => any);
+        format?: ((...params: any[]) => unknown);
+        onCreateGraphic?: ((...params: any[]) => unknown);
+        filter?: ((...params: any[]) => unknown);
         mask?: boolean | any;
         graphicOptions?: any;
         queryParameters?: any;
         headers?: any;
-        symbol?: {
+        symbol?: ({
           type?: GraphicType | string;
           styleOptions: any;
           styleField?: string;
           styleFieldOptions?: any;
-          callback?: ((...params: any[]) => any);
-        } | any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+          callback?: ((...params: any[]) => unknown);
+        } | ((...params: any[]) => unknown)) & Record<string, any>;
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
-        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        } | Map.PopupOptions;
+        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
         tooltipOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
+        } | Map.TooltipOptions;
         contextmenuItems?: any;
         id?: string | number;
         pid?: string | number;
@@ -6802,7 +6807,7 @@ declare class GeoJsonLayer extends GraphicLayer {
         clear?: boolean;
         类参数?: any;
         通用参数?: any;
-      }): GeoJsonLayer | any;
+      } | any): GeoJsonLayer | any;
 }
 declare namespace GeoJsonLayer {
   /**
@@ -6923,7 +6928,7 @@ declare class GraticuleLayer extends L.Layer {
     customGrid(bounds: {
         row: number;
         col: number;
-      } | any): GraticuleLayer | any;
+      } | L.LatLngBounds | any): GraticuleLayer | any;
 }
 
 /**
@@ -7025,8 +7030,8 @@ declare class VectorGrid extends L.GridLayer {
  * @param {string} options.url PBF/矢量瓦片（VectorTile）服务URL地址
  * @param {string | string[]} [options.subdomains] URL模板中用于 {s} 占位符的子域。 如果此参数是单个字符串，则字符串中的每个字符都是一个子域。如果是 一个数组，数组中的每个元素都是一个子域。
  * @param {boolean} [options.interactive] 是否允许鼠标交互，比如触发单击事件
- * @param {((...params: any[]) => any) | any} [options.style] 样式设置，单图层传入样式对象或回调方法，多图层时传入图层名+对应的样式的键值对
- * @param {((...params: any[]) => any)} [options.filter] 筛选数据的回调方法
+ * @param {((...params: any[]) => unknown) | any} [options.style] 样式设置，单图层传入样式对象或回调方法，多图层时传入图层名+对应的样式的键值对
+ * @param {((...params: any[]) => unknown)} [options.filter] 筛选数据的回调方法
  * @param {boolean} [options.tms] 如果此值为true，反转切片Y轴的编号（对于TMS服务需将此项打开）
  * @param {string | number} [options.id] 图层id标识
  * @param {string | number} [options.pid] 图层父级的id，一般图层管理中使用
@@ -7039,8 +7044,8 @@ declare class PbfLayer extends VectorGrid {
         url: string;
         subdomains?: string | string[];
         interactive?: boolean;
-        style?: ((...params: any[]) => any) | any;
-        filter?: ((...params: any[]) => any);
+        style?: ((...params: any[]) => unknown) | any;
+        filter?: ((...params: any[]) => unknown);
         tms?: boolean;
         id?: string | number;
         pid?: string | number;
@@ -7051,23 +7056,23 @@ declare class PbfLayer extends VectorGrid {
     /**
      * 是否已添加到地图
      */
-    readonly isAdded: boolean;
+    readonly isAdded: boolean | any;
     /**
      * 对象的pid标识
      */
-    pid: string | number;
+    pid: string | number | any;
     /**
      * 对象的id标识
      */
-    id: string | number;
+    id: string | number | any;
     /**
      * 名称 标识
      */
-    name: string;
+    name: string | any;
     /**
      * 显示隐藏状态
      */
-    show: boolean;
+    show: boolean | any;
     setUrl(): void | any;
 }
 
@@ -7162,18 +7167,18 @@ declare class VirtualGrid extends L.Layer {
  * @param {L.LatLngBounds} [options.bounds] leaflet原生写法，同rectangle或bbox
  * @param {number} [options.cellSize] 网格中瓦片的宽度和高度。
  * @param {number} [options.maxFeatures] 每次请求的返回的最大矢量对象数量
- * @param {any | ((...params: any[]) => any)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
  * @param {GraphicType | string} [options.symbol.type] 标识数据类型，默认是根据数据生成 point、polyline、polygon
  * @param {any} options.symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各{@link GraphicType}矢量数据的style参数。
  * @param {string} [options.symbol.styleField] 按 styleField 属性设置不同样式。
  * @param {any} [options.symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
- * @param {((...params: any[]) => any)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {((...params: any[]) => unknown)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数,还包括：
  * @param {string} [options.popupOptions.title] 固定的标题名称
  * @param {string} [options.popupOptions.titleField] 标题对应的属性字段名称
  * @param {string} [options.popupOptions.noTitle] 不显示标题
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} [options.tooltip] 绑定的tooltip弹窗值，也可以bindTooltip方法绑定，参数与popup属性完全相同。
  * @param {Map.TooltipOptions} [options.tooltipOptions] tooltip弹窗时的配置参数,还包括：
  * @param {string} [options.tooltipOptions.title] 固定的标题名称
  * @param {string} [options.tooltipOptions.titleField] 标题对应的属性字段名称
@@ -7207,25 +7212,25 @@ declare class WfsLayer extends VirtualGrid {
         bounds?: L.LatLngBounds;
         cellSize?: number;
         maxFeatures?: number;
-        symbol?: {
+        symbol?: ({
           type?: GraphicType | string;
           styleOptions: any;
           styleField?: string;
           styleFieldOptions?: any;
-          callback?: ((...params: any[]) => any);
-        } | any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+          callback?: ((...params: any[]) => unknown);
+        } | ((...params: any[]) => unknown)) & Record<string, any>;
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
-        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        } | Map.PopupOptions;
+        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
         tooltipOptions?: {
           title?: string;
           titleField?: string;
           noTitle?: string;
-        };
+        } | Map.TooltipOptions;
         contextmenuItems?: any;
         id?: string | number;
         pid?: string | number;
@@ -7236,11 +7241,11 @@ declare class WfsLayer extends VirtualGrid {
     /**
      * 透明度
      */
-    opacity: number;
+    opacity: number | any;
     /**
      * 是否可以调整透明度
      */
-    readonly hasOpacity: boolean;
+    readonly hasOpacity: boolean | any;
     createCell(): void | any;
     cellEnter(): void | any;
     cellLeave(): void | any;
@@ -7250,18 +7255,18 @@ declare class WfsLayer extends VirtualGrid {
      * @param {number} opacity 透明度，取值范围 0-1
      * @returns {WfsLayer} 当前对象本身,可以链式调用
      */
-    setOpacity(opacity: number): WfsLayer | any;
+    setOpacity(opacity: number | any): WfsLayer | any;
     describeFeatureType(): void | any;
     bindGetFeature(): void | any;
     query(): void | any;
     loadFeatures(): void | any;
     /**
      * 遍历所有矢量数据并将其作为参数传递给回调函数
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {WfsLayer} 当前对象本身,可以链式调用
      */
-    eachGraphic(method: ((...params: any[]) => any), context?: any): WfsLayer | any;
+    eachGraphic(method: ((...params: any[]) => unknown) | any, context?: any): WfsLayer | any;
     setStyle(): void | any;
     setFeatureStyle(): void | any;
     addLayers(): void | any;
@@ -7276,7 +7281,7 @@ declare class WfsLayer extends VirtualGrid {
      * @param {number} id 矢量数据id
      * @returns {L.Layer} 矢量数据对象
      */
-    getGraphicById(id: number): L.Layer | any;
+    getGraphicById(id: number | any): L.Layer | any;
     /**
      * 将图层置于所有图层之下
      * @returns {WfsLayer} 当前对象本身,可以链式调用
@@ -7314,7 +7319,7 @@ declare class WfsLayer extends VirtualGrid {
         duration?: number;
         easeLinearity?: number;
         noMoveStart?: boolean;
-      }): WfsLayer | any;
+      } | any): WfsLayer | any;
 }
 
 /**
@@ -7351,11 +7356,11 @@ declare class GroupLayer extends L.LayerGroup {
     clearLayers(): GroupLayer | any;
     /**
      * 遍历当前的所有子图层
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {GroupLayer} 当前对象本身，可以链式调用
      */
-    eachLayer(method: ((...params: any[]) => any) | any, context?: any): GroupLayer | any;
+    eachLayer(method: ((...params: any[]) => unknown) | any, context?: any): GroupLayer | any;
     /**
      * 获取指定id的图层
      * @param {number} id 图层id
@@ -7392,11 +7397,11 @@ declare class GroupLayer extends L.LayerGroup {
     remove(): GroupLayer | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {GroupLayer} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): GroupLayer | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): GroupLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {GroupLayer} 当前对象本身，可以链式调用
@@ -7431,11 +7436,11 @@ declare class GroupLayer extends L.LayerGroup {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {GroupLayer} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): GroupLayer | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): GroupLayer | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {GroupLayer} 当前对象本身，可以链式调用
@@ -7471,19 +7476,19 @@ declare class GroupLayer extends L.LayerGroup {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -7496,11 +7501,11 @@ declare class GroupLayer extends L.LayerGroup {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -7577,10 +7582,10 @@ declare class GroupLayer extends L.LayerGroup {
     addLayer(childlayer: L.Layer | any): GroupLayer | any;
     /**
      * 移除图层
-     * @param {L.Layer | number} childlayer 移除的子图层 或 图层ID
+     * @param {L.Layer | string | number} childlayer 移除的子图层 或 图层业务ID（id）
      * @returns {GroupLayer} 当前对象本身，可以链式调用
      */
-    removeLayer(childlayer: L.Layer | number | any): GroupLayer | any;
+    removeLayer(childlayer: L.Layer | string | number | any): GroupLayer | any;
     getBounds(): void | any;
     /**
      * 定位地图至当前图层数据区域
@@ -7656,7 +7661,7 @@ groupLayer.on('add', function (event) {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -7667,7 +7672,7 @@ groupLayer.on('add', function (event) {
  * @param {boolean} [options.noWrap] 该层是否在子午线断面。 如果为true，GridLayer只能在低缩放级别显示一次。当地图CRS 不包围时，没有任何效果。 可以结合使用bounds 以防止在CRS限制之外请求瓦片。
  * @param {ChinaCRS} [options.chinaCRS] 标识瓦片的国内坐标系（用于自动纠偏或加偏），自动将瓦片转为map对应的chinaCRS类型坐标系。
  * @param {CRS} [options.crs] 瓦片服务的坐标系（如 CRS.EPSG3857/CRS.EPSG4326），用于 {scale} 模板与 4326/3857 重投影判断。
- * @param {string | ((...params: any[]) => any)} [options.customColor] 设置自定义颜色
+ * @param {string | ((...params: any[]) => unknown)} [options.customColor] 设置自定义颜色。开启时若未显式配置 crossOrigin 会自动启用（true），以便读取瓦片像素；显式配置的 false 或字符串保持不变。
  * @param {string | number} [options.id] 图层id标识
  * @param {string | number} [options.pid] 图层父级的id，一般图层管理中使用
  * @param {string} [options.name] 图层名称
@@ -7699,7 +7704,7 @@ declare class TileLayer extends L.TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -7710,7 +7715,7 @@ declare class TileLayer extends L.TileLayer {
         noWrap?: boolean;
         chinaCRS?: ChinaCRS;
         crs?: CRS;
-        customColor?: string | ((...params: any[]) => any);
+        customColor?: string | ((...params: any[]) => unknown);
         id?: string | number;
         pid?: string | number;
         name?: string;
@@ -7747,19 +7752,19 @@ declare class TileLayer extends L.TileLayer {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -7772,11 +7777,11 @@ declare class TileLayer extends L.TileLayer {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -7853,7 +7858,7 @@ declare class TileLayer extends L.TileLayer {
     /**
      * 设置自定义颜色
      */
-    customColor: string | ((...params: any[]) => any) | any;
+    customColor: string | ((...params: any[]) => unknown) | any;
     /**
      * 设置图层矩形边界
      * @param {L.LatLngBounds} bounds 矩形边界
@@ -7949,7 +7954,7 @@ tileLayer.on('load', function (event) {
  * @param {boolean} [options.tms] 如果此值为true，反转切片Y轴的编号（对于TMS服务需将此项打开）
  * @param {boolean} [options.zoomReverse] 如果设置为true，则URL网址中使用的缩放z数字将被颠倒（maxZoom - zoom而不是zoom）
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -7988,7 +7993,7 @@ declare class ArcGisCacheLayer extends TileLayer {
         tms?: boolean;
         zoomReverse?: boolean;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8029,7 +8034,7 @@ declare class ArcGisCacheLayer extends TileLayer {
  * @param {boolean} [options.tms] 如果此值为true，反转切片Y轴的编号（对于TMS服务需将此项打开）
  * @param {boolean} [options.zoomReverse] 如果设置为true，则URL网址中使用的缩放z数字将被颠倒（maxZoom - zoom而不是zoom）
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8067,7 +8072,7 @@ declare class ArcGisCompactLayer extends TileLayer {
         tms?: boolean;
         zoomReverse?: boolean;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8110,7 +8115,7 @@ declare class ArcGisCompactLayer extends TileLayer {
  * @param {boolean} [options.tms] 如果此值为true，反转切片Y轴的编号（对于TMS服务需将此项打开）
  * @param {boolean} [options.zoomReverse] 如果设置为true，则URL网址中使用的缩放z数字将被颠倒（maxZoom - zoom而不是zoom）
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8150,7 +8155,7 @@ declare class ArcGisLayer extends TileLayer {
         tms?: boolean;
         zoomReverse?: boolean;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8203,7 +8208,7 @@ declare class ArcGisLayer extends TileLayer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8224,7 +8229,7 @@ declare class BaiduLayer extends TileLayer {
         url?: string;
         subdomains?: string | string[];
         bigfont?: boolean;
-        style?: string | any;
+        style?: string & Record<string, any>;
         opacity?: number;
         minZoom?: number;
         maxZoom?: number;
@@ -8245,7 +8250,7 @@ declare class BaiduLayer extends TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8337,7 +8342,7 @@ declare class EmptyTileLayer extends L.Layer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8379,7 +8384,7 @@ declare class GaodeLayer extends TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8427,7 +8432,7 @@ declare class GaodeLayer extends TileLayer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8468,7 +8473,7 @@ declare class GoogleLayer extends TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8570,11 +8575,11 @@ declare class ImageLayer extends L.ImageOverlay {
     remove(): ImageLayer | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Popup} content Popup弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Popup} content Popup弹窗内容
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {ImageLayer} 当前对象本身，可以链式调用
      */
-    bindPopup(content: string | HTMLElement | ((...params: any[]) => any) | L.Popup | any, options?: Map.PopupOptions | any): ImageLayer | any;
+    bindPopup(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Popup | any, options?: Map.PopupOptions | any): ImageLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {ImageLayer} 当前对象本身，可以链式调用
@@ -8609,11 +8614,11 @@ declare class ImageLayer extends L.ImageOverlay {
     getPopup(): L.Popup | any;
     /**
      * 绑定Tooltip弹窗配置
-     * @param {string | HTMLElement | ((...params: any[]) => any) | L.Tooltip} content Tooltip弹窗内容
+     * @param {string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip} content Tooltip弹窗内容
      * @param {Map.TooltipOptions | any} [options] Tooltip弹窗参数
      * @returns {ImageLayer} 当前对象本身，可以链式调用
      */
-    bindTooltip(content: string | HTMLElement | ((...params: any[]) => any) | L.Tooltip | any, options?: Map.TooltipOptions | any): ImageLayer | any;
+    bindTooltip(content: string | HTMLElement | ((...params: any[]) => unknown) | L.Tooltip | any, options?: Map.TooltipOptions | any): ImageLayer | any;
     /**
      * 解除绑定Tooltip弹窗配置
      * @returns {ImageLayer} 当前对象本身，可以链式调用
@@ -8649,19 +8654,19 @@ declare class ImageLayer extends L.ImageOverlay {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -8674,11 +8679,11 @@ declare class ImageLayer extends L.ImageOverlay {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -8826,7 +8831,7 @@ declare class ImageRotatedLayer extends ImageLayer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8871,7 +8876,7 @@ declare class MapboxLayer extends TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -8913,7 +8918,7 @@ declare class MapboxLayer extends TileLayer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -8953,7 +8958,7 @@ declare class OsmLayer extends TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -9024,7 +9029,7 @@ declare class SmTileLayer extends TileLayer {
      * @param {number} zoom 缩放级别
      * @returns {number} 比例尺
      */
-    getScale(zoom: number): number | any;
+    getScale(zoom: number | any): number | any;
     /**
      * 通过行列号获取比例尺。
      * @param {any} coords 行列号
@@ -9048,7 +9053,7 @@ declare class SmTileLayer extends TileLayer {
  * @param {string | string[]} [options.subdomains] URL模板中用于 {s} 占位符的子域。 如果此参数是单个字符串，则字符串中的每个字符都是一个子域。如果是 一个数组，数组中的每个元素都是一个子域。
  * @param {string} options.layer WMTS请求的层名。
  * @param {string} [options.style] WMTS请求的样式名称。
- * @param {string} [options.tilematrixSet] 用于WMTS请求的TileMatrixSet的标识符。
+ * @param {string} [options.tileMatrixSet] 用于WMTS请求的TileMatrixSet的标识符（兼容 tileMatrixSetID 与旧写法 tilematrixSet）。
  * @param {string[]} [options.tileMatrixLabels] 用于WMTS请求的tilematrix，瓦片矩阵中用于WMTS请求的标识符列表，对应tilematrix参数，每个瓦片矩阵级别一个。
  * @param {string} [options.tilematrixBefore] 用于WMTS请求的tilematrix，当tileMatrixLabels是有规律的前缀+层级时，可以用tilematrixBefore配置前缀字符串即可。
  * @param {string} [options.format] 要从服务器检索的瓦片图像的MIME类型。
@@ -9070,7 +9075,7 @@ declare class SmTileLayer extends TileLayer {
  * @param {boolean} [options.tms] 如果此值为true，反转切片Y轴的编号（对于TMS服务需将此项打开）
  * @param {boolean} [options.zoomReverse] 如果设置为true，则URL网址中使用的缩放z数字将被颠倒（maxZoom - zoom而不是zoom）
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -9082,7 +9087,7 @@ declare class SmTileLayer extends TileLayer {
  * @param {ChinaCRS} [options.chinaCRS] 标识瓦片的国内坐标系（用于自动纠偏或加偏），自动将瓦片转为map对应的chinaCRS类型坐标系。
  * @param {string} [options.pickFeaturesUrl] enablePickFeatures为true时，用于单击查看矢量对象功能的对应wms服务url。
  * @param {any} [options.getFeatureInfoParameters] 在单击坐标处通过GetFeatureInfo请求接口时,传递给WMS服务器的附加参数。
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
  * @param {any} [highlight] 鼠标移单击后高亮对应的矢量对象的样式
  * @param {string | number} [options.id] 图层id标识
@@ -9096,8 +9101,8 @@ declare class WmtsLayer extends TileLayer {
         url: string;
         subdomains?: string | string[];
         layer: string;
-        style?: string | any;
-        tilematrixSet?: string;
+        style?: string & Record<string, any>;
+        tileMatrixSet?: string;
         tileMatrixLabels?: string[];
         tilematrixBefore?: string;
         format?: string;
@@ -9120,7 +9125,7 @@ declare class WmtsLayer extends TileLayer {
         tms?: boolean;
         zoomReverse?: boolean;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -9132,7 +9137,7 @@ declare class WmtsLayer extends TileLayer {
         chinaCRS?: ChinaCRS;
         pickFeaturesUrl?: string;
         getFeatureInfoParameters?: any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
         id?: string | number;
         pid?: string | number;
@@ -9145,11 +9150,11 @@ declare class WmtsLayer extends TileLayer {
     onRemove(): void | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | any | ((...params: any[]) => any)} fn Popup弹窗模板或回调方法
+     * @param {string | any | ((...params: any[]) => unknown)} fn Popup弹窗模板或回调方法
      * @param {Map.PopupOptions} [popupOptions] Popup弹窗参数
      * @returns {WmtsLayer} 当前对象本身，可以链式调用
      */
-    bindPopup(fn: string | any | ((...params: any[]) => any), popupOptions?: Map.PopupOptions): WmtsLayer | any;
+    bindPopup(fn: string | any | ((...params: any[]) => unknown), popupOptions?: Map.PopupOptions | any): WmtsLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {WmtsLayer} 当前对象本身，可以链式调用
@@ -9191,7 +9196,7 @@ declare class WmtsLayer extends TileLayer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -9231,7 +9236,7 @@ declare class TdtLayer extends WmtsLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -9281,7 +9286,7 @@ declare class TdtLayer extends WmtsLayer {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -9300,7 +9305,7 @@ declare class TdtLayer extends WmtsLayer {
 declare class TencentLayer extends TileLayer {
     constructor(options?: {
         layer?: string;
-        style?: string | any;
+        style?: string & Record<string, any>;
         url?: string;
         subdomains?: string | string[];
         opacity?: number;
@@ -9323,7 +9328,7 @@ declare class TencentLayer extends TileLayer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -9380,7 +9385,7 @@ declare class TencentLayer extends TileLayer {
  * @param {boolean} [options.updateWhenZooming] 默认情况下，平滑缩放动画（touch zoom 或flyTo()） 会在整个缩放级别更新网格图层。设置此选项false将仅在平滑动画结束时更新网格层。
  * @param {boolean} [options.noWrap] 该层是否在子午线断面。 如果为true，GridLayer只能在低缩放级别显示一次。当地图CRS 不包围时，没有任何效果。 可以结合使用bounds 以防止在CRS限制之外请求瓦片。
  * @param {ChinaCRS} [options.chinaCRS] 标识瓦片的国内坐标系（用于自动纠偏或加偏），自动将瓦片转为map对应的chinaCRS类型坐标系。
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
  * @param {string | number} [options.id] 图层id标识
  * @param {string | number} [options.pid] 图层父级的id，一般图层管理中使用
@@ -9427,7 +9432,7 @@ declare class WmsLayer extends L.TileLayer.WMS {
         updateWhenZooming?: boolean;
         noWrap?: boolean;
         chinaCRS?: ChinaCRS;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
         id?: string | number;
         pid?: string | number;
@@ -9487,19 +9492,19 @@ declare class WmsLayer extends L.TileLayer.WMS {
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -9512,11 +9517,11 @@ declare class WmsLayer extends L.TileLayer.WMS {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -9581,11 +9586,11 @@ declare class WmsLayer extends L.TileLayer.WMS {
     onRemove(): void | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {string | any | ((...params: any[]) => any)} fn Popup弹窗模板或回调方法
+     * @param {string | any | ((...params: any[]) => unknown)} fn Popup弹窗模板或回调方法
      * @param {Map.PopupOptions} [popupOptions] Popup弹窗参数
      * @returns {WmsLayer} 当前对象本身，可以链式调用
      */
-    bindPopup(fn: string | any | ((...params: any[]) => any), popupOptions?: Map.PopupOptions | any): WmsLayer | any;
+    bindPopup(fn: string | any | ((...params: any[]) => unknown), popupOptions?: Map.PopupOptions | any): WmsLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {WmsLayer} 当前对象本身，可以链式调用
@@ -9731,28 +9736,28 @@ declare class Map extends L.Map {
      * @param {any} [options] 参数对象，包括以下：
      * @param {boolean} [options.basemaps] 默认不比较及处理，true:返回所有basemps中配置图层，false：排除所有所有basemps中配置图层
      * @param {boolean} [options.layers] 默认不比较及处理，true:返回所有operationallayers中配置图层，false：排除所有operationallayers中配置图层
-     * @param {((...params: any[]) => any)} [options.filter] 筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+     * @param {((...params: any[]) => unknown)} [options.filter] 筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
      * @returns {L.Layer[]} 图层数组
      */
     getLayers(options?: {
         basemaps?: boolean;
         layers?: boolean;
-        filter?: ((...params: any[]) => any);
+        filter?: ((...params: any[]) => unknown);
       } | any): L.Layer[] | any;
     /**
      * 获取所有图层的配置信息，通常用于配置图层树
      * @param {any} [options] 参数对象，包括以下：
-     * @param {((...params: any[]) => any)} [options.filter] 筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
-     * @param {((...params: any[]) => any)} [options.forEach] 递归调用图层配置信息，可以对导出的图层数据进行格式化或转换键值操作
-     * @param {((...params: any[]) => any) | string} [options.autoGroup] 自动分组(string时指定属性进行分组，比如传 autoGroup:"type")，注意：如果map有group图层时，该参数无效。
+     * @param {((...params: any[]) => unknown)} [options.filter] 筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+     * @param {((...params: any[]) => unknown)} [options.forEach] 递归调用图层配置信息，可以对导出的图层数据进行格式化或转换键值操作
+     * @param {((...params: any[]) => unknown) | string} [options.autoGroup] 自动分组(string时指定属性进行分组，比如传 autoGroup:"type")，注意：如果map有group图层时，该参数无效。
      * @param {boolean} [options.basemaps] 默认不比较及处理，true:返回所有basemps中配置图层，false：排除所有所有basemps中配置图层[但已加到map的除外]
      * @param {boolean} [options.childs] 是否获取GroupLayer内的已经实例化的子图层（默认 false，内部固定传 childs:false）, 但没有加到map的图层不会去读取内部子图层
      * @returns {any} 返回值包括 { list: [id与pid关联的原始数组],  tree: [按children组织好的上下级树数组]}
      */
     getLayrsTree(options?: {
-        filter?: ((...params: any[]) => any);
-        forEach?: ((...params: any[]) => any);
-        autoGroup?: ((...params: any[]) => any) | string;
+        filter?: ((...params: any[]) => unknown);
+        forEach?: ((...params: any[]) => unknown);
+        autoGroup?: ((...params: any[]) => unknown) | string;
         basemaps?: boolean;
         childs?: boolean;
       } | any): any;
@@ -9844,11 +9849,11 @@ declare class Map extends L.Map {
     hasThing(thing: BaseThing | string | any): boolean | any;
     /**
      * 遍历每一个Thing对象并将其作为参数传递给回调函数
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {Map} 当前对象本身,可以链式调用
      */
-    eachThing(method: ((...params: any[]) => any) | any, context?: any): Map | any;
+    eachThing(method: ((...params: any[]) => unknown) | any, context?: any): Map | any;
     /**
      * 根据指定属性获取Thing对象
      * @param {string | number | boolean} attrValue 属性值
@@ -9920,7 +9925,7 @@ declare class Map extends L.Map {
      * @param {boolean} [options.noMoveStart] 如果true，平移不会movestart在启动时触发事件（内部用于平移惯性）。
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    flyToPoint(center: L.LatLng | any, options?: {
+    flyToPoint(center: L.LatLng & Record<string, any> | any, options?: {
         animate?: boolean;
         duration?: number;
         easeLinearity?: number;
@@ -9958,11 +9963,11 @@ declare class Map extends L.Map {
     destroy(): void | any;
     /**
      * 遍历地图的图层
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    eachLayer(method: ((...params: any[]) => any) | any, context?: any): Map | any;
+    eachLayer(method: ((...params: any[]) => unknown) | any, context?: any): Map | any;
     /**
      * 打开指定的Popup弹窗（如果之前有打开其他的，会自动关闭，确保只有一个）
      * @param {string | HTMLElement | L.Popup | any} content Popup弹窗内容
@@ -10002,7 +10007,7 @@ declare class Map extends L.Map {
      * @param {boolean} [options.noMoveStart] 如果true，平移不会movestart在启动时触发事件（内部用于平移惯性）。
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    setView(center: L.LatLng | any, zoom?: number | any, options?: {
+    setView(center: L.LatLng & Record<string, any> | any, zoom?: number | any, options?: {
         animate?: boolean;
         duration?: number;
         easeLinearity?: number;
@@ -10387,27 +10392,27 @@ declare class Map extends L.Map {
     getContainer(): HTMLElement | any;
     /**
      * 方便异步执行后续方法函数Fn。 当地图以视图（中心和缩放）初始化和至少一个层初始化时，或者当它已经初始化时， 立即运行给定的函数Fn，没有时会等初始化后执行函数Fn.
-     * @param {((...params: any[]) => any)} fn 方法函数
+     * @param {((...params: any[]) => unknown)} fn 方法函数
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {Map} 当前对象本身，可以链式调用
      */
-    whenReady(fn: ((...params: any[]) => any) | any, context?: any): Map | any;
+    whenReady(fn: ((...params: any[]) => unknown) | any, context?: any): Map | any;
     /**
      * 绑定指定类型事件监听器
      * @param {string | EventType | any} type 事件类型，当是Object时可以添加一组类型/侦听器对，例如 {click: onClick, mousemove: onMouseMove}
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    on(type: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    on(type: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    off(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    off(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 触发指定类型的事件。
      * @param {string | EventType} type 事件类型
@@ -10420,11 +10425,11 @@ declare class Map extends L.Map {
      * 绑定一次性执行的指定类型事件监听器
      * 与on类似，监听器只会被触发一次，然后被删除。
      * @param {string | EventType | any} [types] 事件类型，Object时删除一组类型/侦听器对。
-     * @param {((...params: any[]) => any)} [fn] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [fn] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {void} 无
      */
-    once(types?: string | EventType | any, fn?: ((...params: any[]) => any) | any, context?: any): void | any;
+    once(types?: string | EventType | any, fn?: ((...params: any[]) => unknown) | any, context?: any): void | any;
     /**
      * 是否有绑定指定的事件
      * @param {string | EventType} type 事件类型
@@ -10449,7 +10454,7 @@ declare namespace Map {
   /**
    * 地图参数
    */
-  type Options = any | {
+  type Options = ({
     zoom: number;
     templateValues?: any;
     minZoom?: number;
@@ -10457,7 +10462,7 @@ declare namespace Map {
     center: {
       lng: number;
       lat: number;
-    } | any;
+    } | L.LatLngExpression;
     extent?: {
       xmin: number;
       xmax: number;
@@ -10498,38 +10503,38 @@ declare namespace Map {
     preferCanvas?: boolean;
     copyright?: boolean;
     defaultContextMenu?: boolean;
-    contextmenuItems?: any[] | any;
+    contextmenuItems?: any[];
     control?: Map.controlOptions;
-    basemaps: Map.basemapOptions[] | any[];
+    basemaps?: Map.basemapOptions[] | any[];
     operationallayers?: Map.layerOptions[] | any[];
     layers?: L.Layer[] | any[];
-  };
+  }) & Record<string, unknown>;
   /**
    * 底图图层配置,只支持{@link TileLayer}等瓦片图层
    */
-  type basemapOptions = any | {
+  type basemapOptions = ({
     type: string;
     id?: string | number;
     pid?: string | number;
     name?: string;
     show?: boolean;
     [key: string]: any;
-  };
+  }) & Record<string, unknown>;
   /**
    * 可以叠加显示的图层配置
    */
-  type layerOptions = any | {
+  type layerOptions = ({
     type: string;
     id?: string | number;
     pid?: string | number;
     name?: string;
     show?: boolean;
     [key: string]: any;
-  };
+  }) & Record<string, unknown>;
   /**
    * 控件参数
    */
-  type controlOptions = any | {
+  type controlOptions = ({
     scale?: boolean | any;
     zoom?: {
       position?: string;
@@ -10552,14 +10557,14 @@ declare namespace Map {
         bottom?: string;
         left?: string;
         right?: string;
-      } | any;
+      };
     };
     toolBar?: {
       position?: string;
       item?: string[];
       noLocPoint?: boolean;
     };
-  };
+  }) & Record<string, unknown>;
   /**
    * Map支持的{@link EventType}事件类型，也支持传字符串值
    * @example //绑定监听事件
@@ -10605,7 +10610,7 @@ map.on(mars2d.EventType.click, function (event) {
   /**
    * Popup弹窗的构造参数
    */
-  type PopupOptions = any | {
+  type PopupOptions = {
     maxWidth?: number;
     minWidth?: number;
     maxHeight?: number;
@@ -10620,11 +10625,11 @@ map.on(mars2d.EventType.click, function (event) {
     className?: string;
     offset?: L.Point;
     pane?: string;
-  };
+  } & Record<string, unknown>;
   /**
    * Tooltip弹窗的构造参数
    */
-  type TooltipOptions = any | {
+  type TooltipOptions = {
     pane?: string;
     offset?: L.Point;
     direction?: string;
@@ -10633,7 +10638,7 @@ map.on(mars2d.EventType.click, function (event) {
     interactive?: boolean;
     opacity?: number;
     className?: string;
-  };
+  } & Record<string, unknown>;
 }
 
 /**
@@ -10685,40 +10690,40 @@ declare class EchartsLayer extends L.Layer {
     /**
      * 绑定事件处理函数,
      * @param {string | any} [eventName] 事件名称，全小写，例如'click'，'mousemove', 'legendselected' ,可以参考[echarts官网说明]{@link https://echarts.apache.org/zh/api.html#echartsInstance.on}
-     * @param {((...params: any[]) => any)} [callback] 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} [callback] 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {EchartsLayer} 当前对象本身,可以链式调用
      */
-    on(eventName?: string | any, callback?: ((...params: any[]) => any) | any, context?: any): EchartsLayer | any;
+    on(eventName?: string | any, callback?: ((...params: any[]) => unknown) | any, context?: any): EchartsLayer | any;
     /**
      * 带条件的绑定事件处理函数
      * @param {string} eventName 事件名称，全小写，例如'click'，'mousemove', 'legendselected'
      * @param {string | any} query 可选的过滤条件，能够只在指定的组件或者元素上进行响应。可以参考[echarts官网说明]{@link https://echarts.apache.org/zh/api.html#echartsInstance.on}
-     * @param {((...params: any[]) => any)} callback 绑定的监听器回调方法
+     * @param {((...params: any[]) => unknown)} callback 绑定的监听器回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)
      * @returns {EchartsLayer} 当前对象本身,可以链式调用
      */
-    onByQuery(eventName: string | any, query: string | any, callback: ((...params: any[]) => any) | any, context?: any): EchartsLayer | any;
+    onByQuery(eventName: string | any, query: string | any, callback: ((...params: any[]) => unknown) | any, context?: any): EchartsLayer | any;
     /**
      * 解除绑定指定类型事件监听器
      * @param {string | any} [eventName] 事件名称，全小写，例如'click'，'mousemove', 'legendselected'
-     * @param {((...params: any[]) => any)} [callback] 绑定的监听器回调方法,未传值时解绑所有指定类型对应事件
+     * @param {((...params: any[]) => unknown)} [callback] 绑定的监听器回调方法,未传值时解绑所有指定类型对应事件
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {EchartsLayer} 当前对象本身,可以链式调用
      */
-    off(eventName?: string | any, callback?: ((...params: any[]) => any) | any, context?: any): EchartsLayer | any;
+    off(eventName?: string | any, callback?: ((...params: any[]) => unknown) | any, context?: any): EchartsLayer | any;
 }
 declare namespace EchartsLayer {
   /**
    * Echarts图层参数
    */
-  type Options = any | {
+  type Options = ({
     Echarts本身?: any;
     id?: string | number;
     pid?: string | number;
     name?: string;
     pane?: string;
-  };
+  }) & Record<string, unknown>;
 }
 
 /**
@@ -10739,7 +10744,7 @@ declare namespace EchartsLayer {
  * @param {string} [options.proxy] 代理服务URL
  * @param {boolean} [options.useCors] 如果此服务在发出 GET 请求时应使用 CORS。
  * @param {number} [options.zIndex] 用于图层间排序
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
  * @param {any} [options.highlight] 鼠标单击后高亮对应矢量对象的样式（实现从 options.highlight 读取；原 JSDoc 写成独立参数导致 d.ts 位置错误）
  * @param {string} [options.identifyGeometryFormat] 点选坐标格式，设为 "xy" 时使用逗号分隔的经度和纬度。
@@ -10764,7 +10769,7 @@ declare class ArcGisDynamicLayer extends L.Layer {
         proxy?: string;
         useCors?: boolean;
         zIndex?: number;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
         highlight?: any;
         identifyGeometryFormat?: string;
@@ -10785,7 +10790,7 @@ declare class ArcGisDynamicLayer extends L.Layer {
     bringToFront(): ArcGisDynamicLayer | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {((...params: any[]) => any)} content Popup弹窗回调方法
+     * @param {((...params: any[]) => unknown)} content Popup弹窗回调方法
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {ArcGisDynamicLayer} 当前对象本身，可以链式调用
      * @example dynamicMapLayer.bindPopup(function(err, featureCollection, response){
@@ -10793,7 +10798,7 @@ declare class ArcGisDynamicLayer extends L.Layer {
     return (count) ? count + ' features' : false;
 });
      */
-    bindPopup(content: ((...params: any[]) => any) | any, options?: Map.PopupOptions | any): ArcGisDynamicLayer | any;
+    bindPopup(content: ((...params: any[]) => unknown) | any, options?: Map.PopupOptions | any): ArcGisDynamicLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {ArcGisDynamicLayer} 当前对象本身，可以链式调用
@@ -10834,17 +10839,17 @@ declare class ArcGisDynamicLayer extends L.Layer {
     setDynamicLayers(dynamicLayers: any[] | any): ArcGisDynamicLayer | any;
     /**
      * 请求有关此要素图层的元数据。将使用error和调用回调metadata。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisDynamicLayer} 当前对象本身，可以链式调用
      * @example dynamicMapLayer.metadata(function(error, metadata){
   console.log(metadata);
 });
      */
-    metadata(callback: ((...params: any[]) => any) | any, context?: any): ArcGisDynamicLayer | any;
+    metadata(callback: ((...params: any[]) => unknown) | any, context?: any): ArcGisDynamicLayer | any;
     /**
      * 返回一个IdentifyFeatures新对象，可用于识别该图层上的要素。您的回调函数将传递一个带有结果或错误的GeoJSON。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {any} [L.esri.services.IdentifyFeatures对象]{@link http://esri.github.io/esri-leaflet/api-reference/tasks/identify-features.html}
      * @example dynamicMapLayer.identify()
@@ -10853,10 +10858,10 @@ declare class ArcGisDynamicLayer extends L.Layer {
     console.log(featureCollection);
   });
      */
-    identify(callback: ((...params: any[]) => any) | any, context?: any): any;
+    identify(callback: ((...params: any[]) => unknown) | any, context?: any): any;
     /**
      * 返回IdentifyFeatures可用于查找特征的新对象。您的回调函数将传递一个带有结果或错误的GeoJSON。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {any} [L.esri.Find对象]{@link http://esri.github.io/esri-leaflet//api-reference/tasks/find.html}
      * @example dynamicMapLayer.find()
@@ -10866,10 +10871,10 @@ declare class ArcGisDynamicLayer extends L.Layer {
     console.log(featureCollection);
   });
      */
-    find(callback: ((...params: any[]) => any) | any, context?: any): any;
+    find(callback: ((...params: any[]) => unknown) | any, context?: any): any;
     /**
      * 返回L.esri.Query可用于查询此服务的新对象。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {any} [L.esri.Query对象]{@link http://esri.github.io/esri-leaflet/api-reference/tasks/query.html}
      * @example mapService.query()
@@ -10879,7 +10884,7 @@ declare class ArcGisDynamicLayer extends L.Layer {
     console.log(featureCollection);
   });
      */
-    query(callback: ((...params: any[]) => any) | any, context?: any): any;
+    query(callback: ((...params: any[]) => unknown) | any, context?: any): any;
     /**
      * 是否已添加到地图
      */
@@ -10942,14 +10947,14 @@ tileLayer.on('load', function (event) {
  * @param {string} [options.token] 如果您在服务需要传递令牌，它将包含在对服务的所有请求中。
  * @param {string} [options.proxy] 代理服务URL
  * @param {boolean} [options.useCors] 如果此服务在发出 GET 请求时应使用 CORS。
- * @param {((...params: any[]) => any)} [options.onEachFeature] 提供了一个机会来内省图层中的各个 GeoJSON 功能。
- * @param {any | ((...params: any[]) => any)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
+ * @param {((...params: any[]) => unknown)} [options.onEachFeature] 提供了一个机会来内省图层中的各个 GeoJSON 功能。
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 矢量数据的style样式,为Function时是完全自定义的回调处理 symbol(attr, style, feature)
  * @param {GraphicType | string} [options.symbol.type] 标识数据类型，默认是根据数据生成 point、polyline、polygon
  * @param {any} options.symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各{@link GraphicType}矢量数据的style参数。
  * @param {string} [options.symbol.styleField] 按 styleField 属性设置不同样式。
  * @param {any} [options.symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
- * @param {((...params: any[]) => any)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
+ * @param {((...params: any[]) => unknown)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 绑定的popup弹窗值，也可以bindPopup方法绑定，支持：'all'、数组、字符串模板
  * @param {Map.PopupOptions} [options.popupOptions] popup弹窗时的配置参数
  * @param {string | number} [options.id] 图层id标识
  * @param {string | number} [options.pid] 图层父级的id，一般图层管理中使用
@@ -10965,15 +10970,15 @@ declare class ArcGisFeatureLayer extends L.Layer {
         token?: string;
         proxy?: string;
         useCors?: boolean;
-        onEachFeature?: ((...params: any[]) => any);
-        symbol?: {
+        onEachFeature?: ((...params: any[]) => unknown);
+        symbol?: ({
           type?: GraphicType | string;
           styleOptions: any;
           styleField?: string;
           styleFieldOptions?: any;
-          callback?: ((...params: any[]) => any);
-        } | any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
+          callback?: ((...params: any[]) => unknown);
+        } | ((...params: any[]) => unknown)) & Record<string, any>;
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
         popupOptions?: Map.PopupOptions;
         id?: string | number;
         pid?: string | number;
@@ -10988,24 +10993,24 @@ declare class ArcGisFeatureLayer extends L.Layer {
     /**
      * 设置新where选项并刷新图层以反映新where过滤器。
      * @param {string} where where设置
-     * @param {((...params: any[]) => any)} [callback] 回调方法
+     * @param {((...params: any[]) => unknown)} [callback] 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身，可以链式调用
      */
-    setWhere(where: string | any, callback?: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    setWhere(where: string | any, callback?: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 请求有关此要素图层的元数据。将使用error和调用回调metadata。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身，可以链式调用
      * @example featureLayer.metadata(function(error, metadata){
   console.log(metadata);
 });
      */
-    metadata(callback: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    metadata(callback: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 返回L.esri.Query可用于查询此服务的新对象。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {any} [L.esri.Query对象]{@link http://esri.github.io/esri-leaflet/api-reference/tasks/query.html}
      * @example featureLayer.query()
@@ -11015,7 +11020,7 @@ declare class ArcGisFeatureLayer extends L.Layer {
     console.log(featureCollection);
   });
      */
-    query(callback: ((...params: any[]) => any) | any, context?: any): any;
+    query(callback: ((...params: any[]) => unknown) | any, context?: any): any;
     /**
      * 向要素图层添加新要素。如果创建成功，这也会将该功能添加到地图中。
      * <ul>
@@ -11023,11 +11028,11 @@ declare class ArcGisFeatureLayer extends L.Layer {
      * <li>需要Create在服务上启用该功能。您可以通过在功能下检查服务的元数据来检查创建是否存在。</li>
      * </ul>
      * @param {any} feature GeoJSON Feature对象
-     * @param {((...params: any[]) => any)} [callback] 回调方法
+     * @param {((...params: any[]) => unknown)} [callback] 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身，可以链式调用
      */
-    addFeature(feature: any, callback?: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    addFeature(feature: any, callback?: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 更新要素图层上提供的要素。这也会更新地图上的要素。
      * <ul>
@@ -11035,11 +11040,11 @@ declare class ArcGisFeatureLayer extends L.Layer {
      * <li>需要Create在服务上启用该功能。您可以通过在功能下检查服务的元数据来检查创建是否存在。</li>
      * </ul>
      * @param {any} feature GeoJSON Feature对象
-     * @param {((...params: any[]) => any)} [callback] 回调方法
+     * @param {((...params: any[]) => unknown)} [callback] 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身，可以链式调用
      */
-    updateFeature(feature: any, callback?: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    updateFeature(feature: any, callback?: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 从要素图层中删除具有提供的 id 的要素。如果该要素存在，这也会从地图中删除该要素。
      * <ul>
@@ -11047,11 +11052,11 @@ declare class ArcGisFeatureLayer extends L.Layer {
      * <li>需要Create在服务上启用该功能。您可以通过在功能下检查服务的元数据来检查创建是否存在。</li>
      * </ul>
      * @param {string | number} id 要素的 id
-     * @param {((...params: any[]) => any)} [callback] 回调方法
+     * @param {((...params: any[]) => unknown)} [callback] 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身，可以链式调用
      */
-    deleteFeature(id: string | number | any, callback?: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    deleteFeature(id: string | number | any, callback?: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 从要素层中删除具有提供的 id 的要素数组。这也会从地图中删除特征（如果存在）。
      * <ul>
@@ -11059,11 +11064,11 @@ declare class ArcGisFeatureLayer extends L.Layer {
      * <li>需要Create在服务上启用该功能。您可以通过在功能下检查服务的元数据来检查创建是否存在。</li>
      * </ul>
      * @param {string[] | number[]} ids 要素的id数组
-     * @param {((...params: any[]) => any)} [callback] 回调方法
+     * @param {((...params: any[]) => unknown)} [callback] 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身，可以链式调用
      */
-    deleteFeatures(ids: string[] | number[] | any, callback?: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    deleteFeatures(ids: string[] | number[] | any, callback?: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 从要素层使用提供的 id 重绘要素。
      * @param {string | number} id 要素的 id
@@ -11118,7 +11123,7 @@ declare class ArcGisFeatureLayer extends L.Layer {
     createNewLayer(): void | any;
     /**
      * 遍历所有矢量数据并将其作为参数传递给回调函数
-     * @param {((...params: any[]) => any)} method 回调方法
+     * @param {((...params: any[]) => unknown)} method 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisFeatureLayer} 当前对象本身,可以链式调用
      * @example fl.on('load', function  () {
@@ -11127,7 +11132,7 @@ declare class ArcGisFeatureLayer extends L.Layer {
   });
 }
      */
-    eachGraphic(method: ((...params: any[]) => any) | any, context?: any): ArcGisFeatureLayer | any;
+    eachGraphic(method: ((...params: any[]) => unknown) | any, context?: any): ArcGisFeatureLayer | any;
     /**
      * 根据Feature 的 id取矢量数据对象
      * @param {string | number} id Feature 的 id
@@ -11256,7 +11261,7 @@ declare class ArcGisImageLayer extends L.Layer {
     bringToFront(): ArcGisImageLayer | any;
     /**
      * 绑定Popup弹窗配置
-     * @param {((...params: any[]) => any)} content Popup弹窗回调方法
+     * @param {((...params: any[]) => unknown)} content Popup弹窗回调方法
      * @param {Map.PopupOptions | any} [options] Popup弹窗参数
      * @returns {ArcGisImageLayer} 当前对象本身，可以链式调用
      * @example imageMapLayer.bindPopup(function(err, identifyResults, response){
@@ -11264,7 +11269,7 @@ declare class ArcGisImageLayer extends L.Layer {
     return (value) ? 'Pixel value: ' + value : false;
   });
      */
-    bindPopup(content: ((...params: any[]) => any) | any, options?: Map.PopupOptions | any): ArcGisImageLayer | any;
+    bindPopup(content: ((...params: any[]) => unknown) | any, options?: Map.PopupOptions | any): ArcGisImageLayer | any;
     /**
      * 解除绑定Popup弹窗配置
      * @returns {ArcGisImageLayer} 当前对象本身，可以链式调用
@@ -11306,17 +11311,17 @@ declare class ArcGisImageLayer extends L.Layer {
     setPixelType(pixelType: string | any): ArcGisImageLayer | any;
     /**
      * 请求有关此要素图层的元数据。将使用error和调用回调metadata。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisImageLayer} 当前对象本身，可以链式调用
      * @example featureLayer.metadata(function(error, metadata){
   console.log(metadata);
 });
      */
-    metadata(callback: ((...params: any[]) => any) | any, context?: any): ArcGisImageLayer | any;
+    metadata(callback: ((...params: any[]) => unknown) | any, context?: any): ArcGisImageLayer | any;
     /**
      * 返回L.esri.Query可用于查询此服务的新对象。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {any} [L.esri.Query对象]{@link http://esri.github.io/esri-leaflet/api-reference/tasks/query.html}
      * @example imageService.query()
@@ -11325,7 +11330,7 @@ declare class ArcGisImageLayer extends L.Layer {
     console.log(featureCollection);
 });
      */
-    query(callback: ((...params: any[]) => any) | any, context?: any): any;
+    query(callback: ((...params: any[]) => unknown) | any, context?: any): any;
     /**
      * 返回图层的当前渲染规则。
      * @returns {any} 当前渲染规则
@@ -11439,7 +11444,7 @@ tileLayer.on('load', function (event) {
  * @param {number} [options.xOffset] 对URL中地图的缩放级别x值加上xOffset值
  * @param {number} [options.yOffset] 对URL中地图的缩放级别y值加上yOffset值
  * @param {number} [options.zOffset] 对URL中地图的缩放级别z值加上zOffset值
- * @param {((...params: any[]) => any)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
+ * @param {((...params: any[]) => unknown)} [options.customTags] 自定义对瓦片请求参数处理 ，比如：customTags:function(data, original){data.z+=1;}
  * @param {number | L.Point} [options.tileSize] 网格中瓦片的宽度和高度。如果宽度和高度相等，则使用数字，否则L.point(width, height)。
  * @param {string} [options.className] 要分配给瓦片图层的自定义类名称
  * @param {number} [options.keepBuffer] 当平移地图时，在卸载它们之前，先保留许多行和列的数据块。
@@ -11474,7 +11479,7 @@ declare class ArcGisTileLayer extends L.Layer {
         xOffset?: number;
         yOffset?: number;
         zOffset?: number;
-        customTags?: ((...params: any[]) => any);
+        customTags?: ((...params: any[]) => unknown);
         tileSize?: number | L.Point;
         className?: string;
         keepBuffer?: number;
@@ -11491,17 +11496,17 @@ declare class ArcGisTileLayer extends L.Layer {
       });
     /**
      * 请求有关此要素图层的元数据。将使用error和调用回调metadata。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {ArcGisTileLayer} 当前对象本身，可以链式调用
      * @example dynamicMapLayer.metadata(function(error, metadata){
   console.log(metadata);
 });
      */
-    metadata(callback: ((...params: any[]) => any) | any, context?: any): ArcGisTileLayer | any;
+    metadata(callback: ((...params: any[]) => unknown) | any, context?: any): ArcGisTileLayer | any;
     /**
      * 返回一个IdentifyFeatures新对象，可用于识别该图层上的要素。您的回调函数将传递一个带有结果或错误的GeoJSON。
-     * @param {((...params: any[]) => any)} callback 回调方法
+     * @param {((...params: any[]) => unknown)} callback 回调方法
      * @param {any} [context] 侦听器的上下文(this关键字将指向的对象)。
      * @returns {any} [L.esri.services.IdentifyFeatures对象]{@link http://esri.github.io/esri-leaflet/api-reference/tasks/identify-features.html}
      * @example dynamicMapLayer.identify()
@@ -11510,7 +11515,7 @@ declare class ArcGisTileLayer extends L.Layer {
     console.log(featureCollection);
   });
      */
-    identify(callback: ((...params: any[]) => any) | any, context?: any): any;
+    identify(callback: ((...params: any[]) => unknown) | any, context?: any): any;
     /**
      * 将图层添加到地图
      * @param {Map} map 地图对象
@@ -11717,10 +11722,10 @@ declare class BaseQueryRoute {
  * @param {string | number} [options.id] 赋予给layer图层，图层id标识
  * @param {string | number} [options.pid] 赋予给layer图层，图层父级的id，一般图层管理中使用
  * @param {string} [options.name] 赋予给layer图层，图层名称
- * @param {any | ((...params: any[]) => any)} [options.symbol] 赋予给layer图层，图层矢量数据的style样式，参考{@link GeoJsonLayer}
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 赋予给layer图层，图层矢量数据的style样式，参考{@link GeoJsonLayer}
  * @param {any} [options.graphicOptions] 赋予给layer图层，图层默认的graphic的构造参数，参考{@link GeoJsonLayer}
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 赋予给layer图层，图层绑定的popup弹窗值，参考{@link GeoJsonLayer}
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} [options.tooltip] 赋予给layer图层，图层绑定的tooltip弹窗值，参考{@link GeoJsonLayer}
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 赋予给layer图层，图层绑定的popup弹窗值，参考{@link GeoJsonLayer}
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} [options.tooltip] 赋予给layer图层，图层绑定的tooltip弹窗值，参考{@link GeoJsonLayer}
  */
 declare class QueryArcServer extends BaseClass {
     constructor(options?: {
@@ -11731,10 +11736,10 @@ declare class QueryArcServer extends BaseClass {
         id?: string | number;
         pid?: string | number;
         name?: string;
-        symbol?: any | ((...params: any[]) => any);
+        symbol?: any | ((...params: any[]) => unknown);
         graphicOptions?: any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
-        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
+        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
       });
     /**
      * ArcGIS服务地址
@@ -11764,23 +11769,23 @@ declare class QueryArcServer extends BaseClass {
      * 首页，查看第1页数据
      * @returns {void} 无
      */
-    showFirstPage(): void | any;
+    showFirstPage(): void;
     /**
      * 上一页
      * @returns {void} 无
      */
-    showPretPage(): void | any;
+    showPretPage(): void;
     /**
      * 下一页
      * @returns {void} 无
      */
-    showNextPage(): void | any;
+    showNextPage(): void;
     /**
      * 跳转到指定页
      * @param {number} pageIndex 指定页
      * @returns {void} 无
      */
-    showPage(pageIndex: number): void | any;
+    showPage(pageIndex: number): void;
     /**
      * 按指定类别自动查询
      * @param {any} queryOptions 查询参数
@@ -11790,8 +11795,8 @@ declare class QueryArcServer extends BaseClass {
      * @param {string} [queryOptions.where] 自定义的检索条件，与text二选一
      * @param {Rectangle | Polygon | Circle | any} [queryOptions.graphic] 限定的搜索区域
      * @param {boolean} [queryOptions.page] 是否分页查询,false时不分页，一次性查询返回
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {QueryArcServer} 当前查询实例；异步结果通过 success 或 error 回调返回。
      */
     query(queryOptions?: {
@@ -11801,17 +11806,17 @@ declare class QueryArcServer extends BaseClass {
         where?: string;
         graphic?: Rectangle | Polygon | Circle | any;
         page?: boolean;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): QueryArcServer | any;
-    processFeatureCollection(): void | any;
-    geoJsonLayer_onLoadHandler(): void | any;
-    geoJsonLayer_onClickHandler(): void | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): QueryArcServer;
+    processFeatureCollection(): void;
+    geoJsonLayer_onLoadHandler(): void;
+    geoJsonLayer_onClickHandler(): void;
     /**
      * 清除
      * @returns {void} 无
      */
-    clear(): void | any;
+    clear(): void;
 }
 declare namespace QueryArcServer {
   /**
@@ -11838,10 +11843,10 @@ layer.on(mars2d.EventType.load, function (event) {
  * @param {string | number} [options.id] 赋予给layer图层，图层id标识
  * @param {string | number} [options.pid] 赋予给layer图层，图层父级的id，一般图层管理中使用
  * @param {string} [options.name] 赋予给layer图层，图层名称
- * @param {any | ((...params: any[]) => any)} [options.symbol] 赋予给layer图层，图层矢量数据的style样式，参考{@link GeoJsonLayer}
+ * @param {any | ((...params: any[]) => unknown)} [options.symbol] 赋予给layer图层，图层矢量数据的style样式，参考{@link GeoJsonLayer}
  * @param {any} [options.graphicOptions] 赋予给layer图层，图层默认的graphic的构造参数，参考{@link GeoJsonLayer}
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any)} [options.popup] 赋予给layer图层，图层绑定的popup弹窗值，参考{@link GeoJsonLayer}
- * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} [options.tooltip] 赋予给layer图层，图层绑定的tooltip弹窗值，参考{@link GeoJsonLayer}
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown)} [options.popup] 赋予给layer图层，图层绑定的popup弹窗值，参考{@link GeoJsonLayer}
+ * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} [options.tooltip] 赋予给layer图层，图层绑定的tooltip弹窗值，参考{@link GeoJsonLayer}
  */
 declare class QueryGeoServer extends BaseClass {
     constructor(options?: {
@@ -11851,10 +11856,10 @@ declare class QueryGeoServer extends BaseClass {
         id?: string | number;
         pid?: string | number;
         name?: string;
-        symbol?: any | ((...params: any[]) => any);
+        symbol?: any | ((...params: any[]) => unknown);
         graphicOptions?: any;
-        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any);
-        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        popup?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown);
+        tooltip?: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
       });
     /**
      * 用于显示查询结果的GeoJsonLayer图层，图层参数在当前类构造方法中传入
@@ -11868,12 +11873,13 @@ declare class QueryGeoServer extends BaseClass {
      * @param {boolean} [queryOptions.like] 检索关键字时，是否模糊匹配，false时精确查询
      * @param {Rectangle | Polygon | Circle | any} [queryOptions.graphic] 限定的搜索区域
      * @param {string} [queryOptions.geometryName] 限定的搜索区域时，对应的geometry字段名称
-     * @param {number} [queryOptions.maxFeatures] 返回结果最大数量
+     * @param {number} [queryOptions.maxFeatures] 返回结果最大数量；WFS 2.x 下按 count 参数发送
      * @param {string} [queryOptions.sortBy] 排序的属性名称，默认升序，降序时+D
+     * @param {string} [queryOptions.version] WFS 版本；2.x 使用 typeNames/count，1.x 使用 typeName/maxFeatures
      * @param {any} [queryOptions.更多参数] WFS服务支持的其他参数，均支持
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
-     * @returns {QueryGeoServer} 当前查询实例；异步结果通过 success 或 error 回调返回。
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
+     * @returns {QueryGeoServer} 当前查询实例；异步结果通过 success 或 error 回调返回。网络/HTTP 错误及服务端异常响应进入 error，不会当作 0 条成功。
      */
     query(queryOptions?: {
         text?: string;
@@ -11883,22 +11889,24 @@ declare class QueryGeoServer extends BaseClass {
         geometryName?: string;
         maxFeatures?: number;
         sortBy?: string;
+        version?: string;
         [key: string]: any;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): QueryGeoServer | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): QueryGeoServer;
     /**
      * 查询服务，基于cql_filter条件
      * @param {any} queryOptions 查询参数
      * @param {string} [queryOptions.cql_filter] 筛选服务数据的 CQL 语句，默认 "1=1"{@link https://docs.geoserver.org/2.12.2/user/services/wfs/vendor.html#wfs-vendor-parameters}
      * @param {Rectangle | Polygon | Circle | any} [queryOptions.graphic] 限定的搜索区域,自动转换后加入到cql_filter中，也可以外部自行处理
      * @param {string} [queryOptions.geometryName] 限定的搜索区域时，对应的geometry字段名称
-     * @param {number} [queryOptions.maxFeatures] 返回结果最大数量
+     * @param {number} [queryOptions.maxFeatures] 返回结果最大数量；WFS 2.x 下按 count 参数发送
      * @param {string} [queryOptions.sortBy] 排序的属性名称，默认升序，降序时+D
+     * @param {string} [queryOptions.version] WFS 版本；2.x 使用 typeNames/count，1.x 使用 typeName/maxFeatures
      * @param {any} [queryOptions.更多参数] WFS服务支持的其他参数，均支持
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
-     * @returns {QueryGeoServer} 当前查询实例；异步结果通过 success 或 error 回调返回。
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
+     * @returns {QueryGeoServer} 当前查询实例；异步结果通过 success 或 error 回调返回。网络/HTTP 错误及服务端异常响应进入 error，不会当作 0 条成功。
      */
     queryBySql(queryOptions?: {
         cql_filter?: string;
@@ -11906,18 +11914,19 @@ declare class QueryGeoServer extends BaseClass {
         geometryName?: string;
         maxFeatures?: number;
         sortBy?: string;
+        version?: string;
         [key: string]: any;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): QueryGeoServer | any;
-    processFeatureCollection(): void | any;
-    geoJsonLayer_onLoadHandler(): void | any;
-    geoJsonLayer_onClickHandler(): void | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): QueryGeoServer;
+    processFeatureCollection(): void;
+    geoJsonLayer_onLoadHandler(): void;
+    geoJsonLayer_onClickHandler(): void;
     /**
      * 清除
      * @returns {void} 无
      */
-    clear(): void | any;
+    clear(): void;
 }
 
 /**
@@ -11940,20 +11949,20 @@ declare class QueryPOI {
      * @param {any} options 与类的构造方法参数相同
      * @returns {void}
      */
-    setOptions(options: any): void | any;
+    setOptions(options: any): void;
     /**
      * 根据经纬度坐标获取地址，逆地理编码
      * @param {any} queryOptions 查询参数
      * @param {L.LatLng} [queryOptions.location] 经纬度坐标
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     getAddress(queryOptions?: {
         location?: L.LatLng;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 搜索提示
      * @param {any} queryOptions 查询参数
@@ -11963,8 +11972,8 @@ declare class QueryPOI {
      * @param {boolean} [queryOptions.citylimit] 取值为"true"，仅返回city中指定城市检索结果（传 city 时实现会先置为 true，可用该参数显式覆盖）
      * @param {string} [queryOptions.level] TdtPOI时，查询的级别,1-18级
      * @param {any} [queryOptions.extent] TdtPOI时，查询的地图范围: { xmin: 70,  xmax: 140,  ymin: 0,  ymax: 55 } ，可以传入extent: map.getExtent()
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     autoTip(queryOptions?: {
@@ -11974,22 +11983,22 @@ declare class QueryPOI {
         citylimit?: boolean;
         level?: string;
         extent?: any;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 根据ID获取POI点详情
      * @param {any} queryOptions 查询参数
      * @param {string} queryOptions.id AOI唯一标识， 最多可以传入1个id，传入目标区域的poiid即可
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     detail(queryOptions?: {
         id: string;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 搜索
      * @param {any} queryOptions 查询参数
@@ -12001,8 +12010,8 @@ declare class QueryPOI {
      * @param {any} [queryOptions.extent] TdtPOI时，查询的地图范围: { xmin: 70,  xmax: 140,  ymin: 0,  ymax: 55 } ，可以传入extent: map.getExtent()
      * @param {number} [queryOptions.page] 分页页码，默认为0, 0代表第一页，1代表第二页，以此类推。常与 count 搭配使用，仅当返回结果为poi时可以翻页。
      * @param {number} [queryOptions.count] 单次召回POI数量，默认为10条记录，最大返回20条。多关键字检索时，返回的记录数为关键字个数*count。多关键词检索时，单页返回总数=关键词数量*count
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     query(queryOptions?: {
@@ -12014,9 +12023,9 @@ declare class QueryPOI {
         extent?: any;
         page?: number;
         count?: number;
-        error?: ((...params: any[]) => any);
-        success?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        error?: ((...params: any[]) => unknown);
+        success?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 关键字搜索
      * @param {any} queryOptions 查询参数
@@ -12028,8 +12037,8 @@ declare class QueryPOI {
      * @param {any} [queryOptions.extent] TdtPOI时，查询的地图范围: { xmin: 70,  xmax: 140,  ymin: 0,  ymax: 55 } ，可以传入extent: map.getExtent()
      * @param {number} [queryOptions.count] 单次召回POI数量，最大返回25条。多关键字检索时，返回的记录数为关键字个数*count。多关键词检索时，单页返回总数=关键词数量*count
      * @param {number} [queryOptions.page] 分页页码，默认为0, 0代表第一页，1代表第二页，以此类推。常与 count 搭配使用，仅当返回结果为poi时可以翻页。
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryText(queryOptions?: {
@@ -12041,9 +12050,9 @@ declare class QueryPOI {
         extent?: any;
         count?: number;
         page?: number;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 周边搜索(圆形搜索)
      * @param {any} queryOptions 查询参数
@@ -12054,8 +12063,8 @@ declare class QueryPOI {
      * @param {boolean} [queryOptions.limit] 是否严格限定召回结果在设置检索半径范围内。true（是），false（否）。设置为true时会影响返回结果中total准确性及每页召回poi数量， 设置为false时可能会召回检索半径外的poi。
      * @param {number} [queryOptions.count] 单次召回POI数量，最大返回25条。多关键字检索时，返回的记录数为关键字个数*count。多关键词检索时，单页返回总数=关键词数量*count
      * @param {number} [queryOptions.page] 分页页码，默认为0, 0代表第一页，1代表第二页，以此类推。常与 count 搭配使用，仅当返回结果为poi时可以翻页。
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryCircle(queryOptions?: {
@@ -12066,9 +12075,9 @@ declare class QueryPOI {
         limit?: boolean;
         count?: number;
         page?: number;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 多边形搜索
      * @param {any} queryOptions 查询参数
@@ -12078,8 +12087,8 @@ declare class QueryPOI {
      * @param {boolean} [queryOptions.limit] 是否严格限定召回结果在设置检索的多边形或矩形范围内。true（是），false（否）。设置为true时会影响返回结果中total准确性及每页召回poi数量， 设置为false时可能会召回检索半径外的poi。
      * @param {number} [queryOptions.count] 单次召回POI数量，最大返回25条。多关键字检索时，返回的记录数为关键字个数*count。多关键词检索时，单页返回总数=关键词数量*count
      * @param {number} [queryOptions.page] 分页页码，默认为0, 0代表第一页，1代表第二页，以此类推。常与 count 搭配使用，仅当返回结果为poi时可以翻页。
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryPolygon(queryOptions?: {
@@ -12089,9 +12098,9 @@ declare class QueryPOI {
         limit?: boolean;
         count?: number;
         page?: number;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 矩形范围内搜索（可用于视野内，瓦片格内）
      * @param {any} queryOptions 查询参数
@@ -12101,8 +12110,8 @@ declare class QueryPOI {
      * @param {boolean} [queryOptions.limit] 是否严格限定召回结果在设置检索的多边形或矩形范围内。true（是），false（否）。设置为true时会影响返回结果中total准确性及每页召回poi数量， 设置为false时可能会召回检索半径外的poi。
      * @param {number} [queryOptions.count] 单次召回POI数量，最大返回25条。多关键字检索时，返回的记录数为关键字个数*count。多关键词检索时，单页返回总数=关键词数量*count
      * @param {number} [queryOptions.page] 分页页码，默认为0, 0代表第一页，1代表第二页，以此类推。常与 count 搭配使用，仅当返回结果为poi时可以翻页。
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryExtent(queryOptions?: {
@@ -12112,9 +12121,9 @@ declare class QueryPOI {
         limit?: boolean;
         count?: number;
         page?: number;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
 }
 
 /**
@@ -12135,22 +12144,22 @@ declare class QueryRoute {
      * @param {any} options 与类的构造方法参数相同
      * @returns {void}
      */
-    setOptions(options: any): void | any;
+    setOptions(options: any): void;
     /**
      * 按指定类别自动查询
      * @param {any} queryOptions 查询参数
      * @param {QueryRouteType | string} queryOptions.type 类型
      * @param {any[][]} queryOptions.points 按起点、终点 顺序的坐标数组,如[[117.500244, 40.417801],[117.500244, 40.417801]]
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     query(queryOptions?: {
         type: QueryRouteType | string;
         points: any[][];
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 按指定类别自动查询(多个路线数组，递归处理)
      * @param {any} queryOptions 查询参数
@@ -12159,59 +12168,59 @@ declare class QueryRoute {
  [ [117.500244, 40.417801],[117.500244, 40.417801] ],
  [ [117.500244, 40.417801],[117.500244, 40.417801] ]
 ]
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<(any | null)[]>} 查询完成的Promise，结果为各段路径对象数组（失败段为 null），等价于 success 参数
      */
     queryArr(queryOptions?: {
         type: QueryRouteType;
         points: any[][];
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<(any | null)[]> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<(any | null)[]>;
     /**
      * 步行路径规划 (单个查询)
      * @param {any} queryOptions 查询参数
      * @param {any[][]} queryOptions.points 按起点、终点 顺序的坐标数组,如[[117.500244, 40.417801],[117.500244, 40.417801]]
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryWalking(queryOptions?: {
         points: any[][];
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 骑行路径查询 (单个查询)
      * @param {any} queryOptions 查询参数
      * @param {any[][]} queryOptions.points 按起点、终点 顺序的坐标数组,如[[117.500244, 40.417801],[117.500244, 40.417801]]
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryBicycling(queryOptions?: {
         points: any[][];
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 驾车路径规划查询
      * @param {any} queryOptions 查询参数
      * @param {any[][]} queryOptions.points 按起点、途经点、终点 顺序的坐标数组,如[[117.500244, 40.417801],[117.500244, 40.417801]]
      * @param {any[][]} queryOptions.avoidpolygons 区域避让数组(支持多个)，支持32个避让区域，每个区域最多可有16个顶点。避让区域不能超过81平方公里，否则避让区域会失效。
      * @param {string} [queryOptions.strategy] 驾车选择策略，参考高德官网说明，默认为0：速度优先，不考虑当时路况，此路线不一定距离最短
-     * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
-     * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.success] 查询完成的回调方法
+     * @param {((...params: any[]) => unknown)} [queryOptions.error] 查询失败的回调方法
      * @returns {Promise<any>} 查询完成的Promise,等价于success参数
      */
     queryDriving(queryOptions?: {
         points: any[][];
         avoidpolygons: any[][];
         strategy?: string;
-        success?: ((...params: any[]) => any);
-        error?: ((...params: any[]) => any);
-      }): Promise<any> | any;
+        success?: ((...params: any[]) => unknown);
+        error?: ((...params: any[]) => unknown);
+      }): Promise<any>;
     /**
      * 计算结果中的最短距离的导航路径
      * @param {any[]} data queryArr返回的结果数组
@@ -12224,7 +12233,7 @@ declare class QueryRoute {
  * 地图截图处理类，
  * 内部导出部分依赖domtoimage库，需要额外引入。
  * @param {any} [options] 参数对象，包括以下：
- * @param {string} [options.eleid] 导出的DIV对象id，默认为map所在的父容器
+ * @param {string} [options.eleid] 导出的DIV对象id，默认为map所在的父容器；指定时对应元素必须存在，否则添加时抛出错误
  * @param {string | number} [options.id] 对象的id标识
  * @param {boolean} [options.enabled] 对象的启用状态
  * @param {BaseClass | boolean} [options.eventParent] 指定的事件冒泡对象，默认为所加入的map对象，false时不冒泡事件
@@ -12240,13 +12249,13 @@ declare class ExpImg extends BaseThing {
      * 经纬网图层
      */
     readonly graticuleLayer: GraticuleLayer;
-    invalidateSize(): void | any;
+    invalidateSize(): void;
     /**
      * 按纸张尺寸设置容器大小
      * @param {string} [size] 纸张尺寸，默认为全屏,支持：A4H、A4Z、A3H、A3Z
      * @returns {void} 无
      */
-    changeSize(size?: string): void | any;
+    changeSize(size?: string): void;
     /**
      * 绘制经纬网
      * @param {any} options 控制参数
@@ -12257,37 +12266,37 @@ declare class ExpImg extends BaseThing {
     drawGraticule(options: {
         row: number;
         col: number;
-      }): void | any;
+      }): void;
     /**
      * 激活绘制矩形区域，并导出自定义区域的截图
      * @param {any} [options] 控制参数
      * @param {boolean} [options.download] 是否下载
      * @param {string} [options.fileName] 导出的图片名称
-     * @param {((...params: any[]) => any)} [options.calllback] 导出完成的回调方法
+     * @param {((...params: any[]) => unknown)} [options.calllback] 导出完成的回调方法
      * @returns {void} 无
      */
     expByDraw(options?: {
         download?: boolean;
         fileName?: string;
-        calllback?: ((...params: any[]) => any);
-      }): void | any;
+        calllback?: ((...params: any[]) => unknown);
+      }): void;
     /**
      * 按当前地图区域进行全部截图
      * @param {any} [options] 控制参数
      * @param {boolean} [options.download] 是否下载
      * @param {string} [options.fileName] 导出的图片名称
-     * @param {((...params: any[]) => any)} [options.calllback] 导出完成的回调方法
+     * @param {((...params: any[]) => unknown)} [options.calllback] 导出完成的回调方法
      * @returns {Promise<string>} 无
      */
     expAll(options?: {
         download?: boolean;
         fileName?: string;
-        calllback?: ((...params: any[]) => any);
-      }): Promise<string> | any;
+        calllback?: ((...params: any[]) => unknown);
+      }): Promise<string>;
 }
 
 /**
- * 键盘漫游功能
+ * 键盘漫游功能（输入框/可编辑元素内的按键以及 Ctrl/Alt/Meta 组合键不会触发漫游）
  * @param {any} [options] 参数对象，包括以下
  * @param {string | number} [options.id] 对象的id标识
  * @param {boolean} [options.enabled] 对象的启用状态
@@ -12377,11 +12386,11 @@ declare class Measure extends BaseThing {
      * @returns {Promise<any>} 绘制完成的 Promise，resolve 为绘制出的矢量对象
      */
     distance(options?: {
-        style?: Polyline.StyleOptions | any;
+        style?: Polyline.StyleOptions & Record<string, any>;
         unit?: string;
         maxPointNum?: number;
         showAddText?: boolean;
-      }): Promise<any> | any;
+      }): Promise<any>;
     /**
      * 面积测量（水平面）
      * @param {any} options 控制参数
@@ -12390,36 +12399,36 @@ declare class Measure extends BaseThing {
      * @returns {Promise<any>} 绘制完成的 Promise，resolve 为绘制出的矢量对象
      */
     area(options?: {
-        style?: Polygon.StyleOptions | any;
+        style?: Polygon.StyleOptions & Record<string, any>;
         unit?: string;
-      }): Promise<any> | any;
+      }): Promise<any>;
     /**
      * 取消并停止绘制，如有未完成的绘制会自动删除
      * @returns {Measure} 当前对象本身,可以链式调用
      */
-    stopDraw(): Measure | any;
+    stopDraw(): Measure;
     /**
      * 完成绘制和编辑，如有未完成的绘制会自动完成。
      * 在移动端需要调用此方法来类似PC端双击结束。
      * @returns {Measure} 当前对象本身,可以链式调用
      */
-    endDraw(): Measure | any;
+    endDraw(): Measure;
     /**
      * 清除测量
      * @returns {void} 无
      */
-    clear(): void | any;
+    clear(): void;
     /**
      * 清除正在绘制的对象
      * @returns {boolean} 是否清除了对象
      */
-    clearDrawing(): boolean | any;
+    clearDrawing(): boolean;
     /**
      * 更新量测结果的单位
      * @param {string} unit 计量单位,{@link MeasureUtil#formatDistance}{@link MeasureUtil#formatArea} 可选值：auto、m、km、mile、zhang 等。auto时根据距离值自动选用k或km
      * @returns {void} 无
      */
-    updateUnit(unit: string): void | any;
+    updateUnit(unit: string): void;
 }
 
 /**
@@ -12428,8 +12437,8 @@ declare class Measure extends BaseThing {
  */
 declare class BaseStyleConver {
     constructor(options?: any);
-    toLeafletVal(): void | any;
-    toJSON(): void | any;
+    toLeafletVal(): void;
+    toJSON(): void;
 }
 
 /**
@@ -12438,8 +12447,8 @@ declare class BaseStyleConver {
  */
 declare class CircleStyleConver extends BaseStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
-    static toJSON(): void | any;
+    static toLeafletVal(): void;
+    static toJSON(): void;
 }
 
 /**
@@ -12448,34 +12457,34 @@ declare class CircleStyleConver extends BaseStyleConver {
  */
 declare class MarkerStyleConver extends BaseStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
-    static toJSON(): void | any;
+    static toLeafletVal(): void;
+    static toJSON(): void;
     /**
      * 把尺寸值转为有限数字，非法值返回 null
      * @param {any} value 原始值（可接受数字或数字字符串）
      * @returns {number | null} 有限数字或 null
      */
-    static toSizeValue(value: any): number | null | any;
+    static toSizeValue(value: any): number | null;
     /**
      * 规范化尺寸参数，支持 Number、Number[]、L.Point；
      * 返回值的单边可能为 null，表示该边未指定，按内容或图片原始比例自适应
      * @param {number | number[] | L.Point} value 尺寸值
      * @returns {number[] | null} `[width, height]`；未指定时返回 null
      */
-    static normalizeSize(value: number | number[] | L.Point): number[] | null | any;
+    static normalizeSize(value: number | number[] | L.Point): number[] | null;
     /**
      * 规范化锚点参数，支持 Number[]、L.Point；两维都有效才返回
      * @param {number[] | L.Point} value 锚点值
      * @returns {number[] | null} `[x, y]` 或 null
      */
-    static normalizePoint(value: number[] | L.Point): number[] | null | any;
+    static normalizePoint(value: number[] | L.Point): number[] | null;
     /**
      * 解析样式中的图标尺寸：iconSize 优先，其次 width/height；
      * 只给一边时另一边为 null（由内容或图片原始比例决定，运行时实测补齐）
      * @param {Marker.StyleOptions} style 样式
      * @returns {number[] | null} `[width, height]` 或 null
      */
-    static resolveIconSize(style: Marker.StyleOptions | any): number[] | null | any;
+    static resolveIconSize(style: Marker.StyleOptions & Record<string, any>): number[] | null;
     /**
      * 解析图标锚点：显式 iconAnchor 优先；尺寸完整时按 horizontalOrigin/verticalOrigin + offset 计算；
      * 尺寸不完整时返回 null，等运行时实测尺寸后再定位
@@ -12483,12 +12492,12 @@ declare class MarkerStyleConver extends BaseStyleConver {
      * @param {number[]} iconSize 已解析的尺寸
      * @returns {number[] | null} `[x, y]` 或 null
      */
-    static resolveIconAnchor(style: Marker.StyleOptions | any, iconSize: number[]): number[] | null | any;
-    static getIconAnchor(): void | any;
-    static getControlAnchor(): void | any;
-    static getRotationOrigin(): void | any;
-    static getTextCSS(): void | any;
-    static getLabelOriginCss(): void | any;
+    static resolveIconAnchor(style: Marker.StyleOptions & Record<string, any>, iconSize: number[]): number[] | null;
+    static getIconAnchor(): void;
+    static getControlAnchor(): void;
+    static getRotationOrigin(): void;
+    static getTextCSS(): void;
+    static getLabelOriginCss(): void;
 }
 
 /**
@@ -12497,7 +12506,7 @@ declare class MarkerStyleConver extends BaseStyleConver {
  */
 declare class DivGraphicStyleConver extends MarkerStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
+    static toLeafletVal(): void;
     /**
      * 把尺寸/锚点写入 DivIcon 参数：
      * 未提供尺寸时显式置 null，避免 DivIcon 默认的 12×12 把内容撑成固定大小；
@@ -12507,7 +12516,7 @@ declare class DivGraphicStyleConver extends MarkerStyleConver {
      * @returns {any} 传入的 leafletVal
      */
     static applyDivIconMetrics(style: any, leafletVal: any): any;
-    static toJSON(): void | any;
+    static toJSON(): void;
 }
 
 /**
@@ -12516,8 +12525,8 @@ declare class DivGraphicStyleConver extends MarkerStyleConver {
  */
 declare class LabelStyleConver extends DivGraphicStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
-    static toJSON(): void | any;
+    static toLeafletVal(): void;
+    static toJSON(): void;
 }
 
 /**
@@ -12526,8 +12535,8 @@ declare class LabelStyleConver extends DivGraphicStyleConver {
  */
 declare class PointStyleConver extends BaseStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
-    static toJSON(): void | any;
+    static toLeafletVal(): void;
+    static toJSON(): void;
 }
 
 /**
@@ -12542,8 +12551,8 @@ declare class PolygonStyleConver extends BaseStyleConver {
      * @param {any} [entityGraphic] 样式累加对象（不是 L.Polygon 实例，会被填充 Leaflet 样式键后原样返回）
      * @returns {any} 矢量数据所需的Leaflet样式参数对象
      */
-    static toLeafletVal(style: Polygon.StyleOptions | any, entityGraphic?: any): any;
-    static toJSON(): void | any;
+    static toLeafletVal(style: Polygon.StyleOptions & Record<string, any>, entityGraphic?: any): any;
+    static toJSON(): void;
 }
 
 /**
@@ -12552,8 +12561,8 @@ declare class PolygonStyleConver extends BaseStyleConver {
  */
 declare class PolylineStyleConver extends BaseStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
-    static toJSON(): void | any;
+    static toLeafletVal(): void;
+    static toJSON(): void;
 }
 
 /**
@@ -12562,8 +12571,8 @@ declare class PolylineStyleConver extends BaseStyleConver {
  */
 declare class RectangleStyleConver extends BaseStyleConver {
     constructor(options: any);
-    static toLeafletVal(): void | any;
-    static toJSON(): void | any;
+    static toLeafletVal(): void;
+    static toJSON(): void;
 }
 
 declare namespace control {
@@ -12759,20 +12768,20 @@ declare const Convert3DUtil: {
    * @param {any[]} positions 点位数组
    * @returns {boolean} 多环时返回 true
    */
-  isNestedPositions: (positions: any[] | any) => boolean;
+  isNestedPositions: (positions: any[] & Record<string, any>) => boolean;
   /**
    * 判断面坐标是否首尾闭合；多环结构按闭合处理。
    * @param {any[]} positions 点位数组
    * @returns {boolean} 闭合时返回 true
    */
-  isClosedPositions: (positions: any[] | any) => boolean;
+  isClosedPositions: (positions: any[] & Record<string, any>) => boolean;
   /**
    * 将 Mars3D 的点位数组转为 Mars2D 的 latlngs；支持多边形多环（洞）结构。
    * @param {any[]} positions Mars3D 点位数组
    * @param {boolean} [allowRing] 是否允许二维（多环）坐标
    * @returns {any[] | undefined} Mars2D 坐标数组
    */
-  toLatLngs: (positions: any[] | any, allowRing?: boolean) => any[] | undefined;
+  toLatLngs: (positions: any[] & Record<string, any>, allowRing?: boolean) => any[] | undefined;
   /**
    * 将三维矩形的两个对角控制点展开为二维四角。跨越日界线时使用连续经度，
    * 避免 Leaflet 将边线连向地球的另一侧。
@@ -12780,7 +12789,7 @@ declare const Convert3DUtil: {
    * @param {any} style 三维矩形样式
    * @returns {any[] | undefined} 矩形的二维轮廓
    */
-  convertRectanglePositions: (positions: any[] | any, style: any) => any[] | undefined;
+  convertRectanglePositions: (positions: any[] & Record<string, any>, style: any) => any[] | undefined;
   west: any;
   east: any;
   /**
@@ -13048,10 +13057,10 @@ declare const GraphicUtil: {
   hasType: (type: string) => boolean;
   /**
    * 循环执行矢量数据类型
-   * @param {((...params: any[]) => any)} method 执行的方法
+   * @param {((...params: any[]) => unknown)} method 执行的方法
    * @returns {void}
    */
-  eachGraphicType: (method: ((...params: any[]) => any)) => void;
+  eachGraphicType: (method: ((...params: any[]) => unknown)) => void;
   /**
    * 判断该类型是否点状对象
    * @param {string} type 矢量数据类型
@@ -13128,7 +13137,12 @@ declare const LayerUtil: {
   cloneLayer: (layer: any) => any;
   cloneOptions: () => void;
   cloneInnerLayers: () => void;
-  converOptions: () => void;
+  /**
+   * 将图层配置中的 rectangle / bbox 参数转换为 bounds，其余字段原样复制。
+   * @param {any} options 图层配置参数
+   * @returns {any} 转换后的新参数对象
+   */
+  converOptions: (options: any) => any;
 } | any
 declare const Log: {
   _hasInfo: any;
@@ -13461,9 +13475,9 @@ declare const PointUtil: {
    * srcCoordType 转 dstCoordType 对应的方法名称
    * @param {ChinaCRS} srcCoordType 原始的坐标系
    * @param {ChinaCRS} dstCoordType 转换后的坐标系
-   * @returns {((...params: any[]) => any) | false} PointTrans中对应的坐标转换方法；坐标系相同或没有对应方法时返回 false
+   * @returns {((...params: any[]) => unknown) | false} PointTrans中对应的坐标转换方法；坐标系相同或没有对应方法时返回 false
    */
-  getTransFun: (srcCoordType: ChinaCRS, dstCoordType: ChinaCRS) => ((...params: any[]) => any) | false;
+  getTransFun: (srcCoordType: ChinaCRS, dstCoordType: ChinaCRS) => ((...params: any[]) => unknown) | false;
   srcCoordType: any;
   dstCoordType: any;
   crsName2FunName: () => void;
@@ -13496,7 +13510,7 @@ declare const PointUtil: {
    * @param {number} angle 角度
    * @returns {L.LatLng} 目前点
    */
-  getPointByDistanceAngle: (center: L.LatLng | any, distance: number, angle: number) => L.LatLng;
+  getPointByDistanceAngle: (center: L.LatLng & Record<string, any>, distance: number, angle: number) => L.LatLng;
   cos2SigmaM: any;
   sinSigma: any;
   cosSigma: any;
@@ -13550,7 +13564,7 @@ declare const PolyUtil: {
    * @param {number} [count] 点个数
    * @returns {L.LatLng[]} 边界线坐标数组
    */
-  getCircleOutlineLatlngs: (center: L.LatLng | any, radius: number, count?: number) => L.LatLng[];
+  getCircleOutlineLatlngs: (center: L.LatLng & Record<string, any>, radius: number, count?: number) => L.LatLng[];
   /**
    * 在 指定bbox区域 内生成 指定数量(概略) 的网格坐标点，
    * 目前常用于生成坐标点，测试数据量
@@ -13590,11 +13604,16 @@ declare const PolyUtil: {
    * @returns {L.LatLng[]} 移动后的坐标点数组
    */
   movePoints: (latlngs: L.LatLng[], options?: {
-        center?: L.LatLng | any;
+        center?: L.LatLng & Record<string, any>;
         offset?: any;
       }) => L.LatLng[];
   applyOffset: () => void;
-  removeNearPoint: () => void;
+  /**
+   * 去除相邻距离小于 0.1 的过近点（双击产生的重复顶点），原地修改数组。
+   * @param {any[]} latlngs 坐标点数组
+   * @returns {any[]} 原坐标点数组
+   */
+  removeNearPoint: (latlngs: any[]) => any[];
 } | any
 declare const Util: {
   /**
@@ -13694,6 +13713,27 @@ declare const Util: {
    */
   getStrLength: (str: string) => number;
   templateRe: any;
+  HTML_ESCAPE_RE: any;
+  HTML_ESCAPE_MAP: any;
+  /**
+   * 转义 HTML 文本或带引号属性值中的特殊字符
+   * 
+   * 统一转义 & < > " '，可同时用于 HTML 文本节点和双引号/单引号属性值；
+   * null、undefined 转为空字符串，其余值转成展示字符串（0 -> "0"、false -> "false"）。
+   * @param {any} value 待转义的值
+   * @returns {string} 转义后的字符串
+   */
+  escapeHtml: (value: any) => string;
+  /**
+   * 替换字符串模板中的 {属性名} 占位符
+   * @param {string} str 格式化字符串模版
+   * @param {any} data 数据对象
+   * @param {boolean | string} [toEmpty] 是否将模板中未匹配项转为空值；传字符串时用该字符串替换未匹配项
+   * @param {((...params: any[]) => unknown)} [escapeValue] 对替换出的值做转义的方法，不传时原样返回
+   * @returns {string} 返回字符串
+   */
+  replaceTemplate: (str: string, data: any, toEmpty?: boolean | string, escapeValue?: ((...params: any[]) => unknown)) => string;
+  value: any;
   /**
    * 根据数据和格式化字符串模板，返回字符串
    * @param {string} str 格式化字符串模版，属性字段为大括号，如 {name}
@@ -13704,7 +13744,19 @@ declare const Util: {
  //str结果为 : "<div>名称：欢迎使用Mars2D平台</div>"
    */
   template: (str: string, data: any, toEmpty?: boolean | string) => string;
-  value: any;
+  /**
+   * 根据数据和格式化字符串模板返回字符串，仅对占位符替换出的值做 HTML 转义
+   * 
+   * 模板自身的文字、HTML 标记与换行原样保留，只有 {属性名} 替换出的值按 HTML 文本/属性上下文转义，
+   * 适用于将模板生成的文本拼入 HTML 文本节点或带引号属性值的场景。
+   * @param {string} str 格式化字符串模版，属性字段为大括号，如 {name}
+   * @param {any} data 数据对象
+   * @param {boolean | string} [toEmpty] 是否将模板中未匹配项转为空值；传字符串时用该字符串替换未匹配项
+   * @returns {string} 返回字符串
+   * @example var str = mars2d.Util.templateHtml("名称：{name}<br />", { name: "<b>桥梁</b>" });
+ //str结果为 : "名称：&lt;b&gt;桥梁&lt;/b&gt;<br />"
+   */
+  templateHtml: (str: string, data: any, toEmpty?: boolean | string) => string;
   CHARS: any;
   /**
    * 获取随机唯一uuid字符串,包含数字、大写字母、小写字母
@@ -13718,8 +13770,9 @@ declare const Util: {
    * 获取Popup或Tooltip格式化Html字符串
    * @param {any} options 参数对象:
    * @param {any} options.attr 属性值
-   * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any} options.template 模版配置，支持：'all'、数组、字符串模板
-   * @param {string} [options.title] 标题
+   * @param {string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any} options.template 模版配置，支持：'all'、数组、字符串模板、函数模板（第一个参数为 attr，返回值按 HTML 原样使用）、对象（type 为 'iframe'/'javascript'）
+字符串模板保留模板自身的 HTML 标记，占位符替换出的属性值会按 HTML 转义；'all' 与数组模式的标题、属性名、属性值会按 HTML 转义，数组项 type:"html" 的 html 原样输出。
+   * @param {string} [options.title] 标题（按 HTML 文本转义）
    * @param {boolean} [options.edit] 是否返回编辑输入框
    * @param {number} [options.width] edit:true时的，编辑输入框宽度值
    * @returns {string | false} Html字符串；未传 attr 或没有可显示字段时返回 false
@@ -13731,6 +13784,9 @@ graphicLayer.bindPopup(function (event) {
 
 //template可以是格式化字符串模板
 var html = mars2d.Util.getTemplateHtml({ title: '火星项目', template:  "名称：{项目名称}<br />类型：{设施类型}<br />面积：{用地面积}亩<br />位置：{具体位置}", attr: item })
+
+//template可以是函数，第一个参数为要素属性attr，返回Html字符串
+var html = mars2d.Util.getTemplateHtml({ title: '桥梁', template: function (attr) { return '名称：' + attr.name }, attr: attr })
 
 //可以是数组的template，按数组顺序构造，并转义字段名称
 //
@@ -13750,7 +13806,7 @@ var html = mars2d.Util.getTemplateHtml({
    */
   getTemplateHtml: (options?: {
         attr: any;
-        template: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => any) | any;
+        template: string | Globe.getTemplateHtml_template[] | ((...params: any[]) => unknown) | any;
         title?: string;
         edit?: boolean;
         width?: number;
@@ -13813,7 +13869,7 @@ var html = mars2d.Util.getTemplateHtml({
    * @param {any} symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各矢量数据的style参数。{@link GraphicType}
    * @param {string} [symbol.styleField] 按 styleField 属性设置不同样式。
    * @param {any} [symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
-   * @param {((...params: any[]) => any)} [symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+   * @param {((...params: any[]) => unknown)} [symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
    * @param {any} [attr] 数据属性对象
    * @returns {any} style样式
    */
@@ -13821,8 +13877,8 @@ var html = mars2d.Util.getTemplateHtml({
         styleOptions: any;
         styleField?: string;
         styleFieldOptions?: any;
-        callback?: ((...params: any[]) => any);
-      } | any, attr?: any) => any;
+        callback?: ((...params: any[]) => unknown);
+      } & Record<string, any>, attr?: any) => any;
   styleOpt: any;
   /**
    * 获取GeoJSON中的features数组集合（自动判断数据来源）
@@ -13845,24 +13901,24 @@ var html = mars2d.Util.getTemplateHtml({
    * @param {any} options.symbol.styleOptions Style样式，每种不同类型数据都有不同的样式，具体见各矢量数据的style参数。{@link GraphicType}
    * @param {string} [options.symbol.styleField] 按 styleField 属性设置不同样式。
    * @param {any} [options.symbol.styleFieldOptions] 按styleField值与对应style样式的键值对象。
-   * @param {((...params: any[]) => any)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
+   * @param {((...params: any[]) => unknown)} [options.symbol.callback] 自定义判断处理返回style ，示例：callback: function (attr, styleOpt){  return { color: "#ff0000" };  }
    * @param {string} [options.crs] 原始数据的坐标系，如'EPSG:3857' （可以从 {@link http://epsg.io }查询）
-   * @param {((...params: any[]) => any)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+   * @param {((...params: any[]) => unknown)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
    * @returns {any[]} Graphic构造参数数组
    */
   geoJsonToGraphics: (geojson: any, options?: {
         type?: GraphicType | string;
         style?: any;
-        symbol?: {
+        symbol?: ({
           type?: GraphicType | string;
           merge?: boolean;
           styleOptions: any;
           styleField?: string;
           styleFieldOptions?: any;
-          callback?: ((...params: any[]) => any);
-        } | any;
+          callback?: ((...params: any[]) => unknown);
+        }) & Record<string, any>;
         crs?: string;
-        filter?: ((...params: any[]) => any);
+        filter?: ((...params: any[]) => unknown);
       }) => any[];
   /**
    * GeoJSON格式的Feature单个对象转为 Graphic构造参数（用于创建Graphic）
@@ -13871,16 +13927,16 @@ var html = mars2d.Util.getTemplateHtml({
    * @param {GraphicType | string} [options.type] 转为指定的类型
    * @param {any} [options.style] Style样式，每种不同类型数据都有不同的样式，具体见各矢量数据的style参数。{@link GraphicType}。其中merge字段控制是否与数据中已有的style合并（合并时数据自带样式优先），默认不合并
    * @param {string} [options.crs] 原始数据的坐标系，如'EPSG:3857' （可以从 {@link http://epsg.io }查询）
-   * @param {((...params: any[]) => any)} [options.onPointTrans] 坐标转换方法，可用于对每个坐标做额外转换处理
-   * @param {((...params: any[]) => any)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
+   * @param {((...params: any[]) => unknown)} [options.onPointTrans] 坐标转换方法，可用于对每个坐标做额外转换处理
+   * @param {((...params: any[]) => unknown)} [options.filter] 数据筛选方法，方法体内返回false时排除数据 filter:function(feature){return true}
    * @returns {any[]} Graphic构造参数数组（用于创建Graphic）
    */
   featureToGraphic: (feature: any, options?: {
         type?: GraphicType | string;
         style?: any;
         crs?: string;
-        onPointTrans?: ((...params: any[]) => any);
-        filter?: ((...params: any[]) => any);
+        onPointTrans?: ((...params: any[]) => unknown);
+        filter?: ((...params: any[]) => unknown);
       }) => any[];
   feature: any;
   graphicType: any;
@@ -14004,25 +14060,25 @@ mars2d.Util.formatDate(date,"yyyy-M-d HH:mm:ss") ==> 2017-8-5 08:08:00
   /**
    * 事件中使用的 函数节流，
    * 说明：稀释fn函数的执行频率，但不管事件触发有多频繁，都会保证在delay毫秒内一定会执行一次fn函数
-   * @param {((...params: any[]) => any)} fn 执行的方法
+   * @param {((...params: any[]) => unknown)} fn 执行的方法
    * @param {number} delay 节流时间范围，毫秒数
-   * @returns {((...params: any[]) => any)} 包含一层的替代方法
+   * @returns {((...params: any[]) => unknown)} 包含一层的替代方法
    * @example let newFun = mars2d.Util.funThrottle(this._changeFun, 500)
 target.on("change", newFun)  // 解绑用 target.off("change", newFun)
    */
-  funThrottle: (fn: ((...params: any[]) => any), delay: number) => ((...params: any[]) => any);
+  funThrottle: (fn: ((...params: any[]) => unknown), delay: number) => ((...params: any[]) => unknown);
   starttime: any;
   timer: any;
   /**
    * 事件中使用的 函数防抖，
    * 说明：在delay毫秒内的多次调用操作，仅在最后一次调用时触发一次fn函数。
-   * @param {((...params: any[]) => any)} fn 执行的方法
+   * @param {((...params: any[]) => unknown)} fn 执行的方法
    * @param {number} delay 节流时间范围，毫秒数
-   * @returns {((...params: any[]) => any)} 包含一层的替代方法
+   * @returns {((...params: any[]) => unknown)} 包含一层的替代方法
    * @example let newFun = mars2d.Util.funDebounce(this._changeFun, 500)
 target.on("change", newFun)  // 解绑用 target.off("change", newFun)
    */
-  funDebounce: (fn: ((...params: any[]) => any), delay: number) => ((...params: any[]) => any);
+  funDebounce: (fn: ((...params: any[]) => unknown), delay: number) => ((...params: any[]) => unknown);
 } | any
 
 export {
